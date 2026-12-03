@@ -32,6 +32,7 @@ function DetalhesBolsaEstudante() {
         enrollment_id: scholarship.enrollment_id,
         student_email: student.email,
         agency_id: values.agency_id,
+        custom_agency_name: values.custom_agency_name?.trim() || null,
         allocation_id: values.allocation_id,
         scholarship_starts_at: formDateToApi(values.scholarship_starts_at),
         scholarship_ends_at: formDateToApi(values.scholarship_ends_at),

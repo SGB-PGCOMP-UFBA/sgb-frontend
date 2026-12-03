@@ -4,6 +4,7 @@ import { MdWork } from 'react-icons/md'
 import AppLayout from '@/components/app-layout'
 import Loading from '@/components/loading'
 import { CustomChip } from '@/components'
+import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
 import { PageHeader } from '@/components/page-header'
 import { DetailSection } from '@/components/detail-section'
 import { DetailActionButton } from '@/components/detail-action-button'
@@ -26,12 +27,16 @@ const NOT_INFORMED = 'Não informado'
 const GRID_CLASS =
   'grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3'
 
-function chip(value: string | undefined, type: 'agency' | 'program' | 'status') {
+function chip(
+  value: string | undefined,
+  type: 'agency' | 'program' | 'status',
+  label?: string
+) {
   if (!value) return NOT_INFORMED
 
   return (
     <span className='inline-block'>
-      <CustomChip value={value} type={type} />
+      <CustomChip value={value} type={type} label={label} />
     </span>
   )
 }
@@ -95,7 +100,9 @@ function DetalhesBolsaEstudanteView({
       <div className='mb-4'>{backButton}</div>
 
       <PageHeader
-        title={`Bolsa ${scholarship.agency?.name ?? 'sem agência'}`}
+        title={`Bolsa ${
+          getScholarshipAgencyLabel(scholarship) || 'sem agência'
+        }`}
         description={`Matrícula ${scholarship.enrollment_number}`}
         icon={MdWork}
         iconBackgroundClassName='bg-red-400'
@@ -131,7 +138,11 @@ function DetalhesBolsaEstudanteView({
           <dl className={GRID_CLASS}>
             <InfoItem
               label='Agência'
-              value={chip(scholarship.agency?.name, 'agency')}
+              value={chip(
+                scholarship.agency?.name,
+                'agency',
+                getScholarshipAgencyLabel(scholarship)
+              )}
             />
             <InfoItem
               label='Situação'

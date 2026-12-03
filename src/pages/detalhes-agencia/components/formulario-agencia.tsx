@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { isOtherAgency } from '@/helpers/agency.helper'
 import { readFormValues } from '@/helpers/form-values.helper'
 import { useFormChanges } from '@/hooks/use-form-changes'
 import type { UpdateAgencyPayload } from '@/services/agency'
@@ -10,18 +11,16 @@ import type { AgencyDetailed } from '@/types'
 
 interface FormularioAgenciaValues {
   description: string
-  masters_degree_awarded_scholarships: string
-  doctorate_degree_awarded_scholarships: string
+  masters_degree_awarded_scholarships?: string
+  doctorate_degree_awarded_scholarships?: string
 }
 
 export interface FormularioAgenciaProps {
   agency: AgencyDetailed
   onCancel: () => void
-  /** Devolve `true` quando salvou, para o formulário fechar. */
   onSubmit: (values: UpdateAgencyPayload) => Promise<boolean>
 }
 
-/** O nome fica bloqueado: ele identifica a agência nos relatórios. */
 function FormularioAgencia({
   agency,
   onCancel,
@@ -29,6 +28,7 @@ function FormularioAgencia({
 }: FormularioAgenciaProps) {
   const [isSaving, setIsSaving] = useState(false)
   const { formProps, hasChanges } = useFormChanges()
+  const isUnlimited = isOtherAgency(agency.name)
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -42,15 +42,19 @@ function FormularioAgencia({
     )
 
     setIsSaving(true)
-    const saved = await onSubmit({
-      description: values.description,
-      masters_degree_awarded_scholarships: Number(
-        values.masters_degree_awarded_scholarships
-      ),
-      doctorate_degree_awarded_scholarships: Number(
-        values.doctorate_degree_awarded_scholarships
-      ),
-    })
+    const saved = await onSubmit(
+      isUnlimited
+        ? { description: values.description }
+        : {
+            description: values.description,
+            masters_degree_awarded_scholarships: Number(
+              values.masters_degree_awarded_scholarships
+            ),
+            doctorate_degree_awarded_scholarships: Number(
+              values.doctorate_degree_awarded_scholarships
+            ),
+          }
+    )
     setIsSaving(false)
 
     if (saved) onCancel()
@@ -77,33 +81,41 @@ function FormularioAgencia({
           />
         </div>
 
-        <div className='space-y-1.5'>
-          <Label htmlFor='agency-masters-awarded'>
-            Bolsas Concedidas Para o Mestrado
-          </Label>
-          <Input
-            id='agency-masters-awarded'
-            name='masters_degree_awarded_scholarships'
-            type='number'
-            min={0}
-            step={1}
-            defaultValue={agency.masters_degree_awarded_scholarships}
-          />
-        </div>
+        {isUnlimited ? (
+          <p className='text-sm text-gray-600 sm:col-span-2'>
+            OUTRAS não tem limite de vagas.
+          </p>
+        ) : (
+          <>
+            <div className='space-y-1.5'>
+              <Label htmlFor='agency-masters-awarded'>
+                Bolsas Concedidas Para o Mestrado
+              </Label>
+              <Input
+                id='agency-masters-awarded'
+                name='masters_degree_awarded_scholarships'
+                type='number'
+                min={0}
+                step={1}
+                defaultValue={agency.masters_degree_awarded_scholarships}
+              />
+            </div>
 
-        <div className='space-y-1.5'>
-          <Label htmlFor='agency-doctorate-awarded'>
-            Bolsas Concedidas Para o Doutorado
-          </Label>
-          <Input
-            id='agency-doctorate-awarded'
-            name='doctorate_degree_awarded_scholarships'
-            type='number'
-            min={0}
-            step={1}
-            defaultValue={agency.doctorate_degree_awarded_scholarships}
-          />
-        </div>
+            <div className='space-y-1.5'>
+              <Label htmlFor='agency-doctorate-awarded'>
+                Bolsas Concedidas Para o Doutorado
+              </Label>
+              <Input
+                id='agency-doctorate-awarded'
+                name='doctorate_degree_awarded_scholarships'
+                type='number'
+                min={0}
+                step={1}
+                defaultValue={agency.doctorate_degree_awarded_scholarships}
+              />
+            </div>
+          </>
+        )}
       </div>
 
       <div className='mt-6 flex justify-end gap-2 border-t border-gray-200 pt-4'>

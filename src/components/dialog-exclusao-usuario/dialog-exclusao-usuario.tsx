@@ -12,6 +12,7 @@ import {
 import { getScholarshipStatusLabel } from '@/constants/status.constant'
 import { getUserRoleLabel } from '@/constants/user-role.constant'
 import { formatScholarshipPeriod } from '@/helpers/scholarship.helper'
+import { getAgencyLabel } from '@/helpers/agency.helper'
 import type { ManagedUser, ScholarshipSummary } from '@/types'
 
 export interface DialogExclusaoUsuarioProps {
@@ -19,12 +20,7 @@ export interface DialogExclusaoUsuarioProps {
   isOpen: boolean
   onClose: () => void
   onConfirm: (user: ManagedUser) => void
-  /**
-   * Bolsas ativas (nao finalizadas) do usuario. Com alguma, a exclusao fica
-   * bloqueada e o dialogo mostra o link de cada bolsa.
-   */
   activeScholarships?: ScholarshipSummary[]
-  /** Enquanto as bolsas sao buscadas, a exclusao fica desabilitada. */
   isCheckingScholarships?: boolean
 }
 
@@ -34,7 +30,10 @@ function scholarshipTitle(
 ): string {
   const parts = [
     showStudent ? scholarship.student?.name : null,
-    scholarship.agency_name,
+    getAgencyLabel({
+      agencyName: scholarship.agency_name,
+      customAgencyName: scholarship.custom_agency_name,
+    }),
     scholarship.enrollment_program,
   ].filter(Boolean)
 

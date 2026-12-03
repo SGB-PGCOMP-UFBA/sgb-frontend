@@ -12,6 +12,7 @@ const scholarship = (
   scholarship_ends_at: '2026-02-28',
   extension_ends_at: null,
   agency_name: 'CAPES',
+  custom_agency_name: null,
   allocation_name: null,
   enrollment_number: '2024000001',
   enrollment_program: 'MESTRADO',

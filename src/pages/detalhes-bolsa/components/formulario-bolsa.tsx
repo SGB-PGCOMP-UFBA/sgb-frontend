@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AvisoDuracaoBolsa } from '@/components/aviso-duracao-bolsa'
+import { CampoNomeAgencia } from '@/components/campo-nome-agencia'
 import { DateField } from '@/components/date-field'
 import { DetailSection } from '@/components/detail-section'
 import { InfoItem } from '@/components/info-item'
@@ -13,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { isOtherAgency } from '@/helpers/agency.helper'
 import { toCalendarDate } from '@/helpers/formatters.helper'
 import { readFormValues } from '@/helpers/form-values.helper'
 import { useFormChanges } from '@/hooks/use-form-changes'
@@ -39,10 +41,6 @@ export interface FormularioBolsaProps {
   onSubmit: (values: ScholarshipFormValues) => Promise<boolean>
 }
 
-/**
- * Orientadores ativos, mais o atual mesmo que inativo, para o select nao
- * perder o valor salvo.
- */
 function selectableAdvisors(
   advisors: AdvisorDetailed[],
   currentId: number | undefined
@@ -69,6 +67,10 @@ function FormularioBolsa({
   const [program, setProgram] = useState<string | undefined>(
     enrollment?.enrollment_program
   )
+  const [agencyId, setAgencyId] = useState(agency ? String(agency.id) : '')
+  const selectedAgencyName = options.agencies.find(
+    option => String(option.id) === agencyId
+  )?.value
   const advisors = selectableAdvisors(options.advisors, advisor?.id)
   const { formProps, hasChanges } = useFormChanges()
 
@@ -112,6 +114,7 @@ function FormularioBolsa({
             <Select
               name='agency_id'
               defaultValue={agency ? String(agency.id) : undefined}
+              onValueChange={setAgencyId}
               required
             >
               <SelectTrigger id='edit-agency'>
@@ -126,6 +129,13 @@ function FormularioBolsa({
               </SelectContent>
             </Select>
           </div>
+
+          {isOtherAgency(selectedAgencyName) && (
+            <CampoNomeAgencia
+              id='edit-custom-agency-name'
+              defaultValue={scholarship.custom_agency_name}
+            />
+          )}
 
           <div className='space-y-1.5'>
             <Label htmlFor='edit-allocation'>Alocação</Label>

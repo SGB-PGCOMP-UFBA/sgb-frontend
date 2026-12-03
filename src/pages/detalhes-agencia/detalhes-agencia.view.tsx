@@ -9,6 +9,7 @@ import { DetailActionButton } from '@/components/detail-action-button'
 import { DialogExclusaoAgencia } from '@/components/dialog-exclusao-agencia'
 import { InfoItem } from '@/components/info-item'
 import { Button } from '@/components/ui/button'
+import { getAwardedSlotsDisplay } from '@/helpers/agency.helper'
 import { formatDate } from '@/helpers/formatters.helper'
 import {
   AGENCY_DELETE_BLOCKED,
@@ -128,7 +129,7 @@ function DetalhesAgenciaView({
         <dl className={GRID_CLASS}>
           <InfoItem
             label='Concedidas para o mestrado'
-            value={agency.masters_degree_awarded_scholarships}
+            value={getAwardedSlotsDisplay(agency, 'MESTRADO')}
           />
           <InfoItem
             label='Alocadas no mestrado'
@@ -140,7 +141,7 @@ function DetalhesAgenciaView({
           />
           <InfoItem
             label='Concedidas para o doutorado'
-            value={agency.doctorate_degree_awarded_scholarships}
+            value={getAwardedSlotsDisplay(agency, 'DOUTORADO')}
           />
           <InfoItem
             label='Alocadas no doutorado'

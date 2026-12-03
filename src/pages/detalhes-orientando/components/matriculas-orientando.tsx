@@ -1,4 +1,5 @@
 import { CustomChip } from '@/components'
+import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
 import { DetailSection } from '@/components/detail-section'
 import { InfoItem } from '@/components/info-item'
 import {
@@ -11,12 +12,16 @@ const NOT_INFORMED = 'Não informado'
 const GRID_CLASS =
   'grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3'
 
-function chip(value: string | undefined, type: 'agency' | 'program' | 'status') {
+function chip(
+  value: string | undefined,
+  type: 'agency' | 'program' | 'status',
+  label?: string
+) {
   if (!value) return NOT_INFORMED
 
   return (
     <span className='inline-block'>
-      <CustomChip value={value} type={type} />
+      <CustomChip value={value} type={type} label={label} />
     </span>
   )
 }
@@ -78,7 +83,11 @@ function MatriculasOrientando({ enrollments }: MatriculasOrientandoProps) {
                   <dl className={GRID_CLASS}>
                     <InfoItem
                       label='Agência'
-                      value={chip(scholarship.agency?.name, 'agency')}
+                      value={chip(
+                        scholarship.agency?.name,
+                        'agency',
+                        getScholarshipAgencyLabel(scholarship)
+                      )}
                     />
                     <InfoItem
                       label='Situação'

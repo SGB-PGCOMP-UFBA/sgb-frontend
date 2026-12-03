@@ -4,6 +4,7 @@ import { MdWork } from 'react-icons/md'
 import AppLayout from '@/components/app-layout'
 import Loading from '@/components/loading'
 import { CustomChip } from '@/components'
+import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
 import { PageHeader } from '@/components/page-header'
 import { DetailSection } from '@/components/detail-section'
 import { InfoItem } from '@/components/info-item'
@@ -46,13 +47,14 @@ function orNotInformed(value: React.ReactNode) {
 
 function chip(
   value: string | undefined,
-  type: 'agency' | 'program' | 'status'
+  type: 'agency' | 'program' | 'status',
+  label?: string
 ) {
   if (!value) return NOT_INFORMED
 
   return (
     <span className='inline-block'>
-      <CustomChip value={value} type={type} />
+      <CustomChip value={value} type={type} label={label} />
     </span>
   )
 }
@@ -64,7 +66,6 @@ interface PersonSectionProps {
   onViewUser: (userId: number) => void
 }
 
-/** Bolsista ou orientador: so o nome e o atalho para a pagina do usuario. */
 function PersonSection({
   title,
   person,
@@ -136,7 +137,8 @@ function DetalhesBolsaView({
 
   const { student, advisor, enrollment, agency, allocation } = scholarship
   const canEdit = Boolean(enrollment && student)
-  const description = [agency?.name, enrollment?.enrollment_program]
+  const agencyLabel = getScholarshipAgencyLabel(scholarship)
+  const description = [agencyLabel, enrollment?.enrollment_program]
     .filter(Boolean)
     .join(' · ')
 
@@ -192,7 +194,10 @@ function DetalhesBolsaView({
                 label='Status'
                 value={chip(scholarship.status, 'status')}
               />
-              <InfoItem label='Agência' value={chip(agency?.name, 'agency')} />
+              <InfoItem
+                label='Agência'
+                value={chip(agency?.name, 'agency', agencyLabel)}
+              />
               <InfoItem
                 label='Alocação'
                 value={orNotInformed(allocation?.name)}

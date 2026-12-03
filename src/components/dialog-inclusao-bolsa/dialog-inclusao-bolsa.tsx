@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AvisoDuracaoBolsa } from '@/components/aviso-duracao-bolsa'
+import { CampoNomeAgencia } from '@/components/campo-nome-agencia'
 import { DateField } from '@/components/date-field'
 import { Button } from '@/components/ui/button'
 import {
@@ -19,6 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import type { EnrollmentDetailed, IdentifiedFilterOption } from '@/types'
+import { isOtherAgency } from '@/helpers/agency.helper'
 import { readFormValues } from '@/helpers/form-values.helper'
 
 export interface InclusaoBolsaFormFields {
@@ -27,6 +29,8 @@ export interface InclusaoBolsaFormFields {
   scholarship_starts_at: string
   scholarship_ends_at: string
   allocation_name: string
+  /** So existe no formulario quando a agencia e OUTRAS. */
+  custom_agency_name?: string
 }
 
 export interface InclusaoBolsaSubmitValues extends InclusaoBolsaFormFields {
@@ -52,7 +56,6 @@ function DialogInclusaoBolsa(props: DialogInclusaoBolsaProps) {
     enrollment,
   } = props
 
-  // O termino nao tem limite: passar da duracao do curso so gera aviso.
   const [startsAt, setStartsAt] = useState<Date | null>(null)
   const [endsAt, setEndsAt] = useState<Date | null>(null)
   const [agency, setAgency] = useState('')
@@ -108,6 +111,13 @@ function DialogInclusaoBolsa(props: DialogInclusaoBolsaProps) {
                 maxLength={14}
               />
             </div>
+
+            {isOtherAgency(agency) && (
+              <CampoNomeAgencia
+                id='input-custom-agency-name'
+                className='sm:col-span-2'
+              />
+            )}
 
             {agency === 'CAPES' && (
               <div className='flex justify-center sm:col-span-2'>
