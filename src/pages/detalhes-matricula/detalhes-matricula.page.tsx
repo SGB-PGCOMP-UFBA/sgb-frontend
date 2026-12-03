@@ -6,8 +6,8 @@ import { readRouteId, readStartEditing } from '@/helpers/detail-route.helper'
 import { formDateToApi } from '@/helpers/formatters.helper'
 import {
   findStudentEnrollment,
-  hasOngoingScholarship,
-  ONGOING_SCHOLARSHIP_BLOCKED,
+  getAddScholarshipDisabledReason,
+  getNewScholarshipAgencies,
   toCreateScholarshipPayload,
 } from '@/helpers/student-records.helper'
 import { useStudentArea } from '@/hooks/use-student-area'
@@ -79,11 +79,11 @@ function DetalhesMatricula() {
       enrollment={enrollment}
       startEditing={readStartEditing(location.state)}
       advisors={advisors}
-      agencies={agencies}
+      agencies={student ? getNewScholarshipAgencies(student, agencies) : agencies}
       allocations={allocations}
       addScholarshipDisabledReason={
-        student && hasOngoingScholarship(student)
-          ? ONGOING_SCHOLARSHIP_BLOCKED
+        student
+          ? getAddScholarshipDisabledReason(student, agencies)
           : undefined
       }
       onBack={() => navigate(STUDENT_AREA_PATH)}

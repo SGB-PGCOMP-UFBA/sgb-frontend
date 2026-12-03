@@ -8,10 +8,6 @@ import type {
   ScholarshipStatus,
 } from '@/types'
 
-/**
- * Mesma regra do back (`occupiesSlot`): toda bolsa que nao foi finalizada
- * ainda ocupa a cota e impede excluir o bolsista ou o orientador.
- */
 export function isActiveScholarship(scholarship: {
   status: ScholarshipStatus
 }): boolean {
@@ -41,9 +37,9 @@ export function formatScholarshipPeriod(
   )} a ${formatCalendarDate(end)}`
 }
 
-/** Campos do formulario de edicao da bolsa, como chegam do `FormData`. */
 export interface ScholarshipFormValues {
   agency_id: string
+  custom_agency_name?: string
   allocation_id: string
   salary: string
   scholarship_starts_at: string
@@ -61,16 +57,11 @@ export interface ScholarshipUpdatePayloads {
   scholarship: UpdateScholarshipPayload
 }
 
-/** "R$ 2.100,50" -> 2100.5 */
 function parseMoney(value: string): number {
   const normalized = value.replace(/[^\d,]/g, '').replace(',', '.')
   return normalized ? Number(normalized) : 0
 }
 
-/**
- * Monta as atualizacoes de matricula e de bolsa a partir do formulario. O
- * bolsista nao muda: o back localiza a matricula e a bolsa pelo e-mail dele.
- */
 export function toScholarshipUpdatePayloads(
   scholarship: ScholarshipDetailedWithRelations,
   values: ScholarshipFormValues
@@ -91,6 +82,7 @@ export function toScholarshipUpdatePayloads(
       enrollment_id: enrollment.id,
       student_email: student.email,
       agency_id: values.agency_id,
+      custom_agency_name: values.custom_agency_name?.trim() || null,
       allocation_id: values.allocation_id || null,
       salary: parseMoney(values.salary),
       scholarship_starts_at: formDateToApi(values.scholarship_starts_at),
@@ -100,13 +92,8 @@ export function toScholarshipUpdatePayloads(
   }
 }
 
-/** Filtros da pagina de bolsas, todos sempre preenchidos. */
 export type ScholarshipListFilters = Required<ScholarshipFilters>
 
-/**
- * A pagina abre nas bolsas em andamento, as que terminam antes primeiro. O
- * restante fica em "Todos" e sem busca. "Resetar filtros" volta para ca.
- */
 export const DEFAULT_SCHOLARSHIP_LIST_FILTERS: ScholarshipListFilters = {
   scholarshipStatus: 'ON_GOING',
   agencyName: 'ALL',
@@ -128,11 +115,9 @@ const SCHOLARSHIP_LIST_PARAMS: Record<keyof ScholarshipListFilters, string> = {
   orderBy: 'ordem',
 }
 
-// "ALL" tambem vai para a URL, ja que o padrao do status nao e "Todos".
 const STATUS_VALUES = ['ALL', 'INACTIVE', 'ON_GOING', 'EXTENDED', 'FINISHED']
 const PROGRAM_VALUES = ['MESTRADO', 'DOUTORADO']
 
-/** Status ou curso que nao existem caem no padrao, em vez de quebrar a busca. */
 function isAccepted(key: keyof ScholarshipListFilters, value: string) {
   if (key === 'scholarshipStatus') return STATUS_VALUES.includes(value)
   if (key === 'programName') return PROGRAM_VALUES.includes(value)
@@ -153,10 +138,6 @@ export function readScholarshipListFilters(
   return filters
 }
 
-/**
- * Filtros -> search params. So entra o que difere do padrao, para o link
- * ficar curto; a busca por nome vai como foi digitada.
- */
 export function toScholarshipListParams(
   filters: Partial<ScholarshipListFilters>
 ): URLSearchParams {
@@ -177,7 +158,6 @@ export function toScholarshipListParams(
   return params
 }
 
-/** Link pronto para a pagina de bolsas com os filtros informados. */
 export function buildScholarshipListUrl(
   filters: Partial<ScholarshipListFilters>
 ): string {

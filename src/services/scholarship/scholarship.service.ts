@@ -16,6 +16,7 @@ export interface CreateScholarshipPayload {
   student_email: string
   enrollment_number: string
   agency_name: string
+  custom_agency_name?: string
   allocation_name: string
   scholarship_starts_at: ApiDate | null
   scholarship_ends_at: ApiDate | null
@@ -27,6 +28,7 @@ export interface UpdateScholarshipPayload {
   enrollment_id: number
   student_email: string
   agency_id?: number | string
+  custom_agency_name?: string | null
   allocation_id?: number | string | null
   scholarship_starts_at?: ApiDate | null
   scholarship_ends_at?: ApiDate | null

@@ -1,13 +1,14 @@
+import { isOtherAgency } from '@/helpers/agency.helper'
 import { formDateToApi } from '@/helpers/formatters.helper'
 import type { CreateScholarshipPayload } from '@/services/scholarship'
 import type {
   EnrollmentDetailedWithFullRelations,
   EnrollmentProgram,
+  IdentifiedFilterOption,
   ScholarshipDetailedWithFullRelations,
   StudentDetailedWithFullRelations,
 } from '@/types'
 
-/** Bolsa do estudante com a matrícula a que pertence. */
 export interface StudentScholarship
   extends ScholarshipDetailedWithFullRelations {
   enrollment_id: number
@@ -16,7 +17,7 @@ export interface StudentScholarship
 }
 
 export const ONGOING_SCHOLARSHIP_BLOCKED =
-  'Não é possível adicionar uma nova bolsa, pois você já possui uma bolsa em andamento.'
+  'Não é possível adicionar uma nova bolsa, pois você já possui uma bolsa institucional em andamento.'
 
 export function listStudentScholarships(
   student: StudentDetailedWithFullRelations
@@ -48,18 +49,37 @@ export function findStudentScholarship(
   )
 }
 
-/** O estudante só pode ter uma bolsa em andamento ou estendida por vez. */
-export function hasOngoingScholarship(
+export function hasOngoingInstitutionalScholarship(
   student: StudentDetailedWithFullRelations
 ): boolean {
   return student.enrollments.some(enrollment =>
     enrollment.scholarships.some(
-      ({ status }) => status === 'ON_GOING' || status === 'EXTENDED'
+      ({ status, agency }) =>
+        (status === 'ON_GOING' || status === 'EXTENDED') &&
+        !isOtherAgency(agency?.name)
     )
   )
 }
 
-/** "R$ 1.234,56" vira 1234.56. */
+export function getNewScholarshipAgencies(
+  student: StudentDetailedWithFullRelations,
+  agencies: IdentifiedFilterOption[]
+): IdentifiedFilterOption[] {
+  return hasOngoingInstitutionalScholarship(student)
+    ? agencies.filter(({ value }) => isOtherAgency(value))
+    : agencies
+}
+
+export function getAddScholarshipDisabledReason(
+  student: StudentDetailedWithFullRelations,
+  agencies: IdentifiedFilterOption[]
+): string | undefined {
+  return hasOngoingInstitutionalScholarship(student) &&
+    getNewScholarshipAgencies(student, agencies).length === 0
+    ? ONGOING_SCHOLARSHIP_BLOCKED
+    : undefined
+}
+
 export function parseSalary(value: string): number {
   return Number(value.replace(/[^\d,]/g, '').replace(',', '.'))
 }
@@ -71,15 +91,21 @@ export interface NewScholarshipValues {
   scholarship_starts_at: string
   scholarship_ends_at: string
   salary: string
+  custom_agency_name?: string
 }
 
-/** Payload do POST de bolsa a partir do formulário de inclusão. */
 export function toCreateScholarshipPayload(
   values: NewScholarshipValues,
   studentEmail: string
 ): CreateScholarshipPayload {
+  const { custom_agency_name, ...fields } = values
+  const customAgencyName = custom_agency_name?.trim()
+
   return {
-    ...values,
+    ...fields,
+    ...(isOtherAgency(values.agency_name) && customAgencyName
+      ? { custom_agency_name: customAgencyName }
+      : {}),
     student_email: studentEmail,
     scholarship_starts_at: formDateToApi(values.scholarship_starts_at),
     scholarship_ends_at: formDateToApi(values.scholarship_ends_at),

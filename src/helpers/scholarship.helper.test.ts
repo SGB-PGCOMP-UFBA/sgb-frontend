@@ -89,12 +89,28 @@ describe('toScholarshipUpdatePayloads', () => {
       enrollment_id: 12,
       student_email: 'igor@ufba.br',
       agency_id: '1',
+      custom_agency_name: null,
       allocation_id: '2',
       salary: 2100.5,
       scholarship_starts_at: '2026-07-15',
       scholarship_ends_at: '2027-05-11',
       extension_ends_at: null,
     })
+  })
+
+  it('com OUTRAS, envia o nome da agência sem espaços nas pontas', () => {
+    const payloads = toScholarshipUpdatePayloads(scholarship, {
+      ...values,
+      custom_agency_name: '  Projeto X  ',
+    })
+
+    expect(payloads?.scholarship.custom_agency_name).toBe('Projeto X')
+  })
+
+  it('sem o campo de nome da agência, envia null para limpar', () => {
+    const payloads = toScholarshipUpdatePayloads(scholarship, values)
+
+    expect(payloads?.scholarship.custom_agency_name).toBeNull()
   })
 
   it('sem alocação escolhida envia null', () => {

@@ -169,6 +169,8 @@ export interface ScholarshipSimplified {
   allocation_id: number | null
   enrollment_id: number
   status: ScholarshipStatus
+  /** Nome livre da agencia; so vem preenchido quando a agencia e OUTRAS. */
+  custom_agency_name: string | null
   created_at: DateString
   updated_at: DateString
 }
@@ -191,6 +193,7 @@ export interface ScholarshipDetailedWithRelations {
   scholarship_ends_at: DateString
   extension_ends_at: DateString | null
   salary: number | null
+  custom_agency_name: string | null
   created_at: DateString
   updated_at: DateString
   agency: AgencySimplified | null
@@ -214,6 +217,7 @@ export interface ScholarshipSummary {
   scholarship_ends_at: DateString
   extension_ends_at: DateString | null
   agency_name: string | null
+  custom_agency_name: string | null
   allocation_name: string | null
   enrollment_number: string | null
   enrollment_program: EnrollmentProgram | null
@@ -229,6 +233,7 @@ export interface ScholarshipDetailedWithFullRelations {
   scholarship_ends_at: DateString
   extension_ends_at: DateString | null
   salary: number | null
+  custom_agency_name: string | null
   created_at: DateString
   updated_at: DateString
   agency: AgencySimplified | null

@@ -4,6 +4,7 @@ import {
   ActionMenuItem,
   ActionMenuSeparator,
 } from '@/components/action-menu'
+import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
 import type { StudentScholarship } from '@/helpers/student-records.helper'
 
 export interface MenuAcoesBolsaEstudanteProps {
@@ -19,7 +20,7 @@ function MenuAcoesBolsaEstudante({
   onEdit,
   onDelete,
 }: MenuAcoesBolsaEstudanteProps) {
-  const agency = scholarship.agency?.name ?? 'sem agência'
+  const agency = getScholarshipAgencyLabel(scholarship) || 'sem agência'
 
   return (
     <ActionMenu label={`Ações para a bolsa ${agency}`}>

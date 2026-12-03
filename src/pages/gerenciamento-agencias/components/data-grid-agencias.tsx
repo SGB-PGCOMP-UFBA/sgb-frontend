@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { DataTable } from '@/components/data-table'
 import type { DataTableColumn } from '@/components/data-table/data-table.type'
 import { DialogExclusaoAgencia } from '@/components/dialog-exclusao-agencia'
+import { getAwardedSlotsDisplay } from '@/helpers/agency.helper'
 import { formatDate } from '@/helpers/formatters.helper'
 import { MenuAcoesAgencia } from './menu-acoes-agencia'
 import type { AgencyDetailed } from '@/types'
@@ -46,10 +47,10 @@ function DataGridAgencias({
         align: 'center',
         cell: row => (
           <p className='overflow-auto'>
-            {row.masters_degree_awarded_scholarships}
+            {getAwardedSlotsDisplay(row, 'MESTRADO')}
           </p>
         ),
-        csv: row => row.masters_degree_awarded_scholarships,
+        csv: row => getAwardedSlotsDisplay(row, 'MESTRADO'),
       },
       {
         id: 'masters_degree_allocated_scholarships',
@@ -70,10 +71,10 @@ function DataGridAgencias({
         align: 'center',
         cell: row => (
           <p className='overflow-auto'>
-            {row.doctorate_degree_awarded_scholarships}
+            {getAwardedSlotsDisplay(row, 'DOUTORADO')}
           </p>
         ),
-        csv: row => row.doctorate_degree_awarded_scholarships,
+        csv: row => getAwardedSlotsDisplay(row, 'DOUTORADO'),
       },
       {
         id: 'doctorate_degree_allocated_scholarships',
