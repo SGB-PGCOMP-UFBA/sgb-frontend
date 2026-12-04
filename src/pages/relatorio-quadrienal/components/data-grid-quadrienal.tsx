@@ -65,12 +65,12 @@ function DataGridQuadrienal({ data }: DataGridQuadrienalProps) {
                     counts={agency.onGoingCount}
                   />
                   <StatusRow
-                    label='Bolsas Prorrogadas'
-                    counts={agency.extendedCount}
-                  />
-                  <StatusRow
                     label='Bolsas Finalizadas'
                     counts={agency.finishedCount}
+                  />
+                  <StatusRow
+                    label='Prorrogadas no período (já incluídas acima)'
+                    counts={agency.extendedCount}
                   />
                 </div>
               </div>

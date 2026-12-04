@@ -18,19 +18,18 @@ export interface ReportTotals {
 type CountPicker = (agency: AgencyScholarshipReport) => DegreeCount
 
 /**
- * Bolsas da agência no período: a soma dos baldes de status. Calculada aqui,
+ * Bolsas da agência no período: em andamento + finalizadas. Calculada aqui,
  * e não lida de outro campo, para que o total sempre feche com os subtotais.
+ * As prorrogadas ficam de fora da soma: cada uma delas já está em andamento
+ * ou finalizada.
  */
 const pickTotal: CountPicker = agency => ({
-  masters:
-    agency.onGoingCount.masters +
-    agency.extendedCount.masters +
-    agency.finishedCount.masters,
-  phd:
-    agency.onGoingCount.phd +
-    agency.extendedCount.phd +
-    agency.finishedCount.phd,
+  masters: agency.onGoingCount.masters + agency.finishedCount.masters,
+  phd: agency.onGoingCount.phd + agency.finishedCount.phd,
 })
+
+const pickExtended: CountPicker = agency => agency.extendedCount
+const pickFinished: CountPicker = agency => agency.finishedCount
 
 const PROGRAMS = [
   { key: 'masters', label: 'Mestrado' },
@@ -54,8 +53,8 @@ export function sumReportTotals(data: AgencyScholarshipReport[]): ReportTotals {
   return {
     total: sumDegreeCounts(data, pickTotal),
     onGoing: sumDegreeCounts(data, agency => agency.onGoingCount),
-    extended: sumDegreeCounts(data, agency => agency.extendedCount),
-    finished: sumDegreeCounts(data, agency => agency.finishedCount),
+    extended: sumDegreeCounts(data, pickExtended),
+    finished: sumDegreeCounts(data, pickFinished),
   }
 }
 
@@ -100,10 +99,11 @@ export function buildReportSummaryText(
   period: ReportPeriod,
   data: AgencyScholarshipReport[]
 ): string {
-  const pickFinished: CountPicker = agency => agency.finishedCount
   const active = sumDegreeCounts(data, pickTotal)
+  const extended = sumDegreeCounts(data, pickExtended)
   const finished = sumDegreeCounts(data, pickFinished)
   const activeTotal = active.masters + active.phd
+  const extendedTotal = extended.masters + extended.phd
   const finishedTotal = finished.masters + finished.phd
   const periodText = describeReportPeriod(period)
 
@@ -112,11 +112,18 @@ export function buildReportSummaryText(
     `há ${activeTotal} ${activeTotal === 1 ? 'bolsa ativa' : 'bolsas ativas'}` +
     `${describeByProgramAndAgency(data, pickTotal)}.`
 
+  const extendedSentence =
+    extendedTotal === 0
+      ? 'Dessas, nenhuma foi prorrogada no período.'
+      : `Dessas, ${extendedTotal} ` +
+        `${extendedTotal === 1 ? 'foi prorrogada' : 'foram prorrogadas'} ` +
+        `no período${describeByProgramAndAgency(data, pickExtended)}.`
+
   const finishedSentence =
     'Nesse mesmo período ' +
     `${finishedTotal === 1 ? 'foi finalizada' : 'foram finalizadas'} ` +
     `${finishedTotal} ${finishedTotal === 1 ? 'bolsa' : 'bolsas'}` +
     `${describeByProgramAndAgency(data, pickFinished)}.`
 
-  return `${activeSentence} ${finishedSentence}`
+  return `${activeSentence} ${extendedSentence} ${finishedSentence}`
 }

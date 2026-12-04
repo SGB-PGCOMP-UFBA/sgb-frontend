@@ -68,8 +68,8 @@ function ResumoRelatorioQuadrienal({
       <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
         <ResumoStat label='Bolsas no período' counts={totals.total} />
         <ResumoStat label='Em andamento' counts={totals.onGoing} />
-        <ResumoStat label='Prorrogadas' counts={totals.extended} />
         <ResumoStat label='Finalizadas' counts={totals.finished} />
+        <ResumoStat label='Prorrogadas no período' counts={totals.extended} />
       </div>
       {isSummaryTextVisible && summaryText && (
         <div

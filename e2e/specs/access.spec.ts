@@ -130,7 +130,12 @@ test.describe('renovação da sessão', () => {
     })
     expect(logout.status()).toBe(204)
     await storeSession(page, { ...renewed, access_token: 'token-recusado' })
-    await page.goto('/orientandos')
+    // Com o refresh token revogado, o app manda para o login antes de a página
+    // terminar de carregar, e o Chromium aborta esta navegação. O que importa é
+    // onde ela termina, conferido logo abaixo.
+    await page.goto('/orientandos').catch((error: Error) => {
+      if (!error.message.includes('net::ERR_ABORTED')) throw error
+    })
 
     await expect(page).toHaveURL(/\/$/)
     expect(await storedSession(page)).toBeNull()
