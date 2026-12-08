@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { api } from '@/services'
+import { isOtherAgency } from '@/helpers/agency.helper'
 import { useApiData } from '@/hooks/use-api-data'
 import type { AgencyDetailed } from '@/types'
 import { TableTotalBolsasPorAgenciaView } from './table-total-bolsas-por-agencia.view'
@@ -12,7 +13,7 @@ export interface TableTotalBolsasPorAgenciaProps {
 
 function TableTotalBolsasPorAgencia(props: TableTotalBolsasPorAgenciaProps) {
   const { data, isLoading } = useApiData(api.agency.getAgencys, EMPTY_AGENCIES)
-  const agencies = useMemo(() => data.filter(item => item.name !== 'OUTRAS'), [data])
+  const agencies = useMemo(() => data.filter(item => !isOtherAgency(item.name)), [data])
 
   return (
     <TableTotalBolsasPorAgenciaView

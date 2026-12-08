@@ -6,8 +6,8 @@ import { DialogInclusaoBolsa } from '@/components/dialog-inclusao-bolsa'
 import type { InclusaoBolsaSubmitValues } from '@/components/dialog-inclusao-bolsa'
 import { formatPhone, formatCalendarDate } from '@/helpers/formatters.helper'
 import {
-  hasOngoingScholarship,
-  ONGOING_SCHOLARSHIP_BLOCKED,
+  getAddScholarshipDisabledReason,
+  getNewScholarshipAgencies,
 } from '@/helpers/student-records.helper'
 import { CustomChip } from '@/components'
 import { MenuAcoesMatricula } from './menu-acoes-matricula'
@@ -44,9 +44,10 @@ function DataGridMatriculas({
     useState<MatriculaRow | null>(null)
   const [deletingEnrollment, setDeletingEnrollment] =
     useState<MatriculaRow | null>(null)
-  const addScholarshipDisabledReason = hasOngoingScholarship(data)
-    ? ONGOING_SCHOLARSHIP_BLOCKED
-    : undefined
+  const addScholarshipDisabledReason = getAddScholarshipDisabledReason(
+    data,
+    agencies
+  )
 
   const columns = useMemo<DataTableColumn<MatriculaRow>[]>(
     () => [
@@ -154,7 +155,7 @@ function DataGridMatriculas({
           isOpen={Boolean(addingScholarshipTo)}
           onClose={() => setAddingScholarshipTo(null)}
           onSubmit={onCreateScholarship}
-          agencies={agencies}
+          agencies={getNewScholarshipAgencies(data, agencies)}
           allocations={allocations}
           enrollment={addingScholarshipTo}
         />

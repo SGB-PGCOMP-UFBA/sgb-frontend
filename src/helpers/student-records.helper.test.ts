@@ -1,12 +1,17 @@
 import {
   findStudentEnrollment,
   findStudentScholarship,
-  hasOngoingScholarship,
+  getAddScholarshipDisabledReason,
+  getNewScholarshipAgencies,
+  hasOngoingInstitutionalScholarship,
+  ONGOING_SCHOLARSHIP_BLOCKED,
   listStudentScholarships,
   parseSalary,
   toCreateScholarshipPayload,
 } from './student-records.helper'
 import type {
+  AgencySimplified,
+  IdentifiedFilterOption,
   ScholarshipDetailedWithFullRelations,
   ScholarshipStatus,
   StudentDetailedWithFullRelations,
@@ -14,18 +19,20 @@ import type {
 
 function scholarship(
   id: number,
-  status: ScholarshipStatus
+  status: ScholarshipStatus,
+  agencyName = 'CAPES'
 ): ScholarshipDetailedWithFullRelations {
   return {
     id,
     status,
+    custom_agency_name: null,
     scholarship_starts_at: '2024-03-01',
     scholarship_ends_at: '2026-02-28',
     extension_ends_at: null,
     salary: 2100,
     created_at: '2024-01-01',
     updated_at: '2024-01-01',
-    agency: null,
+    agency: { id: 1, name: agencyName } as AgencySimplified,
     allocation: null,
   }
 }
@@ -82,9 +89,46 @@ describe('student-records.helper', () => {
     ['EXTENDED', true],
     ['FINISHED', false],
   ] as const)('bolsa %s conta como em andamento: %s', (status, expected) => {
-    expect(hasOngoingScholarship(student([scholarship(1, status)]))).toBe(
-      expected
-    )
+    expect(
+      hasOngoingInstitutionalScholarship(student([scholarship(1, status)]))
+    ).toBe(expected)
+  })
+
+  it('bolsa de OUTRAS em andamento não conta como institucional', () => {
+    expect(
+      hasOngoingInstitutionalScholarship(
+        student([scholarship(1, 'ON_GOING', 'OUTRAS')])
+      )
+    ).toBe(false)
+  })
+
+  describe('agências para uma bolsa nova', () => {
+    const AGENCIES: IdentifiedFilterOption[] = [
+      { id: 1, key: 'CAPES', value: 'CAPES' },
+      { id: 4, key: 'OUTRAS', value: 'OUTRAS' },
+    ]
+
+    it('sem bolsa institucional em andamento, oferece todas', () => {
+      const data = student([scholarship(1, 'ON_GOING', 'OUTRAS')])
+
+      expect(getNewScholarshipAgencies(data, AGENCIES)).toEqual(AGENCIES)
+      expect(getAddScholarshipDisabledReason(data, AGENCIES)).toBeUndefined()
+    })
+
+    it('com bolsa institucional em andamento, só oferece OUTRAS', () => {
+      const data = student([scholarship(1, 'ON_GOING')])
+
+      expect(getNewScholarshipAgencies(data, AGENCIES)).toEqual([AGENCIES[1]])
+      expect(getAddScholarshipDisabledReason(data, AGENCIES)).toBeUndefined()
+    })
+
+    it('com bolsa institucional em andamento e sem OUTRAS, bloqueia e diz o motivo', () => {
+      const data = student([scholarship(1, 'ON_GOING')])
+
+      expect(getAddScholarshipDisabledReason(data, [AGENCIES[0]])).toBe(
+        ONGOING_SCHOLARSHIP_BLOCKED
+      )
+    })
   })
 
   it('converte o valor em reais digitado', () => {
@@ -112,5 +156,39 @@ describe('student-records.helper', () => {
       scholarship_ends_at: '2026-02-28',
       salary: 2100,
     })
+  })
+
+  it('com OUTRAS, envia o nome da agência sem espaços nas pontas', () => {
+    const payload = toCreateScholarshipPayload(
+      {
+        enrollment_number: '202400000',
+        agency_name: 'OUTRAS',
+        custom_agency_name: '  Projeto X  ',
+        allocation_name: 'PGCOMP',
+        scholarship_starts_at: '01/03/2024',
+        scholarship_ends_at: '28/02/2026',
+        salary: 'R$ 2.100,00',
+      },
+      'bia@ufba.br'
+    )
+
+    expect(payload.custom_agency_name).toBe('Projeto X')
+  })
+
+  it('com agência institucional, não envia nome da agência', () => {
+    const payload = toCreateScholarshipPayload(
+      {
+        enrollment_number: '202400000',
+        agency_name: 'CAPES',
+        custom_agency_name: 'Projeto X',
+        allocation_name: 'PGCOMP',
+        scholarship_starts_at: '01/03/2024',
+        scholarship_ends_at: '28/02/2026',
+        salary: 'R$ 2.100,00',
+      },
+      'bia@ufba.br'
+    )
+
+    expect(payload).not.toHaveProperty('custom_agency_name')
   })
 })

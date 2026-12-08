@@ -46,7 +46,10 @@ const scholarship = {
 } as unknown as ScholarshipDetailedWithRelations
 
 const options: ScholarshipFormOptions = {
-  agencies: [{ id: 1, key: 'CAPES', value: 'CAPES' }],
+  agencies: [
+    { id: 1, key: 'CAPES', value: 'CAPES' },
+    { id: 4, key: 'OUTRAS', value: 'OUTRAS' },
+  ],
   allocations: [{ id: 2, key: 'REMOTO', value: 'REMOTO' }],
   advisors: [
     advisor(4, 'Ana Orientadora', 'ACTIVE'),
@@ -114,6 +117,42 @@ describe('FormularioBolsa', () => {
       'Carregando opções de edição'
     )
     expect(screen.queryByRole('form')).not.toBeInTheDocument()
+  })
+
+  describe('nome da agência', () => {
+    it('com agência institucional, não pede o nome', () => {
+      renderForm()
+
+      expect(
+        screen.queryByLabelText('Sigla da agência')
+      ).not.toBeInTheDocument()
+    })
+
+    it('com OUTRAS salva, mostra o nome guardado e obrigatório', () => {
+      renderForm(
+        {},
+        {
+          agency: { id: 4, name: 'OUTRAS' },
+          custom_agency_name: 'Projeto X',
+        } as Partial<ScholarshipDetailedWithRelations>
+      )
+
+      const input = screen.getByLabelText('Sigla da agência')
+      expect(input).toHaveValue('Projeto X')
+      expect(input).toBeRequired()
+    })
+
+    it('ao trocar para OUTRAS, passa a pedir o nome', () => {
+      renderForm()
+      const form = screen.getByRole('form', { name: 'Editar bolsa' })
+      const agency = form.querySelector(
+        'select[name="agency_id"]'
+      ) as HTMLSelectElement
+
+      fireEvent.change(agency, { target: { value: '4' } })
+
+      expect(screen.getByLabelText('Sigla da agência')).toHaveValue('')
+    })
   })
 
   describe('ao salvar', () => {

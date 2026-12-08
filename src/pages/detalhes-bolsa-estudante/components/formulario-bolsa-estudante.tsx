@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AvisoDuracaoBolsa } from '@/components/aviso-duracao-bolsa'
+import { CampoNomeAgencia } from '@/components/campo-nome-agencia'
 import { DateField } from '@/components/date-field'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -11,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { isOtherAgency } from '@/helpers/agency.helper'
 import { readFormValues } from '@/helpers/form-values.helper'
 import { toCalendarDate } from '@/helpers/formatters.helper'
 import type { StudentScholarship } from '@/helpers/student-records.helper'
@@ -19,6 +21,7 @@ import type { IdentifiedFilterOption } from '@/types'
 
 export interface FormularioBolsaEstudanteValues {
   agency_id: string
+  custom_agency_name?: string
   allocation_id: string
   scholarship_starts_at: string
   scholarship_ends_at: string
@@ -31,11 +34,9 @@ export interface FormularioBolsaEstudanteProps {
   agencies: IdentifiedFilterOption[]
   allocations: IdentifiedFilterOption[]
   onCancel: () => void
-  /** Devolve `true` quando salvou, para o formulário fechar. */
   onSubmit: (values: FormularioBolsaEstudanteValues) => Promise<boolean>
 }
 
-/** A extensão vai até seis meses depois do término da bolsa. */
 function sixMonthsAfter(date: Date | null): Date | null {
   if (!date) return null
   const limit = new Date(date)
@@ -50,13 +51,18 @@ function FormularioBolsaEstudante({
   onCancel,
   onSubmit,
 }: FormularioBolsaEstudanteProps) {
-  // O termino nao tem limite: passar da duracao do curso so gera aviso.
   const [startsAt, setStartsAt] = useState<Date | null>(
     toCalendarDate(scholarship.scholarship_starts_at)
   )
   const [endsAt, setEndsAt] = useState<Date | null>(
     toCalendarDate(scholarship.scholarship_ends_at)
   )
+  const [agencyId, setAgencyId] = useState(
+    scholarship.agency ? String(scholarship.agency.id) : ''
+  )
+  const selectedAgencyName = agencies.find(
+    agency => String(agency.id) === agencyId
+  )?.value
   const [isSaving, setIsSaving] = useState(false)
   const { formProps, hasChanges } = useFormChanges()
 
@@ -86,6 +92,7 @@ function FormularioBolsaEstudante({
           <Select
             name='agency_id'
             required
+            onValueChange={setAgencyId}
             defaultValue={
               scholarship.agency ? String(scholarship.agency.id) : undefined
             }
@@ -126,6 +133,14 @@ function FormularioBolsaEstudante({
             </SelectContent>
           </Select>
         </div>
+
+        {isOtherAgency(selectedAgencyName) && (
+          <CampoNomeAgencia
+            id='input-custom-agency-name'
+            className='sm:col-span-2'
+            defaultValue={scholarship.custom_agency_name}
+          />
+        )}
 
         <DateField
           id='scholarship_starts_at'

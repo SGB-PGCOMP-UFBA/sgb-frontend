@@ -2,12 +2,55 @@ import type { AgencyDetailed } from '@/types'
 
 export type SlotProgram = 'MESTRADO' | 'DOUTORADO'
 
+export const OTHER_AGENCY_NAME = 'OUTRAS'
+
+export const CUSTOM_AGENCY_NAME_MAX_LENGTH = 30
+
+export const UNLIMITED_SLOTS_LABEL = 'Sem limite'
+
+export function isOtherAgency(name: string | null | undefined): boolean {
+  return name?.trim().toUpperCase() === OTHER_AGENCY_NAME
+}
+
+export function getAgencyLabel({
+  agencyName,
+  customAgencyName,
+}: {
+  agencyName: string | null | undefined
+  customAgencyName?: string | null
+}): string {
+  const name = agencyName ?? ''
+  const custom = customAgencyName?.trim()
+
+  return isOtherAgency(name) && custom ? `${name} · ${custom}` : name
+}
+
+export function getScholarshipAgencyLabel(scholarship: {
+  agency: { name: string } | null
+  custom_agency_name?: string | null
+}): string {
+  return getAgencyLabel({
+    agencyName: scholarship.agency?.name,
+    customAgencyName: scholarship.custom_agency_name,
+  })
+}
+
 export interface ProgramFreeSlots {
   program: SlotProgram
-  /** Vagas concedidas ainda nao ocupadas; nunca negativo. */
   free: number
-  /** Bolsas ocupando vaga alem do concedido (0 quando cabe). */
+  unlimited?: boolean
   overAllocated: number
+}
+
+export function getAwardedSlotsDisplay(
+  agency: AgencyDetailed,
+  program: SlotProgram
+): number | string {
+  if (isOtherAgency(agency.name)) return UNLIMITED_SLOTS_LABEL
+
+  return program === 'MESTRADO'
+    ? agency.masters_degree_awarded_scholarships
+    : agency.doctorate_degree_awarded_scholarships
 }
 
 const PROGRAM_LABEL: Record<SlotProgram, string> = {
@@ -15,10 +58,6 @@ const PROGRAM_LABEL: Record<SlotProgram, string> = {
   DOUTORADO: 'doutorado',
 }
 
-/**
- * Vagas livres da agencia por curso: concedidas menos ocupadas, como o
- * `GET /v1/agency` calcula. Com curso no filtro, so ele; sem, os dois.
- */
 export function getFreeSlots(
   agency: AgencyDetailed,
   programName: string
@@ -27,6 +66,15 @@ export function getFreeSlots(
     programName === 'MESTRADO' || programName === 'DOUTORADO'
       ? [programName]
       : ['MESTRADO', 'DOUTORADO']
+
+  if (isOtherAgency(agency.name)) {
+    return programs.map(program => ({
+      program,
+      free: 0,
+      overAllocated: 0,
+      unlimited: true,
+    }))
+  }
 
   return programs.map(program => {
     const awarded =
@@ -47,8 +95,11 @@ export function getFreeSlots(
   })
 }
 
-/** Ex.: "3 de mestrado · 0 de doutorado (2 acima do concedido)". */
 export function describeFreeSlots(slots: ProgramFreeSlots[]): string {
+  if (slots.length > 0 && slots.every(({ unlimited }) => unlimited)) {
+    return 'sem limite'
+  }
+
   return slots
     .map(({ program, free, overAllocated }) => {
       const base = `${free} de ${PROGRAM_LABEL[program]}`

@@ -4,6 +4,7 @@ import { MdSchool } from 'react-icons/md'
 import AppLayout from '@/components/app-layout'
 import Loading from '@/components/loading'
 import { CustomChip } from '@/components'
+import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
 import { PageHeader } from '@/components/page-header'
 import { DetailSection } from '@/components/detail-section'
 import { DetailActionButton } from '@/components/detail-action-button'
@@ -35,7 +36,6 @@ export interface DetalhesMatriculaViewProps {
   advisors: AdvisorFilterOption[]
   agencies: IdentifiedFilterOption[]
   allocations: IdentifiedFilterOption[]
-  /** Motivo de não poder incluir bolsa, quando já há uma em andamento. */
   addScholarshipDisabledReason?: string
   onBack: () => void
   onUpdate: (values: FormularioMatriculaValues) => Promise<boolean>
@@ -220,6 +220,7 @@ function DetalhesMatriculaView({
                   <span className='inline-block'>
                     <CustomChip
                       value={scholarship.agency?.name ?? ''}
+                      label={getScholarshipAgencyLabel(scholarship)}
                       type='agency'
                     />
                   </span>
@@ -234,7 +235,9 @@ function DetalhesMatriculaView({
                 <Button
                   variant='outline'
                   size='sm'
-                  aria-label={`Ver bolsa ${scholarship.agency?.name ?? ''}`.trim()}
+                  aria-label={`Ver bolsa ${getScholarshipAgencyLabel(
+                    scholarship
+                  )}`.trim()}
                   onClick={() => onViewScholarship(scholarship.id)}
                 >
                   <ExternalLink />

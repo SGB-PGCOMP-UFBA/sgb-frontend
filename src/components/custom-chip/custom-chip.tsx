@@ -14,6 +14,7 @@ export type CustomChipType =
 export interface CustomChipProps {
   type: CustomChipType
   value: string
+  label?: string
 }
 
 const chipVariants = cva(
@@ -60,11 +61,12 @@ const TONE_BY_KEY: Record<string, ChipTone> = {
 }
 
 export default function CustomChip(props: CustomChipProps) {
-  const { type, value } = props
+  const { type, value, label } = props
 
   const tone = TONE_BY_KEY[`${type}-${value}`.toLowerCase()] ?? 'default'
 
   const getLabel = () => {
+    if (label && label !== value) return label
     if (type === 'status') return getScholarshipStatusLabel(value).toUpperCase()
     if (type === 'user-status') return getUserStatusLabel(value).toUpperCase()
 

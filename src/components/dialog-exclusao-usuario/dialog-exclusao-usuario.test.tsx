@@ -33,6 +33,7 @@ function scholarship(
     scholarship_ends_at: '2026-02-28',
     extension_ends_at: null,
     agency_name: 'CAPES',
+    custom_agency_name: null,
     allocation_name: null,
     enrollment_number: '2024001',
     enrollment_program: 'MESTRADO',
@@ -95,6 +96,19 @@ describe('DialogExclusaoUsuario', () => {
     expect(deleteButton).toBeDisabled()
     fireEvent.click(deleteButton)
     expect(onConfirm).not.toHaveBeenCalled()
+  })
+
+  it('mostra o nome livre da agência nas bolsas de OUTRAS', () => {
+    renderDialog({
+      activeScholarships: [
+        scholarship({
+          agency_name: 'OUTRAS',
+          custom_agency_name: 'Projeto Atlas',
+        }),
+      ],
+    })
+
+    expect(screen.getByText(/OUTRAS · Projeto Atlas/)).toBeInTheDocument()
   })
 
   it('fecha o diálogo ao seguir o link da bolsa', () => {

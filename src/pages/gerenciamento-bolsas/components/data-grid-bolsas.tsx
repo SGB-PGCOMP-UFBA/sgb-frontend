@@ -5,6 +5,7 @@ import { DataTable } from '@/components/data-table'
 import type { DataTableColumn } from '@/components/data-table/data-table.type'
 import { formatCalendarDate } from '@/helpers/formatters.helper'
 import { CustomChip } from '@/components'
+import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
 import { AvisoDuracaoBolsa } from '@/components/aviso-duracao-bolsa'
 import { DialogExclusaoBolsa } from '@/components/dialog-exclusao-bolsa'
 import { MenuAcoesBolsa } from './menu-acoes-bolsa'
@@ -82,8 +83,14 @@ function DataGridBolsas(props: DataGridBolsasProps) {
         id: 'agencyName',
         header: 'Agência',
         width: 100,
-        cell: (row) => <CustomChip value={row.agency?.name ?? ''} type="agency" />,
-        csv: (row) => row.agency?.name
+        cell: (row) => (
+          <CustomChip
+            value={row.agency?.name ?? ''}
+            label={getScholarshipAgencyLabel(row)}
+            type="agency"
+          />
+        ),
+        csv: (row) => getScholarshipAgencyLabel(row)
       },
       {
         id: 'active',

@@ -8,6 +8,7 @@ import {
   type StudentScholarship,
 } from '@/helpers/student-records.helper'
 import { CustomChip } from '@/components'
+import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
 import { MenuAcoesBolsaEstudante } from './menu-acoes-bolsa-estudante'
 import type { StudentDetailedWithFullRelations } from '@/types'
 
@@ -47,8 +48,14 @@ function DataGridBolsas({ data, onView, onEdit, onDelete }: DataGridBolsasProps)
         id: 'agencyName',
         header: 'Agência de Fomento',
         width: 120,
-        cell: (row) => <CustomChip value={row.agency?.name ?? ''} type="agency" />,
-        csv: (row) => row.agency?.name
+        cell: (row) => (
+          <CustomChip
+            value={row.agency?.name ?? ''}
+            label={getScholarshipAgencyLabel(row)}
+            type="agency"
+          />
+        ),
+        csv: (row) => getScholarshipAgencyLabel(row)
       },
       {
         id: 'status',

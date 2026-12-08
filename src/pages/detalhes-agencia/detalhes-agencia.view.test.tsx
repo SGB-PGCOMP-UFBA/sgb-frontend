@@ -87,6 +87,45 @@ describe('DetalhesAgenciaView', () => {
     expect(onDelete).not.toHaveBeenCalled()
   })
 
+  describe('com OUTRAS', () => {
+    const OUTRAS: AgencyDetailed = {
+      ...AGENCY,
+      id: 4,
+      name: 'OUTRAS',
+      masters_degree_awarded_scholarships: 0,
+      masters_degree_allocated_scholarships: 3,
+    }
+
+    it('mostra as concedidas como sem limite e mantém as alocadas', () => {
+      renderView({ agency: OUTRAS })
+
+      expect(screen.getAllByText('Sem limite')).toHaveLength(2)
+      expect(screen.getByText('3')).toBeInTheDocument()
+    })
+
+    it('na edição, não deixa mudar as concedidas e salva só a descrição', async () => {
+      const { onUpdate } = renderView({ agency: OUTRAS, startEditing: true })
+
+      expect(
+        screen.getByText('OUTRAS não tem limite de vagas.')
+      ).toBeInTheDocument()
+      expect(
+        screen.queryByLabelText('Bolsas Concedidas Para o Mestrado')
+      ).not.toBeInTheDocument()
+
+      fireEvent.change(screen.getByLabelText('Descrição'), {
+        target: { value: 'Bolsas de projeto' },
+      })
+      fireEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+
+      await waitFor(() =>
+        expect(onUpdate).toHaveBeenCalledWith({
+          description: 'Bolsas de projeto',
+        })
+      )
+    })
+  })
+
   it('quando a agência não existe, avisa e oferece voltar', () => {
     const { onBack } = renderView({ agency: null })
 

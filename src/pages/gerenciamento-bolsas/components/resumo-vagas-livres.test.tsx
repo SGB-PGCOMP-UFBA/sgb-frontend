@@ -19,6 +19,14 @@ const AGENCIES = [
     doctorate_degree_awarded_scholarships: 1,
     doctorate_degree_allocated_scholarships: 0,
   },
+  {
+    id: 3,
+    name: 'OUTRAS',
+    masters_degree_awarded_scholarships: 0,
+    masters_degree_allocated_scholarships: 4,
+    doctorate_degree_awarded_scholarships: 0,
+    doctorate_degree_allocated_scholarships: 2,
+  },
 ] as AgencyDetailed[]
 
 describe('ResumoVagasLivres', () => {
@@ -53,6 +61,17 @@ describe('ResumoVagasLivres', () => {
       'Vagas livres na CAPES: 1 de doutorado'
     )
     expect(screen.getByRole('status')).not.toHaveTextContent('mestrado')
+  })
+
+  it('com OUTRAS no filtro, diz que não há limite de vagas', () => {
+    render(
+      <ResumoVagasLivres agencies={AGENCIES} agencyName='OUTRAS' programName='ALL' />
+    )
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Vagas livres na OUTRAS: sem limite'
+    )
+    expect(screen.getByRole('status')).not.toHaveTextContent('acima')
   })
 
   it('enquanto as agências não carregam, não mostra nada', () => {
