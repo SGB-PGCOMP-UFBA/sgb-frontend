@@ -1,7 +1,7 @@
 /**
  * O e2e só roda contra servidores locais: no GitHub Actions o job sobe banco,
  * Mailpit, API e front no próprio runner; na máquina de quem desenvolve, o
- * `docker compose --profile e2e` do back faz o mesmo. Não existe ambiente de
+ * `npm run dev:e2e` faz o mesmo. Não existe ambiente de
  * teste hospedado, e produção tem dados reais, então qualquer URL que não seja
  * local interrompe a suíte antes do primeiro request.
  */
@@ -20,6 +20,10 @@ function localUrl(name: string, fallback: string): string {
   return value.replace(/\/$/, '')
 }
 
-export const API_URL = localUrl('E2E_API_URL', 'http://localhost:3334')
-export const WEB_URL = localUrl('E2E_WEB_URL', 'http://localhost:4173')
-export const MAILPIT_URL = localUrl('E2E_MAILPIT_URL', 'http://localhost:8025')
+function localhost(portVariable: string, fallbackPort: string): string {
+  return `http://localhost:${process.env[portVariable] ?? fallbackPort}`
+}
+
+export const API_URL = localUrl('E2E_API_URL', localhost('SGB_E2E_API_PORT', '3334'))
+export const WEB_URL = localUrl('E2E_WEB_URL', localhost('SGB_E2E_WEB_PORT', '4173'))
+export const MAILPIT_URL = localUrl('E2E_MAILPIT_URL', localhost('SGB_E2E_MAILPIT_PORT', '8025'))

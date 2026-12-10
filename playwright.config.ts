@@ -32,7 +32,7 @@ export default defineConfig({
     }
   ],
   webServer: {
-    command: `npx vite --port ${webPort} --strictPort --open false`,
+    command: `npx vite --mode e2e --port ${webPort} --strictPort --open false`,
     url: WEB_URL,
     reuseExistingServer: !isCI,
     timeout: 60_000,

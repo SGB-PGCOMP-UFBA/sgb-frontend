@@ -35,11 +35,35 @@ npm run check-types       # tsc --noEmit do app
 npm run check-types:e2e   # tsc --noEmit dos testes e2e
 npm test                  # Jest (unitários e de componente)
 npm run build             # build de produção em build/
-npm run test:e2e          # Playwright; precisa do back local (docs/testing.md)
+npm run dev:e2e           # sobe banco e2e, Mailpit, API e front (abaixo)
+npm run test:e2e          # Playwright; precisa do ambiente do dev:e2e no ar
+npm run dev:e2e:down      # derruba o ambiente
 ```
 
 Para rodar um teste só: `npx jest src/helpers/agency.helper.test.ts` ou
 `npx playwright test e2e/specs/publico.spec.ts`.
+
+## Ambiente local completo
+
+Para testar no navegador ou rodar o e2e, um comando sobe tudo, no clone
+principal ou numa git worktree (precisa de Docker e do `npm ci` feito):
+
+```bash
+npm run dev:e2e           # banco e2e, Mailpit, API com seed e front
+npm run dev:e2e:status    # o que está no ar
+npm run dev:e2e:down      # derruba tudo e descarta os dados
+```
+
+- Front em http://localhost:4173, API em http://localhost:3334 e e-mails no
+  Mailpit em http://localhost:8025.
+- Entre com os usuários do seed de
+  [`e2e/fixtures/users.ts`](e2e/fixtures/users.ts) (admin, orientadores e
+  estudantes, todos com a mesma senha de teste).
+- O back é a pasta `sgb-backend` ao lado do clone principal, ou
+  `SGB_BACKEND_DIR`. Ele roda na branch em que estiver.
+- Os testes alteram dados: `dev:e2e:down` e `dev:e2e` voltam ao seed.
+- Outra worktree com o ambiente no ar ao mesmo tempo precisa de outras portas
+  (`SGB_E2E_*`): veja [docs/testing.md](docs/testing.md#na-sua-máquina).
 
 ## Quando a tarefa terminou
 
@@ -64,15 +88,17 @@ Nunca faça um check passar desligando-o (`skip`, `only`, `eslint-disable`,
 
 ## O que não tocar
 
-- `.env*`: o `.env` local fica fora do git. Só o `.env.example` é versionado e
-  só muda quando uma variável nova entra.
+- `.env*`: o `.env` local fica fora do git. São versionados só o `.env.example`
+  e o `.env.e2e` (valores de teste, nunca segredo); variável nova entra nos dois,
+  e o `npm test` falha se divergirem.
 - `src/components/ui/`: gerado pela CLI do shadcn (`components.json`). Não
   renomeie nem reformate; para mudar o comportamento, envolva o componente em
   `src/components/<nome>/`. Há edições locais que a CLI apagaria: veja
   [docs/ui-components.md](docs/ui-components.md).
 - `package-lock.json`: só muda num PR de dependência.
-- Gerados: `build/`, `coverage/`, `playwright-report/`, `test-results/` e
-  `e2e/.auth/` (sessões salvas pelo `auth.setup.ts`).
+- Gerados: `build/`, `coverage/`, `playwright-report/`, `test-results/`,
+  `e2e/.auth/` (sessões salvas pelo `auth.setup.ts`) e `.e2e/` (pid e log do
+  `dev:e2e`).
 - Os usuários de `e2e/fixtures/users.ts` espelham o seed do back: mude os dois
   juntos ou nenhum.
 
