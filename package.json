@@ -18,6 +18,9 @@
     "start:prod": "serve -s build",
     "test": "jest --passWithNoTests",
     "test:e2e": "playwright test",
+    "dev:e2e": "scripts/e2e-env.sh up",
+    "dev:e2e:down": "scripts/e2e-env.sh down",
+    "dev:e2e:status": "scripts/e2e-env.sh status",
     "check-types:e2e": "tsc --noEmit -p e2e/tsconfig.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"

@@ -88,22 +88,19 @@ hospedado, e o e2e **nunca** fala com produção:
   só roda num banco local cujo nome termine em `_e2e`.
 - O workflow não usa nenhum segredo.
 
-Para rodar na sua máquina, prepare o back (README do `sgb-backend`, seção
-"Ambiente de testes e2e") e depois:
+Para rodar na sua máquina, com Docker rodando e o `sgb-backend` clonado ao
+lado do `sgb-frontend` (ou em `SGB_BACKEND_DIR`):
 
 ```bash
-# no sgb-backend: banco e Mailpit, migrations + seed e API em http://localhost:3334
-docker compose --profile e2e up -d
-npm run e2e:prepare
-npm run e2e:start
-
-# no sgb-frontend
+npm run dev:e2e           # banco e2e, Mailpit, API com seed e front em http://localhost:4173
 npx playwright install chromium
 npm run test:e2e
+npm run dev:e2e:down      # derruba tudo
 ```
 
-Os cenários alteram dados (marcam notificações, trocam senha, excluem
-registros), então rode `npm run e2e:prepare` no back antes de cada execução. O
+Funciona também numa git worktree. Os cenários alteram dados: derrube e suba de
+novo para voltar ao seed. Detalhes, portas e worktrees em paralelo:
+[docs/testing.md](docs/testing.md#na-sua-máquina). O
 `/login` aceita 5 tentativas por conta a cada 15 minutos: o `auth.setup.ts`
 reaproveita a sessão salva enquanto o token vale, e reiniciar a API zera os
 contadores. Quando um cenário falha, o relatório com trace, vídeo e screenshot

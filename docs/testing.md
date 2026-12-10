@@ -53,25 +53,54 @@ Não há ambiente de teste hospedado, e o e2e nunca fala com produção.
   (`sgb_e2e`) e Mailpit como services, faz checkout do `sgb-backend` (branch de
   mesmo nome da PR, senão `main`), copia o `.env.e2e.example` **do back** para
   `.env`, roda migrations e o seed `db:seed:e2e` e inicia a API em `:3334`.
-- O front não tem `.env.e2e`. As URLs vêm de `E2E_API_URL`, `E2E_WEB_URL` e
-  `E2E_MAILPIT_URL`, com padrão `http://localhost:3334`, `:4173` e `:8025`.
+- As URLs vêm de `E2E_API_URL`, `E2E_WEB_URL` e `E2E_MAILPIT_URL`. Sem elas,
+  o padrão é `http://localhost:` com a porta de `SGB_E2E_API_PORT`,
+  `SGB_E2E_WEB_PORT` e `SGB_E2E_MAILPIT_PORT` (3334, 4173 e 8025).
   [`e2e/fixtures/environment.ts`](../e2e/fixtures/environment.ts) interrompe a
   suíte se alguma delas não for `localhost`.
-- O `playwright.config.ts` sobe o Vite em `:4173` com `VITE_BASE_URL_API`
-  apontando para a API de teste. Localmente ele reaproveita um servidor que já
-  esteja rodando.
-- Na sua máquina:
+- O `playwright.config.ts` sobe o Vite em `:4173` com `--mode e2e` (lê o
+  [`.env.e2e`](../.env.e2e)) e `VITE_BASE_URL_API` apontando para a API de
+  teste. Localmente ele reaproveita um servidor que já esteja rodando, como o
+  do `npm run dev:e2e`.
+
+### Na sua máquina
+
+Um comando sobe tudo, no clone principal ou numa git worktree:
 
 ```bash
-# no sgb-backend
-docker compose --profile e2e up -d
-npm run e2e:prepare        # migrations + seed; rode antes de cada execução
-npm run e2e:start          # API em http://localhost:3334
-
-# no sgb-frontend
-npx playwright install chromium
+npm run dev:e2e           # banco e2e, Mailpit, API (:3334) com seed e front (:4173)
+npx playwright install chromium   # só na primeira vez
 npm run test:e2e
+npm run dev:e2e:down      # derruba tudo
 ```
+
+- [`scripts/e2e-env.sh`](../scripts/e2e-env.sh) chama o `npm run e2e:up` do
+  `sgb-backend` (banco e Mailpit pelo docker, migrations, seed e API em
+  background) e depois sobe o Vite em background, com pid e log em `.e2e/`.
+  Rodar de novo não duplica nada; `npm run dev:e2e:status` mostra o que está no
+  ar.
+- O back é achado em `SGB_BACKEND_DIR` ou, sem ela, na pasta `sgb-backend` ao
+  lado do clone principal do front (o script pergunta ao git, então funciona de
+  dentro de `.claude/worktrees/*`). O back roda na branch em que estiver.
+- Precisa de Docker rodando e do `npm ci` feito no front; o do back o script faz
+  se faltar.
+- Os cenários alteram dados. O banco e2e vive em memória (tmpfs), então
+  `npm run dev:e2e:down` seguido de `npm run dev:e2e` volta ao seed.
+- Duas worktrees ao mesmo tempo: na segunda, troque as portas e o projeto do
+  docker antes de subir, por exemplo
+  `SGB_E2E_API_PORT=3335 SGB_E2E_WEB_PORT=4174 SGB_E2E_DB_PORT=5435 SGB_E2E_SMTP_PORT=1026 SGB_E2E_MAILPIT_PORT=8026 SGB_E2E_PROJECT=sgb-e2e-2 npm run dev:e2e`,
+  e use as mesmas variáveis no `npm run test:e2e` e no `dev:e2e:down`. Se uma
+  porta estiver ocupada, o comando para com uma mensagem dizendo qual. As duas
+  cópias usam o mesmo `dist/` do back: se o código do back mudar com uma delas
+  no ar, o `dev:e2e` da outra o rebuilda.
+
+### `.env.e2e`
+
+O [`.env.e2e`](../.env.e2e) é versionado e só tem valores de teste. Ele precisa
+ter as mesmas variáveis do `.env.example`:
+[`src/tests/env-files.test.ts`](../src/tests/env-files.test.ts) falha no
+`npm test` quando os dois divergem. Variável nova no app entra nos dois
+arquivos.
 
 ### Usuários do seed
 
