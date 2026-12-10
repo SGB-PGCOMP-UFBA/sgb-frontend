@@ -236,15 +236,5 @@ nome melhor vale mais que um comentário.
 
 ## 9. Dívidas conhecidas
 
-Corrija ao tocar no arquivo; não abra PR só para isso.
-
-- Cinco páginas carregam o prefixo `page-`, redundante com o sufixo
-  `.page.tsx` (`page-not-found.page.tsx`). Ao mexer nelas, renomeie o assunto
-  para `not-found`, `register`, `register-advisor`, `about-system` e
-  `forget-password` — pasta, arquivos e o símbolo exportado.
-- Existem três `custom-scrollbar.css` idênticos (em `area-do-estudante`,
-  `gerenciamento-bolsistas` e `relatorio-quadrienal`). Devem virar um
-  utilitário único em `src/index.css`. O de `area-do-estudante` não é importado
-  por ninguém.
-- `components/student-profile-view/` é um componente, não a metade `.view` de
-  um par; o nome engana.
+Ficam em [`docs/tech-debt.md`](./tech-debt.md). Corrija ao tocar no
+arquivo; não abra PR só para isso.

@@ -54,7 +54,7 @@ $ npm run start
 -   `src/types` — Tipos de domínio da API, espelhando os mappers do `sgb-backend`.
 
 As convenções de nome de arquivo, anatomia de pasta e dependência entre camadas
-estão em [`CONVENTIONS.md`](./CONVENTIONS.md).
+estão em [`CONVENTIONS.md`](./docs/CONVENTIONS.md).
 
 #### Scripts
 
