@@ -43,6 +43,18 @@ Um teste não pode quebrar por causa do dia em que roda.
 - Datas de calendário vão para a API como `AAAA-MM-DD`, sem fuso. Teste a
   conversão nos dois lados da meia-noite quando mexer em `formatters.helper.ts`.
 
+`npm run test:future` roda o Jest com a data de hoje 5 anos à frente
+(`SGB_TEST_YEARS_AHEAD=1 npm run test:future` muda o salto; os timers
+continuam reais, só `Date` muda). Um teste que passa no `npm test` e quebra
+aqui depende de uma data fixa que vai vencer: troque-a por uma data relativa ou
+congele o relógio. O `checks.yml` roda o `test:future` logo depois do
+`npm test`. O pre-commit não roda teste nenhum, só lint e format.
+Ele não vale para o teste que já congela o relógio (`jest.useFakeTimers()`),
+nem para o Playwright, porque o relógio da API não anda junto.
+
+[`future-date.setup.ts`](../src/tests/future-date.setup.ts) é quem adianta o
+relógio; no `npm test`, sem a variável, ele não faz nada.
+
 ## E2E (Playwright)
 
 ### Como sobe
