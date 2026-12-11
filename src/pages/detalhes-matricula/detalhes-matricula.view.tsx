@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { ArrowLeft, CirclePlus, ExternalLink, Pencil, Trash2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  CirclePlus,
+  ExternalLink,
+  Pencil,
+  Trash2,
+} from 'lucide-react'
 import { MdSchool } from 'react-icons/md'
 import AppLayout from '@/components/app-layout'
 import Loading from '@/components/loading'

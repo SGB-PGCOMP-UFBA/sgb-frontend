@@ -9,11 +9,8 @@ import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
 import { AvisoDuracaoBolsa } from '@/components/aviso-duracao-bolsa'
 import { DialogExclusaoBolsa } from '@/components/dialog-exclusao-bolsa'
 import { MenuAcoesBolsa } from './menu-acoes-bolsa'
-import type {
-  PageMeta,
-  ScholarshipDetailedWithRelations
-} from '@/types'
-import './custom-scrollbar.css';
+import type { PageMeta, ScholarshipDetailedWithRelations } from '@/types'
+import './custom-scrollbar.css'
 
 const NOT_INFORMED = 'Não informado'
 
@@ -33,24 +30,26 @@ function DataGridBolsas(props: DataGridBolsasProps) {
 
   const [paginationModel, setPaginationModel] = useState<PaginationState>({
     pageSize: metadata?.itemsPerPage ?? props.size,
-    pageIndex: (metadata?.currentPage ?? props.page) - 1
+    pageIndex: (metadata?.currentPage ?? props.page) - 1,
   })
 
   const handlePaginationChange = (nextPagination: PaginationState) => {
-    const hasPageSizeChanged = nextPagination.pageSize !== paginationModel.pageSize
+    const hasPageSizeChanged =
+      nextPagination.pageSize !== paginationModel.pageSize
     const currentPage = hasPageSizeChanged ? 1 : nextPagination.pageIndex + 1
     const itemsPerPage = nextPagination.pageSize
 
     setPaginationModel({
       pageIndex: currentPage - 1,
-      pageSize: itemsPerPage
+      pageSize: itemsPerPage,
     })
 
     props.setPage(currentPage)
     props.setSize(itemsPerPage)
   }
 
-  const [selectedScholarship, setSelectedScholarship] = useState<ScholarshipDetailedWithRelations | null>(null)
+  const [selectedScholarship, setSelectedScholarship] =
+    useState<ScholarshipDetailedWithRelations | null>(null)
   const [isDialogForDeleteOpen, setIsDialogForDeleteOpen] = useState(false)
 
   const handleDialogForDeleteClose = () => {
@@ -58,7 +57,9 @@ function DataGridBolsas(props: DataGridBolsasProps) {
     setIsDialogForDeleteOpen(false)
   }
 
-  const handleDialogForDeleteOpen = (value: ScholarshipDetailedWithRelations) => {
+  const handleDialogForDeleteOpen = (
+    value: ScholarshipDetailedWithRelations
+  ) => {
     setSelectedScholarship(value)
     setIsDialogForDeleteOpen(true)
   }
@@ -69,128 +70,146 @@ function DataGridBolsas(props: DataGridBolsasProps) {
         id: 'enrollmentNumber',
         header: 'Matrícula',
         width: 110,
-        cell: (row) => <p className="overflow-auto">{row.enrollment?.enrollment_number}</p>,
-        csv: (row) => row.enrollment?.enrollment_number
+        cell: row => (
+          <p className='overflow-auto'>{row.enrollment?.enrollment_number}</p>
+        ),
+        csv: row => row.enrollment?.enrollment_number,
       },
       {
         id: 'enrollmentProgram',
         header: 'Curso',
         width: 135,
-        cell: (row) => <CustomChip value={row.enrollment?.enrollment_program ?? ''} type="program" />,
-        csv: (row) => row.enrollment?.enrollment_program
+        cell: row => (
+          <CustomChip
+            value={row.enrollment?.enrollment_program ?? ''}
+            type='program'
+          />
+        ),
+        csv: row => row.enrollment?.enrollment_program,
       },
       {
         id: 'agencyName',
         header: 'Agência',
         width: 100,
-        cell: (row) => (
+        cell: row => (
           <CustomChip
             value={row.agency?.name ?? ''}
             label={getScholarshipAgencyLabel(row)}
-            type="agency"
+            type='agency'
           />
         ),
-        csv: (row) => getScholarshipAgencyLabel(row)
+        csv: row => getScholarshipAgencyLabel(row),
       },
       {
         id: 'active',
         header: 'Status',
         width: 160,
-        cell: (row) => <CustomChip value={row.status} type="status" />,
-        csv: (row) => row.status
+        cell: row => <CustomChip value={row.status} type='status' />,
+        csv: row => row.status,
       },
       {
         id: 'studentName',
         header: 'Nome do Bolsista',
         width: 260,
-        cell: (row) => (
-          <p className="custom-scrollbar whitespace-nowrap overflow-x-auto">{row.student?.name}</p>
+        cell: row => (
+          <p className='custom-scrollbar overflow-x-auto whitespace-nowrap'>
+            {row.student?.name}
+          </p>
         ),
-        csv: (row) => row.student?.name
+        csv: row => row.student?.name,
       },
       {
         id: 'advisorName',
         header: 'Nome do Orientador',
         width: 220,
-        cell: (row) => (
-          <p className="custom-scrollbar whitespace-nowrap overflow-x-auto">{row.advisor?.name}</p>
+        cell: row => (
+          <p className='custom-scrollbar overflow-x-auto whitespace-nowrap'>
+            {row.advisor?.name}
+          </p>
         ),
-        csv: (row) => row.advisor?.name
+        csv: row => row.advisor?.name,
       },
       {
         id: 'scholarshipStartsAt',
         header: 'Início da Bolsa',
         width: 100,
-        cell: (row) => formatCalendarDate(row.scholarship_starts_at),
-        csv: (row) => formatCalendarDate(row.scholarship_starts_at)
+        cell: row => formatCalendarDate(row.scholarship_starts_at),
+        csv: row => formatCalendarDate(row.scholarship_starts_at),
       },
       {
         id: 'scholarshipEndsAt',
         header: 'Término da Bolsa',
         width: 100,
-        cell: (row) => (
-          <span className="inline-flex items-center gap-1.5">
+        cell: row => (
+          <span className='inline-flex items-center gap-1.5'>
             {formatCalendarDate(row.scholarship_ends_at)}
             <AvisoDuracaoBolsa
-              variant="icon"
+              variant='icon'
               startsAt={row.scholarship_starts_at}
               endsAt={row.scholarship_ends_at}
               program={row.enrollment?.enrollment_program}
             />
           </span>
         ),
-        csv: (row) => formatCalendarDate(row.scholarship_ends_at)
+        csv: row => formatCalendarDate(row.scholarship_ends_at),
       },
       {
         id: 'extensionEndsAt',
         header: 'Extensão da Bolsa',
         width: 100,
-        cell: (row) => (row.extension_ends_at ? formatCalendarDate(row.extension_ends_at) : 'N/A'),
-        csv: (row) => (row.extension_ends_at ? formatCalendarDate(row.extension_ends_at) : null)
+        cell: row =>
+          row.extension_ends_at
+            ? formatCalendarDate(row.extension_ends_at)
+            : 'N/A',
+        csv: row =>
+          row.extension_ends_at
+            ? formatCalendarDate(row.extension_ends_at)
+            : null,
       },
       {
         id: 'enrollmentDate',
         header: 'Data da Matrícula',
         width: 100,
-        cell: (row) => formatCalendarDate(row.enrollment?.enrollment_date),
-        csv: (row) => formatCalendarDate(row.enrollment?.enrollment_date)
+        cell: row => formatCalendarDate(row.enrollment?.enrollment_date),
+        csv: row => formatCalendarDate(row.enrollment?.enrollment_date),
       },
       {
         id: 'defensePredictionDate',
         header: 'Previsão de Defesa',
         width: 100,
-        cell: (row) => formatCalendarDate(row.enrollment?.defense_prediction_date),
-        csv: (row) => formatCalendarDate(row.enrollment?.defense_prediction_date)
+        cell: row =>
+          formatCalendarDate(row.enrollment?.defense_prediction_date),
+        csv: row => formatCalendarDate(row.enrollment?.defense_prediction_date),
       },
       {
         id: 'allocationName',
         header: 'Alocação',
         width: 130,
-        cell: (row) => (
-          <p className="custom-scrollbar whitespace-nowrap overflow-x-auto">
+        cell: row => (
+          <p className='custom-scrollbar overflow-x-auto whitespace-nowrap'>
             {row.allocation?.name ? row.allocation.name : NOT_INFORMED}
           </p>
         ),
-        csv: (row) => row.allocation?.name
+        csv: row => row.allocation?.name,
       },
       {
         id: 'actions',
         header: 'Ações',
         width: 80,
-        cell: (row) => (
+        cell: row => (
           <MenuAcoesBolsa
             scholarship={row}
-            onView={(scholarship) => navigate(`/bolsas/${scholarship.id}`)}
-            onViewUser={(userId) => navigate(`/usuarios/${userId}`)}
-            onEdit={(scholarship) =>
+            onView={scholarship => navigate(`/bolsas/${scholarship.id}`)}
+            onViewUser={userId => navigate(`/usuarios/${userId}`)}
+            onEdit={scholarship =>
               navigate(`/bolsas/${scholarship.id}`, {
-                state: { startEditing: true }
+                state: { startEditing: true },
               })
             }
             onDelete={handleDialogForDeleteOpen}
           />
-        )
-      }
+        ),
+      },
     ],
     [navigate]
   )
@@ -201,7 +220,7 @@ function DataGridBolsas(props: DataGridBolsasProps) {
         <DataTable
           data={data ?? []}
           columns={columns}
-          csvFileName="bolsas"
+          csvFileName='bolsas'
           manualPagination
           rowCount={metadata?.totalItems ?? 0}
           pagination={paginationModel}

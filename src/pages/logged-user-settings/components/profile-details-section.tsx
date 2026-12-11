@@ -8,7 +8,7 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle
+  CardTitle,
 } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -39,7 +39,7 @@ function toProfileValues(profile: ManagedUser): ProfileValues {
     email: profile.email,
     tax_id: profile.tax_id ?? '',
     phone_number: profile.phone_number ?? '',
-    link_to_lattes: profile.link_to_lattes ?? ''
+    link_to_lattes: profile.link_to_lattes ?? '',
   }
 }
 
@@ -79,8 +79,9 @@ function ProfileDetailsSection(props: ProfileDetailsSectionProps) {
   }, [userId])
 
   const handleChange = (event: FieldChangeEvent) => {
-    setValues(current =>
-      current && { ...current, [event.target.name]: event.target.value }
+    setValues(
+      current =>
+        current && { ...current, [event.target.name]: event.target.value }
     )
   }
 
@@ -100,7 +101,7 @@ function ProfileDetailsSection(props: ProfileDetailsSectionProps) {
       email: values.email,
       tax_id: values.tax_id.replace(/[^0-9]/g, ''),
       phone_number: values.phone_number.replace(/[^0-9]/g, ''),
-      ...(isStudent && { link_to_lattes: values.link_to_lattes })
+      ...(isStudent && { link_to_lattes: values.link_to_lattes }),
     }
 
     try {
@@ -109,7 +110,7 @@ function ProfileDetailsSection(props: ProfileDetailsSectionProps) {
       updateUserFromLocalStorage({
         ...payload,
         tax_id: payload.tax_id || null,
-        phone_number: payload.phone_number || null
+        phone_number: payload.phone_number || null,
       })
       resetChanges(form)
     } catch (error) {
@@ -123,29 +124,31 @@ function ProfileDetailsSection(props: ProfileDetailsSectionProps) {
 
   function getFirstErrorMessage(data: unknown): string {
     const message =
-      data && typeof data === 'object' && 'message' in data ? data.message : undefined
+      data && typeof data === 'object' && 'message' in data
+        ? data.message
+        : undefined
 
     if (Array.isArray(message)) {
-      return String(message[0]);
+      return String(message[0])
     }
-    return String(message);
+    return String(message)
   }
 
   if (load !== 'loaded' || !values) {
     return (
-      <Card className="border-gray-200 shadow-none">
+      <Card className='border-gray-200 shadow-none'>
         <CardHeader>
           <CardTitle>Perfil</CardTitle>
           <CardDescription>Informações do Usuário</CardDescription>
         </CardHeader>
         <CardContent>
           {load === 'failed' ? (
-            <p className="text-sm text-red-600">
+            <p className='text-sm text-red-600'>
               Não foi possível carregar o seu perfil. Recarregue a página para
               tentar de novo.
             </p>
           ) : (
-            <p role="status" className="text-sm text-gray-500">
+            <p role='status' className='text-sm text-gray-500'>
               Carregando perfil...
             </p>
           )}
@@ -155,62 +158,62 @@ function ProfileDetailsSection(props: ProfileDetailsSectionProps) {
   }
 
   return (
-    <form {...formProps} autoComplete="off" onSubmit={handleSubmit}>
-      <Card className="border-gray-200 shadow-none">
+    <form {...formProps} autoComplete='off' onSubmit={handleSubmit}>
+      <Card className='border-gray-200 shadow-none'>
         <CardHeader>
           <CardTitle>Perfil</CardTitle>
           <CardDescription>Informações do Usuário</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="input-name">Name</Label>
+          <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
+            <div className='space-y-1.5'>
+              <Label htmlFor='input-name'>Name</Label>
               <Input
-                id="input-name"
+                id='input-name'
                 required
-                name="name"
-                onChange={(e) => handleChange(e)}
+                name='name'
+                onChange={e => handleChange(e)}
                 value={values.name}
                 maxLength={80}
               />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="input-email">E-mail</Label>
+            <div className='space-y-1.5'>
+              <Label htmlFor='input-email'>E-mail</Label>
               <Input
-                id="input-email"
+                id='input-email'
                 required
-                name="email"
-                onChange={(e) => handleChange(e)}
+                name='email'
+                onChange={e => handleChange(e)}
                 value={values.email}
                 maxLength={80}
               />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="input-tax-id">CPF</Label>
+            <div className='space-y-1.5'>
+              <Label htmlFor='input-tax-id'>CPF</Label>
               <CpfInput
-                id="input-tax-id"
+                id='input-tax-id'
                 required={isStudent}
-                name="tax_id"
-                onChange={(e) => handleChange(e)}
+                name='tax_id'
+                onChange={e => handleChange(e)}
                 value={values.tax_id}
               />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="input-phone-number">Telefone</Label>
+            <div className='space-y-1.5'>
+              <Label htmlFor='input-phone-number'>Telefone</Label>
               <PhoneInput
-                id="input-phone-number"
-                name="phone_number"
-                onChange={(e) => handleChange(e)}
+                id='input-phone-number'
+                name='phone_number'
+                onChange={e => handleChange(e)}
                 value={values.phone_number}
               />
             </div>
             {isStudent && (
-              <div className="space-y-1.5">
-                <Label htmlFor="input-link-to-lattes">Link para o Lattes</Label>
+              <div className='space-y-1.5'>
+                <Label htmlFor='input-link-to-lattes'>Link para o Lattes</Label>
                 <Input
-                  id="input-link-to-lattes"
-                  name="link_to_lattes"
-                  onChange={(e) => handleChange(e)}
+                  id='input-link-to-lattes'
+                  name='link_to_lattes'
+                  onChange={e => handleChange(e)}
                   value={values.link_to_lattes}
                   maxLength={80}
                 />
@@ -219,8 +222,8 @@ function ProfileDetailsSection(props: ProfileDetailsSectionProps) {
           </div>
         </CardContent>
         <Separator />
-        <CardFooter className="justify-end pt-6">
-          <Button type="submit">Salvar</Button>
+        <CardFooter className='justify-end pt-6'>
+          <Button type='submit'>Salvar</Button>
         </CardFooter>
       </Card>
     </form>

@@ -9,7 +9,11 @@ export interface CampoNomeAgenciaProps {
   className?: string
 }
 
-function CampoNomeAgencia({ id, defaultValue, className }: CampoNomeAgenciaProps) {
+function CampoNomeAgencia({
+  id,
+  defaultValue,
+  className,
+}: CampoNomeAgenciaProps) {
   const hintId = `${id}-hint`
 
   return (

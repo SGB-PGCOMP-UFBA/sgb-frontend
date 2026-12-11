@@ -14,7 +14,7 @@ import { MenuAcoesMatricula } from './menu-acoes-matricula'
 import type {
   EnrollmentDetailedWithFullRelations,
   IdentifiedFilterOption,
-  StudentDetailedWithFullRelations
+  StudentDetailedWithFullRelations,
 } from '@/types'
 
 const NOT_INFORMED = 'Não informado'
@@ -55,83 +55,91 @@ function DataGridMatriculas({
         id: 'enrollmentNumber',
         header: 'Matrícula',
         width: 120,
-        cell: (row) => <p className="overflow-auto">{row.enrollment_number.trim()}</p>,
-        csv: (row) => row.enrollment_number.trim()
+        cell: row => (
+          <p className='overflow-auto'>{row.enrollment_number.trim()}</p>
+        ),
+        csv: row => row.enrollment_number.trim(),
       },
       {
         id: 'enrollmentProgram',
         header: 'Curso',
         width: 135,
-        cell: (row) => <CustomChip value={row.enrollment_program} type="program" />,
-        csv: (row) => row.enrollment_program
+        cell: row => (
+          <CustomChip value={row.enrollment_program} type='program' />
+        ),
+        csv: row => row.enrollment_program,
       },
       {
         id: 'advisorName',
         header: 'Nome do Orientador',
         width: 250,
-        cell: (row) => (
-          <p className="custom-scrollbar whitespace-nowrap overflow-x-auto">{row.advisor?.name}</p>
+        cell: row => (
+          <p className='custom-scrollbar overflow-x-auto whitespace-nowrap'>
+            {row.advisor?.name}
+          </p>
         ),
-        csv: (row) => row.advisor?.name
+        csv: row => row.advisor?.name,
       },
       {
         id: 'advisorEmail',
         header: 'E-mail do Orientador',
         width: 190,
-        cell: (row) => (
-          <p className="custom-scrollbar whitespace-nowrap overflow-x-auto">{row.advisor?.email}</p>
+        cell: row => (
+          <p className='custom-scrollbar overflow-x-auto whitespace-nowrap'>
+            {row.advisor?.email}
+          </p>
         ),
-        csv: (row) => row.advisor?.email
+        csv: row => row.advisor?.email,
       },
       {
         id: 'advisorPhoneNumber',
         header: 'Celular do Orientador',
         width: 170,
-        cell: (row) =>
+        cell: row =>
           row.advisor?.phone_number ? (
             <a
               href={`https://wa.me/${row.advisor?.phone_number}`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-blue-500"
+              target='_blank'
+              rel='noreferrer'
+              className='text-blue-500'
             >
               {formatPhone(row.advisor?.phone_number)}
             </a>
           ) : (
-            <p className="overflow-auto">{NOT_INFORMED}</p>
+            <p className='overflow-auto'>{NOT_INFORMED}</p>
           ),
-        csv: (row) => row.advisor?.phone_number
+        csv: row => row.advisor?.phone_number,
       },
       {
         id: 'advisorStatus',
         header: 'Situação do Orientador',
         width: 180,
-        cell: (row) => (
-          <p className="custom-scrollbar whitespace-nowrap overflow-x-auto">
+        cell: row => (
+          <p className='custom-scrollbar overflow-x-auto whitespace-nowrap'>
             {row.advisor?.status === 'ACTIVE' ? 'Em exercício' : 'Inativo'}
           </p>
         ),
-        csv: (row) => row.advisor?.email
+        csv: row => row.advisor?.email,
       },
       {
         id: 'enrollmentDate',
         header: 'Data da Matrícula',
         width: 150,
-        cell: (row) => formatCalendarDate(row.enrollment_date),
-        csv: (row) => formatCalendarDate(row.enrollment_date)
+        cell: row => formatCalendarDate(row.enrollment_date),
+        csv: row => formatCalendarDate(row.enrollment_date),
       },
       {
         id: 'defensePredictionDate',
         header: 'Previsão de Defesa',
         width: 160,
-        cell: (row) => formatCalendarDate(row.defense_prediction_date),
-        csv: (row) => formatCalendarDate(row.defense_prediction_date)
+        cell: row => formatCalendarDate(row.defense_prediction_date),
+        csv: row => formatCalendarDate(row.defense_prediction_date),
       },
       {
         id: 'actions',
         header: 'Ações',
         width: 96,
-        cell: (row) => (
+        cell: row => (
           <MenuAcoesMatricula
             enrollment={row}
             addScholarshipDisabledReason={addScholarshipDisabledReason}
@@ -140,15 +148,19 @@ function DataGridMatriculas({
             onAddScholarship={setAddingScholarshipTo}
             onDelete={setDeletingEnrollment}
           />
-        )
-      }
+        ),
+      },
     ],
     [addScholarshipDisabledReason, onView, onEdit]
   )
 
   return (
     <div>
-      <DataTable data={data.enrollments} columns={columns} csvFileName="matriculas" />
+      <DataTable
+        data={data.enrollments}
+        columns={columns}
+        csvFileName='matriculas'
+      />
 
       {addingScholarshipTo && (
         <DialogInclusaoBolsa

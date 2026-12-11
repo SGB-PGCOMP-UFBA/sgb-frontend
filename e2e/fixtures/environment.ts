@@ -24,6 +24,15 @@ function localhost(portVariable: string, fallbackPort: string): string {
   return `http://localhost:${process.env[portVariable] ?? fallbackPort}`
 }
 
-export const API_URL = localUrl('E2E_API_URL', localhost('SGB_E2E_API_PORT', '3334'))
-export const WEB_URL = localUrl('E2E_WEB_URL', localhost('SGB_E2E_WEB_PORT', '4173'))
-export const MAILPIT_URL = localUrl('E2E_MAILPIT_URL', localhost('SGB_E2E_MAILPIT_PORT', '8025'))
+export const API_URL = localUrl(
+  'E2E_API_URL',
+  localhost('SGB_E2E_API_PORT', '3334')
+)
+export const WEB_URL = localUrl(
+  'E2E_WEB_URL',
+  localhost('SGB_E2E_WEB_PORT', '4173')
+)
+export const MAILPIT_URL = localUrl(
+  'E2E_MAILPIT_URL',
+  localhost('SGB_E2E_MAILPIT_PORT', '8025')
+)

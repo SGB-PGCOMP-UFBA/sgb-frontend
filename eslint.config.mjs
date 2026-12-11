@@ -8,7 +8,7 @@ import prettier from 'eslint-config-prettier'
 
 export default tseslint.config(
   {
-    ignores: ['build/**', 'node_modules/**', 'public/**', 'coverage/**']
+    ignores: ['build/**', 'node_modules/**', 'public/**', 'coverage/**'],
   },
 
   js.configs.recommended,
@@ -16,7 +16,7 @@ export default tseslint.config(
   /* Arquivos TypeScript: regras do typescript-eslint. */
   {
     files: ['**/*.{ts,tsx}'],
-    extends: [tseslint.configs.recommended]
+    extends: [tseslint.configs.recommended],
   },
 
   /* Regras de React validas para todo o src. */
@@ -27,19 +27,19 @@ export default tseslint.config(
       sourceType: 'module',
       globals: {
         ...globals.browser,
-        ...globals.jest
+        ...globals.jest,
       },
       parserOptions: {
-        ecmaFeatures: { jsx: true }
-      }
+        ecmaFeatures: { jsx: true },
+      },
     },
     plugins: {
       react,
       'react-hooks': reactHooks,
-      'jsx-a11y': jsxA11y
+      'jsx-a11y': jsxA11y,
     },
     settings: {
-      react: { version: 'detect' }
+      react: { version: 'detect' },
     },
     rules: {
       ...react.configs.flat.recommended.rules,
@@ -54,8 +54,8 @@ export default tseslint.config(
         {
           caughtErrors: 'none',
           argsIgnorePattern: '^_',
-          varsIgnorePattern: '^_'
-        }
+          varsIgnorePattern: '^_',
+        },
       ],
 
       /* Aspas em texto JSX renderizam normalmente; so `>` e `}` sao ambiguos. */
@@ -64,8 +64,8 @@ export default tseslint.config(
       /* Debitos de acessibilidade reais, porem alteram UX: reportar sem quebrar o CI. */
       'jsx-a11y/no-autofocus': 'warn',
       'jsx-a11y/click-events-have-key-events': 'warn',
-      'jsx-a11y/no-static-element-interactions': 'warn'
-    }
+      'jsx-a11y/no-static-element-interactions': 'warn',
+    },
   },
 
   /* Arquivos CommonJS: configs na raiz e mocks do Jest. */
@@ -76,12 +76,12 @@ export default tseslint.config(
       'babel.config.js',
       'postcss.config.js',
       'tailwind.config.js',
-      'src/tests/**/*.js'
+      'src/tests/**/*.js',
     ],
     languageOptions: {
       sourceType: 'commonjs',
-      globals: { ...globals.node }
-    }
+      globals: { ...globals.node },
+    },
   },
   {
     files: ['**/*.{ts,tsx}'],
@@ -92,10 +92,10 @@ export default tseslint.config(
         {
           caughtErrors: 'none',
           argsIgnorePattern: '^_',
-          varsIgnorePattern: '^_'
-        }
-      ]
-    }
+          varsIgnorePattern: '^_',
+        },
+      ],
+    },
   },
   prettier
 )

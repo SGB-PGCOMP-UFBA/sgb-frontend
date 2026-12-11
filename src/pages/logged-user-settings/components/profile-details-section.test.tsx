@@ -118,6 +118,8 @@ describe('ProfileDetailsSection', () => {
     )
 
     expect(await screen.findByLabelText('CPF')).not.toBeRequired()
-    expect(screen.queryByLabelText('Link para o Lattes')).not.toBeInTheDocument()
+    expect(
+      screen.queryByLabelText('Link para o Lattes')
+    ).not.toBeInTheDocument()
   })
 })

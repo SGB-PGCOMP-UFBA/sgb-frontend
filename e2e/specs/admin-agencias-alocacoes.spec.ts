@@ -10,15 +10,15 @@ const SCREENS = [
     entity: 'Agência',
     apiPath: '/v1/agency',
     seededWithScholarships: 'CAPES',
-    payload: (name: string) => ({ name, description: `Descrição ${name}` })
+    payload: (name: string) => ({ name, description: `Descrição ${name}` }),
   },
   {
     path: '/alocacoes',
     entity: 'Alocação',
     apiPath: '/v1/allocation',
     seededWithScholarships: 'Alocação PGCOMP E2E',
-    payload: (name: string) => ({ name })
-  }
+    payload: (name: string) => ({ name }),
+  },
 ] as const
 
 for (const screen of SCREENS) {
@@ -28,14 +28,18 @@ for (const screen of SCREENS) {
       await page.goto(screen.path)
 
       await page.getByRole('button', { name: 'Novo' }).click()
-      const dialog = page.getByRole('dialog', { name: `Adicionar ${screen.entity}` })
+      const dialog = page.getByRole('dialog', {
+        name: `Adicionar ${screen.entity}`,
+      })
       await dialog.getByLabel('Nome').fill(name)
       if (screen.entity === 'Agência') {
         await dialog.getByLabel('Descrição').fill(`Descrição ${name}`)
       }
       await dialog.getByRole('button', { name: 'Salvar' }).click()
 
-      await expect(page.getByText(`${screen.entity} inserida com sucesso.`)).toBeVisible()
+      await expect(
+        page.getByText(`${screen.entity} inserida com sucesso.`)
+      ).toBeVisible()
       await expect(page.getByRole('cell', { name, exact: true })).toBeVisible()
     })
 
@@ -68,8 +72,12 @@ for (const screen of SCREENS) {
       await page.getByLabel(field).fill(newValue)
       await page.getByRole('button', { name: 'Salvar' }).click()
 
-      await expect(page.getByText(`${screen.entity} atualizada com sucesso.`)).toBeVisible()
-      await expect(page.getByText(newValue, { exact: true }).first()).toBeVisible()
+      await expect(
+        page.getByText(`${screen.entity} atualizada com sucesso.`)
+      ).toBeVisible()
+      await expect(
+        page.getByText(newValue, { exact: true }).first()
+      ).toBeVisible()
     })
 
     test('exclui pela tela um registro sem bolsas', async ({ page }) => {
@@ -81,26 +89,39 @@ for (const screen of SCREENS) {
 
       await page.getByRole('button', { name: `Ações para ${name}` }).click()
       await page.getByRole('menuitem', { name: 'Excluir' }).click()
-      await page.getByRole('dialog').getByRole('button', { name: 'Excluir' }).click()
+      await page
+        .getByRole('dialog')
+        .getByRole('button', { name: 'Excluir' })
+        .click()
 
-      await expect(page.getByText(`${screen.entity} excluída com sucesso.`)).toBeVisible()
+      await expect(
+        page.getByText(`${screen.entity} excluída com sucesso.`)
+      ).toBeVisible()
       await expect(page.getByRole('cell', { name, exact: true })).toHaveCount(0)
     })
 
-    test('não deixa excluir um registro com bolsas, na tela nem na API', async ({ page }) => {
+    test('não deixa excluir um registro com bolsas, na tela nem na API', async ({
+      page,
+    }) => {
       await page.goto(screen.path)
 
       await page
-        .getByRole('button', { name: `Ações para ${screen.seededWithScholarships}` })
+        .getByRole('button', {
+          name: `Ações para ${screen.seededWithScholarships}`,
+        })
         .click()
-      await expect(page.getByRole('menuitem', { name: /Excluir/ })).toHaveAttribute(
-        'aria-disabled',
-        'true'
-      )
+      await expect(
+        page.getByRole('menuitem', { name: /Excluir/ })
+      ).toHaveAttribute('aria-disabled', 'true')
 
       const api = await apiAs('admin')
-      const list = (await (await api.get(screen.apiPath)).json()) as { id: number; name: string }[]
-      const seeded = list.find(item => item.name === screen.seededWithScholarships)
+      const list = (await (await api.get(screen.apiPath)).json()) as {
+        id: number
+        name: string
+      }[]
+      const seeded = list.find(
+        item => item.name === screen.seededWithScholarships
+      )
       const response = await api.delete(`${screen.apiPath}/${seeded?.id}`)
       await api.dispose()
 

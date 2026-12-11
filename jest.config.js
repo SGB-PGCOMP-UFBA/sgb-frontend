@@ -16,12 +16,12 @@ module.exports = {
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
     '\\.(css|less|scss)$': 'identity-obj-proxy',
-    '\\.(jpg|jpeg|png|gif|svg)$': '<rootDir>/src/tests/file.mock.ts'
+    '\\.(jpg|jpeg|png|gif|svg)$': '<rootDir>/src/tests/file.mock.ts',
   },
 
   moduleDirectories: ['node_modules', 'src'],
 
   transform: {
-    '^.+\\.[jt]sx?$': 'babel-jest'
-  }
+    '^.+\\.[jt]sx?$': 'babel-jest',
+  },
 }

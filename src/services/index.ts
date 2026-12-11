@@ -17,7 +17,7 @@ const api = {
   scholarship: scholarshipApi,
   report: reportApi,
   embedNotification: embedNotificationApi,
-  user: userApi
+  user: userApi,
 }
 
 export { api }

@@ -5,7 +5,7 @@ import {
   DialogContent,
   DialogFooter,
   DialogHeader,
-  DialogTitle
+  DialogTitle,
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import {
@@ -13,12 +13,12 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue
+  SelectValue,
 } from '@/components/ui/select'
 import type {
   ScholarshipFilterChangeEvent,
   ScholarshipFilterOptions,
-  ScholarshipPageFilters
+  ScholarshipPageFilters,
 } from '@/pages/gerenciamento-bolsas'
 
 export interface DialogFiltrosProps {
@@ -30,7 +30,14 @@ export interface DialogFiltrosProps {
   onClear: () => void
 }
 
-function DialogFiltros({ filters, setFilters, filterOptions, isOpen, onClose, onClear }: DialogFiltrosProps) {
+function DialogFiltros({
+  filters,
+  setFilters,
+  filterOptions,
+  isOpen,
+  onClose,
+  onClear,
+}: DialogFiltrosProps) {
   const clearAllFilters = () => {
     onClear()
     onClose()
@@ -41,21 +48,24 @@ function DialogFiltros({ filters, setFilters, filterOptions, isOpen, onClose, on
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="font-inter sm:max-w-[595px]">
+    <Dialog open={isOpen} onOpenChange={open => !open && onClose()}>
+      <DialogContent className='font-inter sm:max-w-[595px]'>
         <DialogHeader>
           <DialogTitle>Filtros</DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col pt-2">
-          <div className="mb-4 space-y-1.5">
-            <Label htmlFor="select-programName">Curso</Label>
-            <Select value={filters.programName} onValueChange={handleSelectChange('programName')}>
-              <SelectTrigger id="select-programName">
+        <div className='flex flex-col pt-2'>
+          <div className='mb-4 space-y-1.5'>
+            <Label htmlFor='select-programName'>Curso</Label>
+            <Select
+              value={filters.programName}
+              onValueChange={handleSelectChange('programName')}
+            >
+              <SelectTrigger id='select-programName'>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {filterOptions.programNameFilterList.map((option) => (
+                {filterOptions.programNameFilterList.map(option => (
                   <SelectItem key={option.key} value={option.key}>
                     {option.value}
                   </SelectItem>
@@ -64,17 +74,17 @@ function DialogFiltros({ filters, setFilters, filterOptions, isOpen, onClose, on
             </Select>
           </div>
 
-          <div className="mb-4 space-y-1.5">
-            <Label htmlFor="select-scholarshipStatus">Status da Bolsa</Label>
+          <div className='mb-4 space-y-1.5'>
+            <Label htmlFor='select-scholarshipStatus'>Status da Bolsa</Label>
             <Select
               value={filters.scholarshipStatus}
               onValueChange={handleSelectChange('scholarshipStatus')}
             >
-              <SelectTrigger id="select-scholarshipStatus">
+              <SelectTrigger id='select-scholarshipStatus'>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {filterOptions.scholarshipStatusFilterList.map((option) => (
+                {filterOptions.scholarshipStatusFilterList.map(option => (
                   <SelectItem key={option.key} value={option.key}>
                     {option.value}
                   </SelectItem>
@@ -83,14 +93,17 @@ function DialogFiltros({ filters, setFilters, filterOptions, isOpen, onClose, on
             </Select>
           </div>
 
-          <div className="mb-4 space-y-1.5">
-            <Label htmlFor="select-agencyName">Agência</Label>
-            <Select value={filters.agencyName} onValueChange={handleSelectChange('agencyName')}>
-              <SelectTrigger id="select-agencyName">
+          <div className='mb-4 space-y-1.5'>
+            <Label htmlFor='select-agencyName'>Agência</Label>
+            <Select
+              value={filters.agencyName}
+              onValueChange={handleSelectChange('agencyName')}
+            >
+              <SelectTrigger id='select-agencyName'>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {filterOptions.agencyNameFilterList.map((option) => (
+                {filterOptions.agencyNameFilterList.map(option => (
                   <SelectItem key={option.key} value={option.key}>
                     {option.value}
                   </SelectItem>
@@ -99,14 +112,17 @@ function DialogFiltros({ filters, setFilters, filterOptions, isOpen, onClose, on
             </Select>
           </div>
 
-          <div className="mb-4 space-y-1.5">
-            <Label htmlFor="select-advisorName">Orientador</Label>
-            <Select value={filters.advisorName} onValueChange={handleSelectChange('advisorName')}>
-              <SelectTrigger id="select-advisorName">
+          <div className='mb-4 space-y-1.5'>
+            <Label htmlFor='select-advisorName'>Orientador</Label>
+            <Select
+              value={filters.advisorName}
+              onValueChange={handleSelectChange('advisorName')}
+            >
+              <SelectTrigger id='select-advisorName'>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {filterOptions.advisorNameFilterList.map((option) => (
+                {filterOptions.advisorNameFilterList.map(option => (
                   <SelectItem key={option.key} value={option.key}>
                     {option.value}
                   </SelectItem>
@@ -117,7 +133,7 @@ function DialogFiltros({ filters, setFilters, filterOptions, isOpen, onClose, on
         </div>
 
         <DialogFooter>
-          <Button type="button" onClick={clearAllFilters}>
+          <Button type='button' onClick={clearAllFilters}>
             <FilterX />
             Limpar Todos Os Filtros
           </Button>

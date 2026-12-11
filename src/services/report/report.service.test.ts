@@ -32,13 +32,9 @@ describe('report.service', () => {
 
     await reportApi.quadrennialReport('csv', body)
 
-    expect(http.post).toHaveBeenCalledWith(
-      '/v1/report/quadrennial/csv',
-      body,
-      {
-        responseType: 'blob',
-        headers: { Authorization: 'Bearer token' },
-      }
-    )
+    expect(http.post).toHaveBeenCalledWith('/v1/report/quadrennial/csv', body, {
+      responseType: 'blob',
+      headers: { Authorization: 'Bearer token' },
+    })
   })
 })

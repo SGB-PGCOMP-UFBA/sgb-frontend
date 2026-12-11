@@ -8,7 +8,7 @@ import type {
   StudentDetailedWithFullRelations,
   UserFilters,
   UserRole,
-  UserStatus
+  UserStatus,
 } from '@/types'
 
 const BASE_USER_API_PATH = `/v1/user`
@@ -115,9 +115,7 @@ export const setAdminPrivileges = async (
   )
 }
 
-export const deleteUser = async (
-  id: number
-): Promise<AxiosResponse<void>> => {
+export const deleteUser = async (id: number): Promise<AxiosResponse<void>> => {
   return api.delete(userPath(id), { headers: buildHeaders() })
 }
 
@@ -137,7 +135,7 @@ export const updateProfile = async (
   payload: UpdateProfilePayload
 ): Promise<AxiosResponse<ManagedUser>> => {
   return api.patch(`${BASE_USER_API_PATH}/me`, payload, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -145,7 +143,7 @@ export const updatePassword = async (
   payload: UpdatePasswordPayload
 ): Promise<AxiosResponse<void>> => {
   return api.patch(`${BASE_USER_API_PATH}/me/password`, payload, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -153,7 +151,7 @@ export const getAdvisors = async (): Promise<
   AxiosResponse<AdvisorDetailed[]>
 > => {
   return api.get(`${BASE_USER_API_PATH}/advisors`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -161,7 +159,7 @@ export const getAdvisorFilterList = async (): Promise<
   AxiosResponse<AdvisorFilterOption[]>
 > => {
   return api.get(`${BASE_USER_API_PATH}/advisors/filter-list`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -169,7 +167,7 @@ export const getStudentsByAdvisor = async (
   advisorId: number
 ): Promise<AxiosResponse<StudentDetailedWithFullRelations[]>> => {
   return api.get(`${BASE_USER_API_PATH}/advisors/${advisorId}/students`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -177,6 +175,6 @@ export const getStudent = async (
   id: number
 ): Promise<AxiosResponse<StudentDetailedWithFullRelations>> => {
   return api.get(`${BASE_USER_API_PATH}/students/${id}`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }

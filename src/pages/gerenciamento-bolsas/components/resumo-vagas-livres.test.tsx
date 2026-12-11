@@ -32,7 +32,11 @@ const AGENCIES = [
 describe('ResumoVagasLivres', () => {
   it('sem agência no filtro, não mostra nada', () => {
     const { container } = render(
-      <ResumoVagasLivres agencies={AGENCIES} agencyName='ALL' programName='ALL' />
+      <ResumoVagasLivres
+        agencies={AGENCIES}
+        agencyName='ALL'
+        programName='ALL'
+      />
     )
 
     expect(container).toBeEmptyDOMElement()
@@ -40,7 +44,11 @@ describe('ResumoVagasLivres', () => {
 
   it('com agência e sem curso, mostra mestrado e doutorado da agência filtrada', () => {
     render(
-      <ResumoVagasLivres agencies={AGENCIES} agencyName='CNPq' programName='ALL' />
+      <ResumoVagasLivres
+        agencies={AGENCIES}
+        agencyName='CNPq'
+        programName='ALL'
+      />
     )
 
     expect(screen.getByRole('status')).toHaveTextContent(
@@ -65,7 +73,11 @@ describe('ResumoVagasLivres', () => {
 
   it('com OUTRAS no filtro, diz que não há limite de vagas', () => {
     render(
-      <ResumoVagasLivres agencies={AGENCIES} agencyName='OUTRAS' programName='ALL' />
+      <ResumoVagasLivres
+        agencies={AGENCIES}
+        agencyName='OUTRAS'
+        programName='ALL'
+      />
     )
 
     expect(screen.getByRole('status')).toHaveTextContent(

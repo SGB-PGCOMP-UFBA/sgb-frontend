@@ -19,7 +19,7 @@ export const getAgencyFilterList = async (): Promise<
   AxiosResponse<IdentifiedFilterOption[]>
 > => {
   return api.get(`${BASE_AGENCY_API_PATH}/filter-list`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -27,7 +27,7 @@ export const getAgencys = async (): Promise<
   AxiosResponse<AgencyDetailed[]>
 > => {
   return api.get(`${BASE_AGENCY_API_PATH}`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -35,7 +35,7 @@ export const getAgency = async (
   agencyId: number
 ): Promise<AxiosResponse<AgencyDetailed>> => {
   return api.get(`${BASE_AGENCY_API_PATH}/${agencyId}`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -43,7 +43,7 @@ export const createAgency = async (
   agency: CreateAgencyPayload
 ): Promise<AxiosResponse<AgencyDetailed>> => {
   return api.post(`${BASE_AGENCY_API_PATH}`, agency, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -52,7 +52,7 @@ export const updateAgency = async (
   agency: UpdateAgencyPayload
 ): Promise<AxiosResponse<AgencyDetailed>> => {
   return api.patch(`${BASE_AGENCY_API_PATH}/${agencyId}`, agency, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -60,6 +60,6 @@ export const deleteAgency = async (
   agencyId: number
 ): Promise<AxiosResponse<void>> => {
   return api.delete(`${BASE_AGENCY_API_PATH}/${agencyId}`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }

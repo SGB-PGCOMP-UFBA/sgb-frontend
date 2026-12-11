@@ -1,7 +1,4 @@
-import {
-  describeFreeSlots,
-  getFreeSlots,
-} from '@/helpers/agency.helper'
+import { describeFreeSlots, getFreeSlots } from '@/helpers/agency.helper'
 import type { AgencyDetailed } from '@/types'
 
 export interface ResumoVagasLivresProps {

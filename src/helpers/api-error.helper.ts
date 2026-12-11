@@ -58,7 +58,9 @@ export function formatApiError(status: number, data: unknown): string {
  */
 export function formatRequestError(error: unknown): string {
   const response = axios.isAxiosError(error) ? error.response : undefined
-  return response ? formatApiError(response.status, response.data) : 'Erro desconhecido'
+  return response
+    ? formatApiError(response.status, response.data)
+    : 'Erro desconhecido'
 }
 
 export function isClientError(status: number | undefined): boolean {

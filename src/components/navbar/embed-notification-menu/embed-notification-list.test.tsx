@@ -1,12 +1,19 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { EmbedNotificationDetailed } from '@/types'
-import { EmbedNotificationList, type EmbedNotificationListProps } from './embed-notification-list'
+import {
+  EmbedNotificationList,
+  type EmbedNotificationListProps,
+} from './embed-notification-list'
 
 type ObserverStub = { trigger: (isIntersecting?: boolean) => void }
 const observers = () =>
-  (window.IntersectionObserver as unknown as { instances: ObserverStub[] }).instances
+  (window.IntersectionObserver as unknown as { instances: ObserverStub[] })
+    .instances
 
-function notification(id: number, consumed: boolean): EmbedNotificationDetailed {
+function notification(
+  id: number,
+  consumed: boolean
+): EmbedNotificationDetailed {
   return {
     id,
     owner_id: 7,
@@ -44,20 +51,26 @@ describe('EmbedNotificationList', () => {
     expect(screen.getByText('(não lida)')).toBeInTheDocument()
     expect(screen.getAllByRole('button')).toHaveLength(1)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Marcar "Notificação 2" como lida' }))
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Marcar "Notificação 2" como lida' })
+    )
     expect(props.onMarkAsRead).toHaveBeenCalledWith(2)
   })
 
   it('mostra a data por extenso com hora e minuto', () => {
     renderList()
 
-    expect(screen.getAllByText(/^1 de novembro de 2026 às \d{2}:\d{2}$/)).toHaveLength(2)
+    expect(
+      screen.getAllByText(/^1 de novembro de 2026 às \d{2}:\d{2}$/)
+    ).toHaveLength(2)
   })
 
   it('no filtro de não lidas, a lista vazia avisa que não há não lidas', () => {
     renderList({ notifications: [], filter: 'unread' })
 
-    expect(screen.getByText('Nenhuma notificação não lida.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Nenhuma notificação não lida.')
+    ).toBeInTheDocument()
   })
 
   it('quando o fim da lista aparece e há mais páginas, pede a próxima', () => {
@@ -78,14 +91,16 @@ describe('EmbedNotificationList', () => {
   it('mostra o loading enquanto traz mais notificações', () => {
     renderList({ hasMore: true, isLoadingMore: true })
 
-    expect(screen.getByRole('status')).toHaveTextContent('Carregando mais notificações')
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Carregando mais notificações'
+    )
   })
 
   it('na primeira carga mostra skeleton e, sem nada, a mensagem vazia', () => {
     const { unmount } = render(
       <EmbedNotificationList
         notifications={[]}
-        filter="all"
+        filter='all'
         isLoading
         isLoadingMore={false}
         hasMore={false}
@@ -93,7 +108,9 @@ describe('EmbedNotificationList', () => {
         onMarkAsRead={jest.fn()}
       />
     )
-    expect(screen.getByRole('status', { name: 'Carregando notificações' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('status', { name: 'Carregando notificações' })
+    ).toBeInTheDocument()
     unmount()
 
     renderList({ notifications: [] })

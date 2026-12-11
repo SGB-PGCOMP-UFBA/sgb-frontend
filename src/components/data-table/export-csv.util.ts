@@ -15,23 +15,26 @@ export function exportRowsAsCsv<T>(
   columns: DataTableColumn<T>[],
   fileName: string
 ): void {
-  const exportable = columns.filter((column) => column.csv)
+  const exportable = columns.filter(column => column.csv)
 
-  const header = exportable.map((column) => escapeCsvValue(column.header))
-  const body = rows.map((row) =>
-    exportable.map((column) => escapeCsvValue(column.csv?.(row)))
+  const header = exportable.map(column => escapeCsvValue(column.header))
+  const body = rows.map(row =>
+    exportable.map(column => escapeCsvValue(column.csv?.(row)))
   )
 
-  const csv = [header, ...body].map((line) => line.join(';')).join('\r\n')
+  const csv = [header, ...body].map(line => line.join(';')).join('\r\n')
 
   const blob = new Blob([`\uFEFF${csv}`], {
-    type: 'text/csv;charset=utf-8;'
+    type: 'text/csv;charset=utf-8;',
   })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
 
   link.href = url
-  link.setAttribute('download', fileName.endsWith('.csv') ? fileName : `${fileName}.csv`)
+  link.setAttribute(
+    'download',
+    fileName.endsWith('.csv') ? fileName : `${fileName}.csv`
+  )
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)

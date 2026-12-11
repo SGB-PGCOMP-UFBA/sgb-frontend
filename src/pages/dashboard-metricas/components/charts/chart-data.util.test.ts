@@ -1,4 +1,7 @@
-import type { CountByAgencyAndCourse, CountByCourseAndYear } from '@/services/scholarship'
+import type {
+  CountByAgencyAndCourse,
+  CountByCourseAndYear,
+} from '@/services/scholarship'
 import {
   formatPercent,
   sumCounts,

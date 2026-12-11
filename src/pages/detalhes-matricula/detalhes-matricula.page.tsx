@@ -39,7 +39,9 @@ function DetalhesMatricula() {
         enrollment_date: formDateToApi(values.enrollment_date),
         defense_prediction_date: formDateToApi(values.defense_prediction_date),
       })
-      toast.success('As informações da matrícula foram atualizadas com sucesso.')
+      toast.success(
+        'As informações da matrícula foram atualizadas com sucesso.'
+      )
       await reloadStudent()
       return true
     } catch (error) {
@@ -79,12 +81,12 @@ function DetalhesMatricula() {
       enrollment={enrollment}
       startEditing={readStartEditing(location.state)}
       advisors={advisors}
-      agencies={student ? getNewScholarshipAgencies(student, agencies) : agencies}
+      agencies={
+        student ? getNewScholarshipAgencies(student, agencies) : agencies
+      }
       allocations={allocations}
       addScholarshipDisabledReason={
-        student
-          ? getAddScholarshipDisabledReason(student, agencies)
-          : undefined
+        student ? getAddScholarshipDisabledReason(student, agencies) : undefined
       }
       onBack={() => navigate(STUDENT_AREA_PATH)}
       onUpdate={updateEnrollment}

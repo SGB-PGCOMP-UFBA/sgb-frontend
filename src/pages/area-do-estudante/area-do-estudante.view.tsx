@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { MdSchool } from 'react-icons/md'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import AppLayout from '@/components/app-layout'
 import {
-  CirclePlus,
-  Info
-} from 'lucide-react'
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
+import AppLayout from '@/components/app-layout'
+import { CirclePlus, Info } from 'lucide-react'
 import { PageHeader } from '@/components/page-header'
 import { Button } from '@/components/ui/button'
 import Loading from '@/components/loading'
@@ -19,7 +20,7 @@ import type {
   AdvisorFilterOption,
   EnrollmentDetailedWithFullRelations,
   IdentifiedFilterOption,
-  StudentDetailedWithFullRelations
+  StudentDetailedWithFullRelations,
 } from '@/types'
 
 const EXCLUSAO_MATRICULA_AVISO =
@@ -42,7 +43,8 @@ export interface AreaDoEstudanteViewProps {
 }
 
 function AreaDoEstudanteView(props: AreaDoEstudanteViewProps) {
-  const [isDialogForCreateEnrollmentOpen, setIsDialogForCreateEnrollmentOpen] = useState(false)
+  const [isDialogForCreateEnrollmentOpen, setIsDialogForCreateEnrollmentOpen] =
+    useState(false)
 
   const handleDialogForCreateEnrollmentClose = () => {
     setIsDialogForCreateEnrollmentOpen(false)
@@ -55,29 +57,29 @@ function AreaDoEstudanteView(props: AreaDoEstudanteViewProps) {
   return (
     <AppLayout>
       <PageHeader
-        title="Área do Estudante"
-        description="Matrículas e Bolsas"
+        title='Área do Estudante'
+        description='Matrículas e Bolsas'
         icon={MdSchool}
-        iconBackgroundClassName="bg-red-400"
+        iconBackgroundClassName='bg-red-400'
         actions={
-          <div className="flex items-center gap-x-4">
+          <div className='flex items-center gap-x-4'>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-red-600 hover:text-red-700"
+                  variant='ghost'
+                  size='icon'
+                  className='text-red-600 hover:text-red-700'
                   aria-label={EXCLUSAO_MATRICULA_AVISO}
                 >
                   <Info />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent className="max-w-xs text-center">
+              <TooltipContent className='max-w-xs text-center'>
                 {EXCLUSAO_MATRICULA_AVISO}
               </TooltipContent>
             </Tooltip>
             <Button
-              className="bg-green-600 text-white hover:bg-green-700"
+              className='bg-green-600 text-white hover:bg-green-700'
               onClick={() => handleDialogForCreateEnrollmentOpen()}
             >
               <CirclePlus />
@@ -86,27 +88,35 @@ function AreaDoEstudanteView(props: AreaDoEstudanteViewProps) {
           </div>
         }
       />
-      <h3 className="text-xl font-medium text-gray-900">Matrículas</h3>
-      {props.isLoading ? <Loading /> : props.student && (
-        <DataGridMatriculas
-          data={props.student}
-          agencies={props.agencies}
-          allocations={props.allocations}
-          onCreateScholarship={props.onCreateNewScholarship}
-          onView={props.onViewEnrollment}
-          onEdit={props.onEditEnrollment}
-          onDelete={props.onDeleteEnrollment}
-        />
+      <h3 className='text-xl font-medium text-gray-900'>Matrículas</h3>
+      {props.isLoading ? (
+        <Loading />
+      ) : (
+        props.student && (
+          <DataGridMatriculas
+            data={props.student}
+            agencies={props.agencies}
+            allocations={props.allocations}
+            onCreateScholarship={props.onCreateNewScholarship}
+            onView={props.onViewEnrollment}
+            onEdit={props.onEditEnrollment}
+            onDelete={props.onDeleteEnrollment}
+          />
+        )
       )}
 
-      <h3 className="text-xl font-medium text-gray-900">Bolsas</h3>
-      {props.isLoading ? <Loading /> : props.student && (
-        <DataGridBolsas
-          data={props.student}
-          onView={props.onViewScholarship}
-          onEdit={props.onEditScholarship}
-          onDelete={props.onDeleteScholarship}
-        />
+      <h3 className='text-xl font-medium text-gray-900'>Bolsas</h3>
+      {props.isLoading ? (
+        <Loading />
+      ) : (
+        props.student && (
+          <DataGridBolsas
+            data={props.student}
+            onView={props.onViewScholarship}
+            onEdit={props.onEditScholarship}
+            onDelete={props.onDeleteScholarship}
+          />
+        )
       )}
 
       {isDialogForCreateEnrollmentOpen && (

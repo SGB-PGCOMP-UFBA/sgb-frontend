@@ -10,7 +10,9 @@ import type { StudentDetailedWithFullRelations } from '@/types'
 function GerenciamentoOrientandos() {
   const navigate = useNavigate()
   const user = getUserFromLocalStorage()
-  const [students, setStudents] = useState<StudentDetailedWithFullRelations[]>([])
+  const [students, setStudents] = useState<StudentDetailedWithFullRelations[]>(
+    []
+  )
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {

@@ -16,7 +16,7 @@ function RequireAuth({ allowedRoles }: RequireAuthProps) {
     return <Outlet />
   }
 
-  return <Navigate to="/" state={{ from: location }} replace />
+  return <Navigate to='/' state={{ from: location }} replace />
 }
 
 export default RequireAuth

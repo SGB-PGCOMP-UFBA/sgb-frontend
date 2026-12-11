@@ -5,7 +5,7 @@ import type {
   ApiDate,
   EnrollmentDetailed,
   EnrollmentProgram,
-  FilterOption
+  FilterOption,
 } from '@/types'
 
 const BASE_ENROLLMENT_API_PATH = `/v1/enrollment`
@@ -52,7 +52,7 @@ export const createEnrollment = async (
   enrollment: CreateEnrollmentPayload
 ): Promise<AxiosResponse<EnrollmentDetailed>> => {
   return api.post(`${BASE_ENROLLMENT_API_PATH}`, enrollment, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -60,7 +60,7 @@ export const getEnrollmentProgramFilterList = async (): Promise<
   AxiosResponse<FilterOption[]>
 > => {
   return api.get(`${BASE_ENROLLMENT_API_PATH}/filter-list`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -69,7 +69,7 @@ export const updateEnrollment = async (
   enrollment: UpdateEnrollmentPayload
 ): Promise<AxiosResponse<EnrollmentDetailed>> => {
   return api.patch(`${BASE_ENROLLMENT_API_PATH}/${enrollmentId}`, enrollment, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -77,6 +77,6 @@ export const deleteEnrollment = async (
   enrollmentId: number
 ): Promise<AxiosResponse<void>> => {
   return api.delete(`${BASE_ENROLLMENT_API_PATH}/${enrollmentId}`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }

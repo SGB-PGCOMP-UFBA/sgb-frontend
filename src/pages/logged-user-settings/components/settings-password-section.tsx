@@ -9,7 +9,7 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle
+  CardTitle,
 } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { api } from '@/services'
@@ -23,7 +23,7 @@ export interface SettingsPasswordSectionProps {
 const EMPTY_PASSWORD_FORM = {
   current_password: '',
   new_password: '',
-  confirm_new_password: ''
+  confirm_new_password: '',
 }
 
 function SettingsPasswordSection(props: SettingsPasswordSectionProps) {
@@ -59,54 +59,57 @@ function SettingsPasswordSection(props: SettingsPasswordSectionProps) {
 
   function getFirstErrorMessage(data: unknown): string {
     const message =
-      data && typeof data === 'object' && 'message' in data ? data.message : undefined
+      data && typeof data === 'object' && 'message' in data
+        ? data.message
+        : undefined
 
     if (Array.isArray(message)) {
-      return String(message[0]);
+      return String(message[0])
     }
-    return String(message);
+    return String(message)
   }
 
   return (
     <form onSubmit={handleSubmit}>
-      <Card className="border-gray-200 shadow-none">
+      <Card className='border-gray-200 shadow-none'>
         <CardHeader>
           <CardTitle>Senha</CardTitle>
           <CardDescription>Atualizar Senha de Acesso</CardDescription>
         </CardHeader>
         <Separator />
-        <CardContent className="pt-6">
-          <div className="flex max-w-[450px] flex-col gap-6">
+        <CardContent className='pt-6'>
+          <div className='flex max-w-[450px] flex-col gap-6'>
             <PasswordField
-              id="current_password"
-              name="current_password"
-              label="Senha Atual"
-              onChange={(e) => handleChange(e)}
+              id='current_password'
+              name='current_password'
+              label='Senha Atual'
+              onChange={e => handleChange(e)}
               value={values.current_password}
             />
             <PasswordField
-              id="new_password"
-              name="new_password"
-              label="Nova Senha"
-              onChange={(e) => handleChange(e)}
+              id='new_password'
+              name='new_password'
+              label='Nova Senha'
+              onChange={e => handleChange(e)}
               value={values.new_password}
             />
             <PasswordField
-              id="confirm_new_password"
-              name="confirm_new_password"
-              label="Confirmar Nova Senha"
-              onChange={(e) => handleChange(e)}
+              id='confirm_new_password'
+              name='confirm_new_password'
+              label='Confirmar Nova Senha'
+              onChange={e => handleChange(e)}
               value={values.confirm_new_password}
             />
 
-            <span className="text-xs text-gray-500">
-              Sua senha deve ter entre 4 e 8 caracteres, incluindo letras e números.
+            <span className='text-xs text-gray-500'>
+              Sua senha deve ter entre 4 e 8 caracteres, incluindo letras e
+              números.
             </span>
           </div>
         </CardContent>
         <Separator />
-        <CardFooter className="justify-end pt-6">
-          <Button type="submit">Salvar Senha</Button>
+        <CardFooter className='justify-end pt-6'>
+          <Button type='submit'>Salvar Senha</Button>
         </CardFooter>
       </Card>
     </form>

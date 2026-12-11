@@ -2,14 +2,10 @@ import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 import {
   getScholarshipStatusLabel,
-  getUserStatusLabel
+  getUserStatusLabel,
 } from '@/constants/status.constant'
 
-export type CustomChipType =
-  | 'agency'
-  | 'program'
-  | 'status'
-  | 'user-status'
+export type CustomChipType = 'agency' | 'program' | 'status' | 'user-status'
 
 export interface CustomChipProps {
   type: CustomChipType
@@ -32,18 +28,16 @@ const chipVariants = cva(
         prorrogated: 'bg-[rgba(235,165,62,0.4)] text-[rgb(122,74,2)]',
         inativo: 'bg-[rgba(201,198,198,0.4)] text-[rgb(105,105,105)]',
         finished: 'bg-[rgba(248,113,113,0.4)] text-[rgb(109,2,2)]',
-        default: 'bg-muted text-muted-foreground'
-      }
+        default: 'bg-muted text-muted-foreground',
+      },
     },
     defaultVariants: {
-      tone: 'default'
-    }
+      tone: 'default',
+    },
   }
 )
 
-type ChipTone = NonNullable<
-  Parameters<typeof chipVariants>[0]
->['tone']
+type ChipTone = NonNullable<Parameters<typeof chipVariants>[0]>['tone']
 
 const TONE_BY_KEY: Record<string, ChipTone> = {
   'agency-outras': 'outras',
@@ -57,7 +51,7 @@ const TONE_BY_KEY: Record<string, ChipTone> = {
   'status-extended': 'prorrogated',
   'status-finished': 'finished',
   'user-status-active': 'ativo',
-  'user-status-inactive': 'inativo'
+  'user-status-inactive': 'inativo',
 }
 
 export default function CustomChip(props: CustomChipProps) {

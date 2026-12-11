@@ -11,7 +11,11 @@ function LoginView(props: LoginViewProps) {
   const { formValues, onChangeFormValues, onSubmit } = props
 
   return (
-    <LoginForm formValues={formValues} onChangeFormValues={onChangeFormValues} onSubmit={onSubmit} />
+    <LoginForm
+      formValues={formValues}
+      onChangeFormValues={onChangeFormValues}
+      onSubmit={onSubmit}
+    />
   )
 }
 

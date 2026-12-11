@@ -196,9 +196,9 @@ describe('PageForgetPassword', () => {
     type('Confirmar nova senha', 'nova1')
     fireEvent.click(screen.getByRole('button', { name: 'Redefinir senha' }))
 
-    expect(
-      await screen.findByLabelText('Código de verificação')
-    ).toHaveValue('')
+    expect(await screen.findByLabelText('Código de verificação')).toHaveValue(
+      ''
+    )
     expect(mockNavigate).not.toHaveBeenCalled()
   })
 })

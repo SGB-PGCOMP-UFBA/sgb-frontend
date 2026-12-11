@@ -13,9 +13,7 @@ export function addUserToLocalStorage(user: StoredUser): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
 }
 
-export function updateUserFromLocalStorage(
-  updates: Partial<StoredUser>
-): void {
+export function updateUserFromLocalStorage(updates: Partial<StoredUser>): void {
   const user = getUserFromLocalStorage()
 
   const updatedUser = { ...user, ...updates }

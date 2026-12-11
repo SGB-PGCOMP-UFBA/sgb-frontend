@@ -1,10 +1,10 @@
-import {
-  Copy,
-  Download,
-  FilterX
-} from 'lucide-react'
+import { Copy, Download, FilterX } from 'lucide-react'
 import { MdWork } from 'react-icons/md'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import AppLayout from '@/components/app-layout'
 import { PageHeader } from '@/components/page-header'
 import { Button } from '@/components/ui/button'
@@ -15,7 +15,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue
+  SelectValue,
 } from '@/components/ui/select'
 import { DataGridBolsas } from './components/data-grid-bolsas'
 import { ResumoVagasLivres } from './components/resumo-vagas-livres'
@@ -23,12 +23,12 @@ import Loading from '@/components/loading'
 import type {
   ScholarshipFilterChangeEvent,
   ScholarshipFilterOptions,
-  ScholarshipPageFilters
+  ScholarshipPageFilters,
 } from './gerenciamento-bolsas.page'
 import type {
   AgencyDetailed,
   Page,
-  ScholarshipDetailedWithRelations
+  ScholarshipDetailedWithRelations,
 } from '@/types'
 
 export interface GerenciamentoBolsasViewProps {
@@ -101,7 +101,8 @@ function GerenciamentoBolsasView(props: GerenciamentoBolsasViewProps) {
                 </Button>
               </TooltipTrigger>
               <TooltipContent className='max-w-xs text-center'>
-                Copiar lista de e-mails das bolsas exibidas para o clipboard (separados por ,)
+                Copiar lista de e-mails das bolsas exibidas para o clipboard
+                (separados por ,)
               </TooltipContent>
             </Tooltip>
           </div>
@@ -202,13 +203,11 @@ function GerenciamentoBolsasView(props: GerenciamentoBolsasViewProps) {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {props.filterOptions.scholarshipStatusFilterList.map(
-                  status => (
-                    <SelectItem key={status.key} value={status.key}>
-                      {status.value}
-                    </SelectItem>
-                  )
-                )}
+                {props.filterOptions.scholarshipStatusFilterList.map(status => (
+                  <SelectItem key={status.key} value={status.key}>
+                    {status.value}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>

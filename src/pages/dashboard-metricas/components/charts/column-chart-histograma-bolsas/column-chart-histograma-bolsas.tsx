@@ -19,7 +19,9 @@ function ColumnChartHistogramaBolsas(props: ColumnChartHistogramaBolsasProps) {
   const request = useCallback(
     () =>
       agencyName
-        ? api.scholarship.countScholarshipsGroupingByCourseAndYearFilteringByAgencyName(agencyName)
+        ? api.scholarship.countScholarshipsGroupingByCourseAndYearFilteringByAgencyName(
+            agencyName
+          )
         : api.scholarship.countScholarshipsGroupingByCourseAndYear(),
     [agencyName]
   )

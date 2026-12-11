@@ -63,7 +63,10 @@ export function useEmbedNotifications(pageSize = NOTIFICATIONS_PAGE_SIZE) {
   const generation = useRef(0)
 
   const setNotifications = useCallback(
-    (notifications: EmbedNotificationDetailed[], patch: Partial<EmbedNotificationsState> = {}) => {
+    (
+      notifications: EmbedNotificationDetailed[],
+      patch: Partial<EmbedNotificationsState> = {}
+    ) => {
       notificationsRef.current = notifications
       setState(current => ({ ...current, ...patch, notifications }))
     },
@@ -72,7 +75,8 @@ export function useEmbedNotifications(pageSize = NOTIFICATIONS_PAGE_SIZE) {
 
   const refreshUnreadCount = useCallback(async () => {
     try {
-      const response = await api.embedNotification.getUnreadEmbedNotificationsCount()
+      const response =
+        await api.embedNotification.getUnreadEmbedNotificationsCount()
       setState(current => ({ ...current, unreadCount: response.data.count }))
     } catch (error) {
       toast.error(formatRequestError(error))
@@ -95,11 +99,12 @@ export function useEmbedNotifications(pageSize = NOTIFICATIONS_PAGE_SIZE) {
 
         while (hasMore) {
           const page = isFirstPage ? 1 : nextPage.current
-          const response = await api.embedNotification.getEmbedNotificationsPage({
-            page,
-            limit: pageSize,
-            onlyUnread: filterRef.current === 'unread',
-          })
+          const response =
+            await api.embedNotification.getEmbedNotificationsPage({
+              page,
+              limit: pageSize,
+              onlyUnread: filterRef.current === 'unread',
+            })
           if (currentGeneration !== generation.current) return
 
           const { items, meta } = response.data
@@ -112,14 +117,24 @@ export function useEmbedNotifications(pageSize = NOTIFICATIONS_PAGE_SIZE) {
           setNotifications(merged, { hasMore })
 
           emptyPages = addedCount === 0 ? emptyPages + 1 : 0
-          if (isFirstPage || addedCount > 0 || emptyPages >= MAX_EMPTY_PAGES) break
+          if (isFirstPage || addedCount > 0 || emptyPages >= MAX_EMPTY_PAGES)
+            break
         }
 
-        setState(current => ({ ...current, isLoading: false, isLoadingMore: false }))
+        setState(current => ({
+          ...current,
+          isLoading: false,
+          isLoadingMore: false,
+        }))
       } catch (error) {
         if (currentGeneration !== generation.current) return
         toast.error(formatRequestError(error))
-        setState(current => ({ ...current, isLoading: false, isLoadingMore: false, hasMore: false }))
+        setState(current => ({
+          ...current,
+          isLoading: false,
+          isLoadingMore: false,
+          hasMore: false,
+        }))
       } finally {
         if (currentGeneration === generation.current) inFlight.current = false
       }
@@ -131,7 +146,9 @@ export function useEmbedNotifications(pageSize = NOTIFICATIONS_PAGE_SIZE) {
     generation.current += 1
     nextPage.current = 1
     setNotifications([], { hasMore: false })
-    return Promise.all([fetchPage(true), refreshUnreadCount()]).then(() => undefined)
+    return Promise.all([fetchPage(true), refreshUnreadCount()]).then(
+      () => undefined
+    )
   }, [fetchPage, refreshUnreadCount, setNotifications])
 
   const changeFilter = useCallback(
@@ -162,11 +179,15 @@ export function useEmbedNotifications(pageSize = NOTIFICATIONS_PAGE_SIZE) {
           notification => notification.id === id && !notification.consumed
         )
         const updated = current.map(notification =>
-          notification.id === id ? { ...notification, consumed: true } : notification
+          notification.id === id
+            ? { ...notification, consumed: true }
+            : notification
         )
 
         if (filterRef.current === 'unread') {
-          const unreadLoaded = updated.filter(notification => !notification.consumed).length
+          const unreadLoaded = updated.filter(
+            notification => !notification.consumed
+          ).length
           nextPage.current = nextPageForUnread(unreadLoaded, pageSize)
         }
 
@@ -174,7 +195,9 @@ export function useEmbedNotifications(pageSize = NOTIFICATIONS_PAGE_SIZE) {
         setState(state => ({
           ...state,
           notifications: updated,
-          unreadCount: wasUnread ? Math.max(state.unreadCount - 1, 0) : state.unreadCount,
+          unreadCount: wasUnread
+            ? Math.max(state.unreadCount - 1, 0)
+            : state.unreadCount,
         }))
       } catch (error) {
         toast.error(formatRequestError(error))

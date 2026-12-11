@@ -11,18 +11,24 @@ export interface GerenciamentoOrientandosViewProps {
   onView: (student: StudentDetailedWithFullRelations) => void
 }
 
-function GerenciamentoOrientandosView(props: GerenciamentoOrientandosViewProps) {
+function GerenciamentoOrientandosView(
+  props: GerenciamentoOrientandosViewProps
+) {
   const { isLoading, data, onView } = props
 
   return (
     <AppLayout>
       <PageHeader
-        title="Orientandos"
-        description="Meus Orientandos"
+        title='Orientandos'
+        description='Meus Orientandos'
         icon={MdPeople}
-        iconBackgroundClassName="bg-green-400"
+        iconBackgroundClassName='bg-green-400'
       />
-      {isLoading ? <Loading /> : <DataGridOrientandos data={data} onView={onView} />}
+      {isLoading ? (
+        <Loading />
+      ) : (
+        <DataGridOrientandos data={data} onView={onView} />
+      )}
     </AppLayout>
   )
 }

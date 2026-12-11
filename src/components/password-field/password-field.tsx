@@ -29,14 +29,14 @@ function PasswordField({
   autoComplete,
   minLength,
   maxLength,
-  error
+  error,
 }: PasswordFieldProps) {
   const [isVisible, setIsVisible] = useState(false)
 
   return (
-    <div className="space-y-1.5">
+    <div className='space-y-1.5'>
       <Label htmlFor={id}>{label}</Label>
-      <div className="relative">
+      <div className='relative'>
         <Input
           id={id}
           name={name}
@@ -49,22 +49,22 @@ function PasswordField({
           minLength={minLength}
           maxLength={maxLength}
           aria-invalid={error ? true : undefined}
-          className="pr-10"
+          className='pr-10'
         />
         <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label="toggle password visibility"
-          onClick={() => setIsVisible((visible) => !visible)}
-          onMouseDown={(event) => event.preventDefault()}
-          onMouseUp={(event) => event.preventDefault()}
-          className="absolute right-0 top-0 h-9 w-9 text-muted-foreground hover:bg-transparent"
+          type='button'
+          variant='ghost'
+          size='icon'
+          aria-label='toggle password visibility'
+          onClick={() => setIsVisible(visible => !visible)}
+          onMouseDown={event => event.preventDefault()}
+          onMouseUp={event => event.preventDefault()}
+          className='absolute right-0 top-0 h-9 w-9 text-muted-foreground hover:bg-transparent'
         >
           {isVisible ? <Eye /> : <EyeOff />}
         </Button>
       </div>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p className='text-sm text-destructive'>{error}</p>}
     </div>
   )
 }

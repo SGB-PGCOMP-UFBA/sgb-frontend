@@ -7,7 +7,7 @@ import {
   USERS,
   storageStatePath,
   type E2eUserKey,
-  type SessionUserKey
+  type SessionUserKey,
 } from './users'
 import type { LoginResponse } from '@/types'
 
@@ -18,8 +18,8 @@ export async function loginByApi(user: E2eUserKey): Promise<LoginResponse> {
       data: {
         email: USERS[user].email,
         password: E2E_PASSWORD,
-        role: USERS[user].loginRole
-      }
+        role: USERS[user].loginRole,
+      },
     })
     if (!response.ok()) {
       throw new Error(`Login de ${user} falhou com ${response.status()}.`)
@@ -53,7 +53,7 @@ export async function apiAs(user: E2eUserKey): Promise<APIRequestContext> {
     : (await loginByApi(user)).access_token
   return request.newContext({
     baseURL: API_URL,
-    extraHTTPHeaders: { Authorization: `Bearer ${access_token}` }
+    extraHTTPHeaders: { Authorization: `Bearer ${access_token}` },
   })
 }
 
@@ -66,7 +66,10 @@ export function uniqueSuffix(): string {
 export function randomCpf(): string {
   const base = Array.from({ length: 9 }, () => Math.floor(Math.random() * 10))
   const digit = (digits: number[]) => {
-    const sum = digits.reduce((total, value, index) => total + value * (digits.length + 1 - index), 0)
+    const sum = digits.reduce(
+      (total, value, index) => total + value * (digits.length + 1 - index),
+      0
+    )
     const rest = (sum * 10) % 11
     return rest === 10 ? 0 : rest
   }

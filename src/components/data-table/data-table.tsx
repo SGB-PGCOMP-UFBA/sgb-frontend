@@ -3,7 +3,7 @@ import {
   createPaginatedRowModel,
   rowPaginationFeature,
   tableFeatures,
-  useTable
+  useTable,
 } from '@tanstack/react-table'
 import type { ColumnDef, PaginationState, RowData } from '@tanstack/react-table'
 import { Download } from 'lucide-react'
@@ -13,7 +13,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue
+  SelectValue,
 } from '@/components/ui/select'
 import {
   Table,
@@ -21,7 +21,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
-  TableRow
+  TableRow,
 } from '@/components/ui/table'
 import { cn } from '@/lib/utils'
 import { exportRowsAsCsv } from './export-csv.util'
@@ -30,7 +30,7 @@ import type { DataTableColumn } from './data-table.type'
 
 const features = tableFeatures({
   rowPaginationFeature,
-  paginatedRowModel: createPaginatedRowModel()
+  paginatedRowModel: createPaginatedRowModel(),
 })
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [5, 10, 25, 50]
@@ -58,7 +58,7 @@ function DataTable<T extends RowData>({
   rowCount,
   pagination,
   onPaginationChange,
-  emptyMessage = 'Nenhum resultado encontrado.'
+  emptyMessage = 'Nenhum resultado encontrado.',
 }: DataTableProps<T>) {
   const tableRef = useRef<HTMLDivElement>(null)
   const footerRef = useRef<HTMLDivElement>(null)
@@ -68,15 +68,15 @@ function DataTable<T extends RowData>({
   const headerHeight = useElementHeight(headerRef)
   const scrollStyle = {
     maxHeight,
-    '--data-table-header-height': `${headerHeight}px`
+    '--data-table-header-height': `${headerHeight}px`,
   } as CSSProperties
 
   const tableColumns = useMemo<ColumnDef<typeof features, T>[]>(
     () =>
-      columns.map((column) => ({
+      columns.map(column => ({
         id: column.id,
         header: column.header,
-        cell: ({ row }) => column.cell(row.original)
+        cell: ({ row }) => column.cell(row.original),
       })),
     [columns]
   )
@@ -90,46 +90,51 @@ function DataTable<T extends RowData>({
       rowCount,
       autoResetPageIndex: false,
       initialState: {
-        pagination: { pageIndex: 0, pageSize: initialPageSize }
+        pagination: { pageIndex: 0, pageSize: initialPageSize },
       },
       ...(pagination
         ? {
             state: { pagination },
-            onPaginationChange: (updater) => {
+            onPaginationChange: updater => {
               const next =
                 typeof updater === 'function' ? updater(pagination) : updater
               onPaginationChange?.(next)
-            }
+            },
           }
-        : {})
+        : {}),
     },
-    (state) => ({ pagination: state.pagination })
+    state => ({ pagination: state.pagination })
   )
 
   const { pageIndex, pageSize } = table.state.pagination
-  const total = manualPagination ? (rowCount ?? 0) : data.length
+  const total = manualPagination ? rowCount ?? 0 : data.length
   const firstRow = total === 0 ? 0 : pageIndex * pageSize + 1
   const lastRow = Math.min((pageIndex + 1) * pageSize, total)
 
   return (
-    <div className="w-full min-w-0 bg-white">
+    <div className='w-full min-w-0 bg-white'>
       {/* `w-max min-w-full` deixa a tabela passar da largura do container e a
           altura maxima (o que sobra da tela) limita as linhas: os dois
           scrolls acontecem dentro da tabela, e nao na pagina. */}
-      <div ref={tableRef} style={scrollStyle} className="flex flex-col">
-        <Table className="w-max min-w-full" containerClassName="data-table-scroll min-h-0">
+      <div ref={tableRef} style={scrollStyle} className='flex flex-col'>
+        <Table
+          className='w-max min-w-full'
+          containerClassName='data-table-scroll min-h-0'
+        >
           <TableHeader ref={headerRef}>
-            {table.getHeaderGroups().map((group) => (
+            {table.getHeaderGroups().map(group => (
               <TableRow key={group.id}>
-                {group.headers.map((header) => {
-                  const column = columns.find((item) => item.id === header.column.id)
+                {group.headers.map(header => {
+                  const column = columns.find(
+                    item => item.id === header.column.id
+                  )
 
                   return (
                     <TableHead
                       key={header.id}
                       style={{
                         width: column?.width,
-                        minWidth: column?.minWidth ?? column?.width
+                        minWidth: column?.minWidth ?? column?.width,
                       }}
                       className={cn(
                         // Cabecalho fixo no topo enquanto as linhas rolam; a
@@ -150,14 +155,17 @@ function DataTable<T extends RowData>({
           <TableBody>
             {table.getRowModel().rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={columns.length} className="h-24 text-center">
+                <TableCell
+                  colSpan={columns.length}
+                  className='h-24 text-center'
+                >
                   {emptyMessage}
                 </TableCell>
               </TableRow>
             ) : (
-              table.getRowModel().rows.map((row) => (
+              table.getRowModel().rows.map(row => (
                 <TableRow key={row.id}>
-                  {columns.map((column) => (
+                  {columns.map(column => (
                     <TableCell
                       key={column.id}
                       className={cn(
@@ -176,14 +184,16 @@ function DataTable<T extends RowData>({
         </Table>
       </div>
 
-      <div ref={footerRef} className="flex flex-col items-end border-t">
-        <div className="flex w-full flex-wrap items-center justify-between gap-2 p-2">
+      <div ref={footerRef} className='flex flex-col items-end border-t'>
+        <div className='flex w-full flex-wrap items-center justify-between gap-2 p-2'>
           <Button
-            variant="outline"
-            size="sm"
+            variant='outline'
+            size='sm'
             onClick={() =>
               exportRowsAsCsv(
-                manualPagination ? data : table.getRowModel().rows.map((row) => row.original),
+                manualPagination
+                  ? data
+                  : table.getRowModel().rows.map(row => row.original),
                 columns,
                 csvFileName
               )
@@ -193,18 +203,20 @@ function DataTable<T extends RowData>({
             <Download />
           </Button>
 
-          <div className="flex items-center gap-x-4">
-            <div className="flex items-center gap-x-2">
-              <span className="hidden text-sm text-muted-foreground sm:inline">Linhas por página</span>
+          <div className='flex items-center gap-x-4'>
+            <div className='flex items-center gap-x-2'>
+              <span className='hidden text-sm text-muted-foreground sm:inline'>
+                Linhas por página
+              </span>
               <Select
                 value={String(pageSize)}
-                onValueChange={(value) => table.setPageSize(Number(value))}
+                onValueChange={value => table.setPageSize(Number(value))}
               >
-                <SelectTrigger className="h-8 w-[72px]">
+                <SelectTrigger className='h-8 w-[72px]'>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {pageSizeOptions.map((option) => (
+                  {pageSizeOptions.map(option => (
                     <SelectItem key={option} value={String(option)}>
                       {option}
                     </SelectItem>
@@ -213,22 +225,22 @@ function DataTable<T extends RowData>({
               </Select>
             </div>
 
-            <span className="text-sm text-muted-foreground">
+            <span className='text-sm text-muted-foreground'>
               {firstRow}–{lastRow} de {total}
             </span>
 
-            <div className="flex items-center gap-x-1">
+            <div className='flex items-center gap-x-1'>
               <Button
-                variant="outline"
-                size="sm"
+                variant='outline'
+                size='sm'
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
               >
                 Anterior
               </Button>
               <Button
-                variant="outline"
-                size="sm"
+                variant='outline'
+                size='sm'
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
               >
