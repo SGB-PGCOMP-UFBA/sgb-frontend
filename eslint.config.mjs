@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import jsxA11y from 'eslint-plugin-jsx-a11y'
 import tseslint from 'typescript-eslint'
 import prettier from 'eslint-config-prettier'
-import { architecture, httpClientAllowed } from './eslint.architecture.mjs'
+import { architecture, httpClientAllowed } from './eslint/architecture.mjs'
 
 export default tseslint.config(
   {

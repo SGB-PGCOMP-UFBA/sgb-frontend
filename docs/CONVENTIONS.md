@@ -198,7 +198,7 @@ Regras:
    `src/types/`.
 
 O `npm run lint` cobra essas regras
-([`eslint.architecture.mjs`](../eslint.architecture.mjs), com
+([`eslint/architecture.mjs`](../eslint/architecture.mjs), com
 `eslint-plugin-boundaries`). Cada pasta de `src/` é uma camada e só importa
 das camadas da direita:
 
@@ -219,7 +219,7 @@ arquivos da raiz de `src/` (`app.tsx`, `index.tsx`) ficam fora da regra. Um
 arquivo `.view.tsx` só importa tipo de `services`, nunca valor. Pasta nova
 direto em `src/` quebra o lint (`boundaries/no-unknown-files`): ou ela cabe
 numa camada existente (§3.1), ou a camada nova entra no
-`eslint.architecture.mjs` e nesta tabela no mesmo PR.
+`eslint/architecture.mjs` e nesta tabela no mesmo PR.
 
 A mensagem de erro começa com `[arquitetura]`, diz o que é proibido e como
 corrigir. Não desligue a regra com `eslint-disable`: mude o import ou, se a

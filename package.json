@@ -25,8 +25,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "prepare": "husky",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"e2e/**/*.ts\" \"*.{js,mjs,ts}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"e2e/**/*.ts\" \"*.{js,mjs,ts}\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"e2e/**/*.ts\" \"*.{js,mjs,ts}\" \"eslint/**/*.mjs\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"e2e/**/*.ts\" \"*.{js,mjs,ts}\" \"eslint/**/*.mjs\"",
     "test:future": "SGB_TEST_YEARS_AHEAD=${SGB_TEST_YEARS_AHEAD:-5} jest"
   },
   "dependencies": {
