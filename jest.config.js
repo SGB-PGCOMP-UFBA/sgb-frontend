@@ -6,7 +6,10 @@ module.exports = {
 
   testEnvironment: 'jsdom',
 
-  setupFilesAfterEnv: ['<rootDir>/src/tests/setup.ts'],
+  setupFilesAfterEnv: [
+    '<rootDir>/src/tests/setup.ts',
+    '<rootDir>/src/tests/future-date.setup.ts',
+  ],
 
   // Casa pasta `__tests__` e arquivos com `test`/`spec` no nome.
   testRegex: '(/__tests__/.*|(\\.|/)(test|spec))\\.[jt]sx?$',
