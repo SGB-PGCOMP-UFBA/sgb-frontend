@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
 import { toast } from 'react-toastify'
 import { Button } from '@/components/ui/button'
 import {
@@ -15,7 +14,7 @@ import { Label } from '@/components/ui/label'
 import { CpfInput, PhoneInput } from '@/components/ui/masked-input'
 import { Separator } from '@/components/ui/separator'
 import { api } from '@/services'
-import { isClientError } from '@/helpers/api-error.helper'
+import { getErrorResponse, isClientError } from '@/helpers/api-error.helper'
 import { updateUserFromLocalStorage } from '@/helpers/auth-user.helper'
 import { useFormChanges } from '@/hooks/use-form-changes'
 import type { StoredUser } from '@/helpers/auth-user.helper'
@@ -114,8 +113,9 @@ function ProfileDetailsSection(props: ProfileDetailsSectionProps) {
       })
       resetChanges(form)
     } catch (error) {
-      if (axios.isAxiosError(error) && isClientError(error.response?.status)) {
-        toast.error(getFirstErrorMessage(error.response?.data))
+      const response = getErrorResponse(error)
+      if (isClientError(response?.status)) {
+        toast.error(getFirstErrorMessage(response?.data))
       } else {
         toast.error('Erro inesperado. Tente novamente!')
       }

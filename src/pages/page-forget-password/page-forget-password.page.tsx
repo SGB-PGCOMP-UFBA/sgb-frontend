@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router-dom'
 import { api } from '@/services'
 import type { ConfirmPasswordRecoveryPayload } from '@/services/password'
-import { extractApiMessage } from '@/helpers/api-error.helper'
+import { extractApiMessage, getErrorResponse } from '@/helpers/api-error.helper'
 import { useCountdown } from '@/hooks/use-countdown'
 import type { FieldChangeEvent, UserRole } from '@/types'
 import { PageForgetPasswordView } from './page-forget-password.view'
@@ -121,7 +120,7 @@ function PageForgetPassword() {
     } catch (error) {
       toast.error(extractApiMessage(error) ?? UNEXPECTED_ERROR)
 
-      if (axios.isAxiosError(error) && error.response?.status === 400) {
+      if (getErrorResponse(error)?.status === 400) {
         setValues(current => ({ ...current, code: '' }))
         setStep('code')
       }

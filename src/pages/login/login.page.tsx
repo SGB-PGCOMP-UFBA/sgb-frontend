@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router-dom'
 import { LoginView } from './login.view'
@@ -9,6 +8,7 @@ import {
   getUserFromLocalStorage,
 } from '@/helpers/auth-user.helper'
 import type { StoredUser } from '@/helpers/auth-user.helper'
+import { getErrorResponse } from '@/helpers/api-error.helper'
 import type { FieldChangeEvent, LoginRequest } from '@/types'
 
 function getServerErrorMessage(data: unknown): string {
@@ -59,8 +59,9 @@ function Login() {
         firstRedirect(getUserFromLocalStorage())
       }
     } catch (err) {
-      if (axios.isAxiosError(err) && (err.response?.status ?? 0) >= 500) {
-        toast.error(`${getServerErrorMessage(err.response?.data)}`)
+      const response = getErrorResponse(err)
+      if ((response?.status ?? 0) >= 500) {
+        toast.error(`${getServerErrorMessage(response?.data)}`)
       } else {
         toast.error(
           'Parece que seu login ou senha está incorreto. Tente novamente!'
