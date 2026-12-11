@@ -1,6 +1,10 @@
 import type { LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 
 export interface ActionIconButtonProps {
@@ -18,7 +22,7 @@ function ActionIconButton({
   icon: Icon,
   onClick,
   iconClassName,
-  className
+  className,
 }: ActionIconButtonProps) {
   const isDisabled = Boolean(disabledReason)
 
@@ -26,8 +30,8 @@ function ActionIconButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
-          variant="ghost"
-          size="icon"
+          variant='ghost'
+          size='icon'
           aria-label={label}
           aria-disabled={isDisabled || undefined}
           onClick={isDisabled ? undefined : onClick}
@@ -39,7 +43,7 @@ function ActionIconButton({
           <Icon className={cn('!size-6', iconClassName)} />
         </Button>
       </TooltipTrigger>
-      <TooltipContent className="max-w-xs text-center">
+      <TooltipContent className='max-w-xs text-center'>
         {disabledReason ?? label}
       </TooltipContent>
     </Tooltip>

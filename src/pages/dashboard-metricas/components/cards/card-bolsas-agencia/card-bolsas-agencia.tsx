@@ -4,7 +4,10 @@ import type { CountByAgencyAndStatus } from '@/services/scholarship'
 import { useApiData } from '@/hooks/use-api-data'
 import { CardSkeletonOnLoad } from '@/pages/dashboard-metricas/components/cards/card-skeleton-on-load'
 import { toCount } from '@/pages/dashboard-metricas/components/charts/chart-data.util'
-import { CardBolsasAgenciaView, type AgencyCardName } from './card-bolsas-agencia.view'
+import {
+  CardBolsasAgenciaView,
+  type AgencyCardName,
+} from './card-bolsas-agencia.view'
 
 const EMPTY_COUNT: CountByAgencyAndStatus = {}
 

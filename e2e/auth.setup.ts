@@ -2,7 +2,11 @@ import { existsSync, readFileSync } from 'fs'
 import { test as setup } from '@playwright/test'
 import { loginByApi } from './fixtures/api'
 import { WEB_URL } from './fixtures/environment'
-import { SESSION_USERS, storageStatePath, type SessionUserKey } from './fixtures/users'
+import {
+  SESSION_USERS,
+  storageStatePath,
+  type SessionUserKey,
+} from './fixtures/users'
 
 const FIVE_MINUTES = 5 * 60
 
@@ -16,18 +20,24 @@ function hasValidSession(user: SessionUserKey): boolean {
   if (!existsSync(path)) return false
 
   const state = JSON.parse(readFileSync(path, 'utf-8')) as {
-    origins: { origin: string; localStorage: { name: string; value: string }[] }[]
+    origins: {
+      origin: string
+      localStorage: { name: string; value: string }[]
+    }[]
   }
   const stored = state.origins
     .find(origin => origin.origin === WEB_URL)
     ?.localStorage.find(item => item.name === 'user')
   if (!stored) return false
 
-  const token = (JSON.parse(stored.value) as { access_token?: string }).access_token
+  const token = (JSON.parse(stored.value) as { access_token?: string })
+    .access_token
   const payload = token?.split('.')[1]
   if (!payload) return false
 
-  const { exp } = JSON.parse(Buffer.from(payload, 'base64url').toString()) as { exp?: number }
+  const { exp } = JSON.parse(Buffer.from(payload, 'base64url').toString()) as {
+    exp?: number
+  }
   return typeof exp === 'number' && exp - FIVE_MINUTES > Date.now() / 1000
 }
 

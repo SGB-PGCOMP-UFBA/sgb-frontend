@@ -3,7 +3,10 @@ import { AxiosError, type AxiosResponse } from 'axios'
 import { toast } from 'react-toastify'
 import { api } from '@/services'
 import type { EmbedNotificationDetailed, Page } from '@/types'
-import { nextPageForUnread, useEmbedNotifications } from './use-embed-notifications'
+import {
+  nextPageForUnread,
+  useEmbedNotifications,
+} from './use-embed-notifications'
 
 jest.mock('react-toastify', () => ({ toast: { error: jest.fn() } }))
 jest.mock('@/services', () => ({
@@ -17,7 +20,9 @@ jest.mock('@/services', () => ({
   },
 }))
 
-const service = api.embedNotification as jest.Mocked<typeof api.embedNotification>
+const service = api.embedNotification as jest.Mocked<
+  typeof api.embedNotification
+>
 
 function notification(id: number, consumed = false): EmbedNotificationDetailed {
   return {
@@ -36,7 +41,13 @@ function page(ids: number[], currentPage: number, totalPages: number) {
   return {
     data: {
       items: ids.map(id => notification(id)),
-      meta: { totalItems: 0, itemCount: ids.length, itemsPerPage: 2, totalPages, currentPage },
+      meta: {
+        totalItems: 0,
+        itemCount: ids.length,
+        itemsPerPage: 2,
+        totalPages,
+        currentPage,
+      },
     },
   } as AxiosResponse<Page<EmbedNotificationDetailed>>
 }
@@ -44,7 +55,9 @@ function page(ids: number[], currentPage: number, totalPages: number) {
 describe('useEmbedNotifications', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    service.getUnreadEmbedNotificationsCount.mockResolvedValue({ data: { count: 5 } } as AxiosResponse)
+    service.getUnreadEmbedNotificationsCount.mockResolvedValue({
+      data: { count: 5 },
+    } as AxiosResponse)
   })
 
   it('reload traz a primeira página e o contador de não lidas', async () => {
@@ -85,7 +98,9 @@ describe('useEmbedNotifications', () => {
   })
 
   it('loadMore mostra isLoadingMore enquanto a página não chega', async () => {
-    let resolveSecond: (value: AxiosResponse<Page<EmbedNotificationDetailed>>) => void = () => {}
+    let resolveSecond: (
+      value: AxiosResponse<Page<EmbedNotificationDetailed>>
+    ) => void = () => {}
     service.getEmbedNotificationsPage
       .mockResolvedValueOnce(page([10, 9], 1, 2))
       .mockReturnValueOnce(new Promise(resolve => (resolveSecond = resolve)))
@@ -154,9 +169,12 @@ describe('useEmbedNotifications', () => {
     [1, 1],
     [2, 2],
     [5, 3],
-  ])('nextPageForUnread(%i não lidas carregadas, páginas de 2) = %i', (unread, expected) => {
-    expect(nextPageForUnread(unread, 2)).toBe(expected)
-  })
+  ])(
+    'nextPageForUnread(%i não lidas carregadas, páginas de 2) = %i',
+    (unread, expected) => {
+      expect(nextPageForUnread(unread, 2)).toBe(expected)
+    }
+  )
 
   it('markAsRead mantém a notificação na lista como lida e diminui o contador', async () => {
     service.getEmbedNotificationsPage.mockResolvedValue(page([10, 9], 1, 1))
@@ -197,7 +215,9 @@ describe('useEmbedNotifications', () => {
 
     await act(() => result.current.reload())
 
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('[500]: Falha interna'))
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith('[500]: Falha interna')
+    )
     expect(result.current.isLoading).toBe(false)
     expect(result.current.hasMore).toBe(false)
   })

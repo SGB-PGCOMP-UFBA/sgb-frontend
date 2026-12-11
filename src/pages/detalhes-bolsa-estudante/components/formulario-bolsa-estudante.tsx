@@ -182,7 +182,9 @@ function FormularioBolsaEstudante({
           <MonetaryInput
             id='input-salary'
             name='salary'
-            defaultValue={scholarship.salary !== null ? scholarship.salary : '0,00'}
+            defaultValue={
+              scholarship.salary !== null ? scholarship.salary : '0,00'
+            }
             maxLength={14}
           />
         </div>

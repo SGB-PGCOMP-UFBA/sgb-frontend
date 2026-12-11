@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import axios, { type AxiosResponse } from 'axios'
+import type { AxiosResponse } from 'axios'
 import { toast } from 'react-toastify'
-import { formatApiError } from '@/helpers/api-error.helper'
+import { formatRequestError } from '@/helpers/api-error.helper'
 
 export interface ApiDataState<T> {
   data: T
@@ -37,12 +37,7 @@ export function useApiData<T>(
       .catch((error: unknown) => {
         if (ignore) return
 
-        const response = axios.isAxiosError(error) ? error.response : undefined
-        toast.error(
-          response
-            ? formatApiError(response.status, response.data)
-            : 'Erro desconhecido'
-        )
+        toast.error(formatRequestError(error))
         setState(current => ({ ...current, isLoading: false, hasError: true }))
       })
 

@@ -19,10 +19,12 @@ export const getEmbedNotificationsPage = async ({
   page,
   limit,
   onlyUnread,
-}: EmbedNotificationsPageParams): Promise<AxiosResponse<Page<EmbedNotificationDetailed>>> => {
+}: EmbedNotificationsPageParams): Promise<
+  AxiosResponse<Page<EmbedNotificationDetailed>>
+> => {
   return api.get(`${BASE_EMBED_NOTIFICATION_API_PATH}/paginated`, {
     params: { page, limit, unread: onlyUnread || undefined },
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -40,7 +42,7 @@ export const getUnreadEmbedNotificationsCount = async (): Promise<
   AxiosResponse<UnreadEmbedNotificationsCount>
 > => {
   return api.get(`${BASE_EMBED_NOTIFICATION_API_PATH}/unread-count`, {
-    headers: buildHeaders()
+    headers: buildHeaders(),
   })
 }
 
@@ -51,7 +53,7 @@ export const consumeEmbedNotification = async (
     `${BASE_EMBED_NOTIFICATION_API_PATH}/consume/${embed_notification_id}`,
     {},
     {
-      headers: buildHeaders()
+      headers: buildHeaders(),
     }
   )
 }

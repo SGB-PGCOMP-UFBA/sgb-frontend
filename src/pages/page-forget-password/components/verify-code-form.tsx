@@ -38,8 +38,8 @@ function VerifyCodeForm(props: VerifyCodeFormProps) {
   return (
     <form onSubmit={handleSubmit} className='w-full'>
       <p className='mb-6 mt-4 text-sm text-muted-foreground'>
-        Se houver uma conta para <b>{email}</b>, enviamos um código de 6
-        dígitos válido por 15 minutos.
+        Se houver uma conta para <b>{email}</b>, enviamos um código de 6 dígitos
+        válido por 15 minutos.
       </p>
 
       <div className='flex flex-col items-center space-y-1.5'>
@@ -74,7 +74,12 @@ function VerifyCodeForm(props: VerifyCodeFormProps) {
       </Button>
 
       <div className='mb-12 mt-4 flex flex-wrap justify-between gap-2'>
-        <Button type='button' variant='link' className='px-0' onClick={onChangeEmail}>
+        <Button
+          type='button'
+          variant='link'
+          className='px-0'
+          onClick={onChangeEmail}
+        >
           Usar outro e-mail
         </Button>
         <Button

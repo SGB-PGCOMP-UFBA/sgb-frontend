@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router-dom'
 import { LoginView } from './login.view'
 import { api } from '@/services'
-import { addUserToLocalStorage, getUserFromLocalStorage } from '@/helpers/auth-user.helper'
+import {
+  addUserToLocalStorage,
+  getUserFromLocalStorage,
+} from '@/helpers/auth-user.helper'
 import type { StoredUser } from '@/helpers/auth-user.helper'
+import { getErrorResponse } from '@/helpers/api-error.helper'
 import type { FieldChangeEvent, LoginRequest } from '@/types'
 
 function getServerErrorMessage(data: unknown): string {
   const message =
-    data && typeof data === 'object' && 'message' in data ? data.message : undefined
+    data && typeof data === 'object' && 'message' in data
+      ? data.message
+      : undefined
 
   return String(message)
 }
@@ -18,7 +23,7 @@ function getServerErrorMessage(data: unknown): string {
 const initialState: LoginRequest = {
   role: 'STUDENT',
   email: '',
-  password: ''
+  password: '',
 }
 
 function Login() {
@@ -30,7 +35,10 @@ function Login() {
   }
 
   const firstRedirect = (user: StoredUser | null) => {
-    if (user && (user.role === 'ADMIN' || user.role === 'ADVISOR_WITH_ADMIN_PRIVILEGES')) {
+    if (
+      user &&
+      (user.role === 'ADMIN' || user.role === 'ADVISOR_WITH_ADMIN_PRIVILEGES')
+    ) {
       navigate('/dashboard', { replace: true })
     } else if (user && user.role === 'ADVISOR') {
       navigate('/orientandos', { replace: true })
@@ -51,10 +59,13 @@ function Login() {
         firstRedirect(getUserFromLocalStorage())
       }
     } catch (err) {
-      if (axios.isAxiosError(err) && (err.response?.status ?? 0) >= 500) {
-        toast.error(`${getServerErrorMessage(err.response?.data)}`)
+      const response = getErrorResponse(err)
+      if ((response?.status ?? 0) >= 500) {
+        toast.error(`${getServerErrorMessage(response?.data)}`)
       } else {
-        toast.error('Parece que seu login ou senha está incorreto. Tente novamente!')
+        toast.error(
+          'Parece que seu login ou senha está incorreto. Tente novamente!'
+        )
       }
     }
   }

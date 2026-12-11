@@ -1,9 +1,7 @@
 import { PageRegisterView } from './page-register.view'
 
 function PageRegister() {
-  return (
-    <PageRegisterView />
-  )
+  return <PageRegisterView />
 }
 
 export { PageRegister }

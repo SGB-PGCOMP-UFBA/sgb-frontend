@@ -37,11 +37,15 @@ function CardBolsasAgenciaView(props: CardBolsasAgenciaViewProps) {
           </span>
         </div>
         <div>
-          <p className='text-4xl font-bold tabular-nums text-foreground'>{onGoing}</p>
+          <p className='text-4xl font-bold tabular-nums text-foreground'>
+            {onGoing}
+          </p>
           <p className='text-sm text-muted-foreground'>bolsas alocadas</p>
         </div>
         <p className='mt-auto border-t pt-3 text-sm text-muted-foreground'>
-          <span className='font-semibold tabular-nums text-foreground'>{sinceBeginning}</span>{' '}
+          <span className='font-semibold tabular-nums text-foreground'>
+            {sinceBeginning}
+          </span>{' '}
           bolsas desde o início
         </p>
       </CardContent>

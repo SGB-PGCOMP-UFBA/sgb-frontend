@@ -1,4 +1,7 @@
 module.exports = {
-  '*.{js,jsx,ts,tsx}': (filenames) =>
-    `eslint --fix ${filenames.map((f) => `"${f}"`).join(' ')}`,
+  'src/**/*.{ts,tsx}': ['eslint --fix', 'prettier --write'],
+  'e2e/**/*.ts': ['eslint --fix', 'prettier --write'],
+  '*.{js,mjs}': ['eslint --fix', 'prettier --write'],
+  '*.config.ts': ['eslint --fix', 'prettier --write'],
+  'src/**/*.css': 'prettier --write',
 }

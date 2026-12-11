@@ -14,7 +14,10 @@ function renderDialog() {
       onSubmit={jest.fn()}
       agencies={AGENCIES}
       allocations={[{ id: 2, key: 'REMOTO', value: 'REMOTO' }]}
-      enrollment={{ enrollment_number: '2024000003', enrollment_program: 'MESTRADO' }}
+      enrollment={{
+        enrollment_number: '2024000003',
+        enrollment_program: 'MESTRADO',
+      }}
     />
   )
 }

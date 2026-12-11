@@ -1,9 +1,7 @@
 import { PageRegisterAdvisorView } from './page-register-advisor.view'
 
 function PageRegisterAdvisor() {
-  return (
-    <PageRegisterAdvisorView/>
-  )
+  return <PageRegisterAdvisorView />
 }
 
 export { PageRegisterAdvisor }

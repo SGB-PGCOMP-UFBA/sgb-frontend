@@ -20,7 +20,7 @@ export default defineConfig({
     timezoneId: 'America/Bahia',
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
-    screenshot: 'only-on-failure'
+    screenshot: 'only-on-failure',
   },
   projects: [
     { name: 'setup', testMatch: /auth\.setup\.ts/ },
@@ -28,14 +28,14 @@ export default defineConfig({
       name: 'chromium',
       testMatch: /specs\/.*\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
-      dependencies: ['setup']
-    }
+      dependencies: ['setup'],
+    },
   ],
   webServer: {
     command: `npx vite --mode e2e --port ${webPort} --strictPort --open false`,
     url: WEB_URL,
     reuseExistingServer: !isCI,
     timeout: 60_000,
-    env: { VITE_BASE_URL_API: API_URL }
-  }
+    env: { VITE_BASE_URL_API: API_URL },
+  },
 })

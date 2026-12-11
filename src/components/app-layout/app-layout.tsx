@@ -12,11 +12,11 @@ export interface AppLayoutProps {
 export default function AppLayout({ children, className }: AppLayoutProps) {
   return (
     <TooltipProvider delayDuration={200}>
-      <SidebarProvider className="bg-gray-100">
+      <SidebarProvider className='bg-gray-100'>
         <AppSidebar />
         <SidebarInset>
           <MenuAppBar />
-          <div className="min-w-0 flex-1 overflow-y-auto p-4">
+          <div className='min-w-0 flex-1 overflow-y-auto p-4'>
             <div
               className={cn(
                 'shadow-base w-full min-w-0 space-y-8 rounded-lg bg-white p-6',

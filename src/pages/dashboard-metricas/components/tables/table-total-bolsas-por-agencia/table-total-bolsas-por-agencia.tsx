@@ -13,7 +13,10 @@ export interface TableTotalBolsasPorAgenciaProps {
 
 function TableTotalBolsasPorAgencia(props: TableTotalBolsasPorAgenciaProps) {
   const { data, isLoading } = useApiData(api.agency.getAgencys, EMPTY_AGENCIES)
-  const agencies = useMemo(() => data.filter(item => !isOtherAgency(item.name)), [data])
+  const agencies = useMemo(
+    () => data.filter(item => !isOtherAgency(item.name)),
+    [data]
+  )
 
   return (
     <TableTotalBolsasPorAgenciaView

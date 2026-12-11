@@ -157,7 +157,9 @@ function DetalhesUsuarioView({
                   onClick={() => setIsAdminProfileDialogOpen(true)}
                 >
                   {isAdmin ? <ShieldOff /> : <ShieldCheck />}
-                  {isAdmin ? 'Desabilitar perfil admin' : 'Habilitar perfil admin'}
+                  {isAdmin
+                    ? 'Desabilitar perfil admin'
+                    : 'Habilitar perfil admin'}
                 </DetailActionButton>
               )}
               <DetailActionButton

@@ -22,7 +22,9 @@ export interface ColumnChartHistogramaBolsasViewProps {
   className?: string
 }
 
-function ColumnChartHistogramaBolsasView(props: ColumnChartHistogramaBolsasViewProps) {
+function ColumnChartHistogramaBolsasView(
+  props: ColumnChartHistogramaBolsasViewProps
+) {
   const { rows, isLoading, agencyName, className } = props
   const subtitle = agencyName ?? 'Todas as agências'
 
@@ -39,11 +41,24 @@ function ColumnChartHistogramaBolsasView(props: ColumnChartHistogramaBolsasViewP
           Nenhuma bolsa encontrada
         </p>
       ) : (
-        <ChartContainer config={programChartConfig} className='h-[300px] w-full'>
+        <ChartContainer
+          config={programChartConfig}
+          className='h-[300px] w-full'
+        >
           <BarChart data={rows} accessibilityLayer>
             <CartesianGrid vertical={false} />
-            <XAxis dataKey='year' tickLine={false} axisLine={false} tickMargin={8} />
-            <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={32} />
+            <XAxis
+              dataKey='year'
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <YAxis
+              allowDecimals={false}
+              tickLine={false}
+              axisLine={false}
+              width={32}
+            />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
             {ENROLLMENT_PROGRAMS.map(program => (

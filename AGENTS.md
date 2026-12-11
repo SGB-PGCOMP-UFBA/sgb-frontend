@@ -19,64 +19,45 @@ conventional commits em inglês, como no `git log`.
 | Componentes shadcn/ui: usar, adicionar, mudar                | [docs/ui-components.md](docs/ui-components.md)   |
 | Regras de bolsas, agências e vagas, e onde o front as aplica | [docs/business-rules.md](docs/business-rules.md) |
 | Como escrever e rodar testes (Jest e Playwright)             | [docs/testing.md](docs/testing.md)               |
-| Dívidas técnicas conhecidas                                  | [docs/tech-debt.md](docs/tech-debt.md)           |
+| Dívidas técnicas conhecidas                                  | Issues do time SGB no Linear (label `Frontend`)  |
 | Instalação e e2e na máquina local                            | [README.md](README.md)                           |
 
 ## Comandos
 
 Node 24 e npm 11 (`engines` do `package.json`). Instale com `npm ci`, nunca
-com `npm install`, que reescreve o lockfile.
+com `npm install`, que reescreve o lockfile. O `npm ci` também liga o hook de
+pre-commit nesta cópia (worktree incluída).
 
 ```bash
-npm ci                    # instala exatamente o package-lock.json
 npm run dev               # Vite em http://localhost:3000 (API em VITE_BASE_URL_API)
-npm run lint              # ESLint em todo o projeto
-npm run check-types       # tsc --noEmit do app
-npm run check-types:e2e   # tsc --noEmit dos testes e2e
+npm run lint              # ESLint, com as regras de camada
+npm run format            # Prettier em src/, e2e/ e configs da raiz
+npm run check-types       # tsc --noEmit do app (check-types:e2e para o e2e)
 npm test                  # Jest (unitários e de componente)
+npm run test:future       # Jest com a data de hoje 5 anos à frente
 npm run build             # build de produção em build/
-npm run dev:e2e           # sobe banco e2e, Mailpit, API e front (abaixo)
-npm run test:e2e          # Playwright; precisa do ambiente do dev:e2e no ar
-npm run dev:e2e:down      # derruba o ambiente
+npm run dev:e2e           # banco e2e, Mailpit, API com seed e front em :4173
+npm run test:e2e          # Playwright; precisa do dev:e2e no ar
+npm run dev:e2e:down      # derruba o ambiente e descarta os dados
 ```
 
 Para rodar um teste só: `npx jest src/helpers/agency.helper.test.ts` ou
-`npx playwright test e2e/specs/publico.spec.ts`.
+`npx playwright test e2e/specs/publico.spec.ts`. Portas, usuários do seed e
+duas worktrees ao mesmo tempo: [docs/testing.md](docs/testing.md#na-sua-máquina).
 
-## Ambiente local completo
+## Pre-commit
 
-Para testar no navegador ou rodar o e2e, um comando sobe tudo, no clone
-principal ou numa git worktree (precisa de Docker e do `npm ci` feito):
-
-```bash
-npm run dev:e2e           # banco e2e, Mailpit, API com seed e front
-npm run dev:e2e:status    # o que está no ar
-npm run dev:e2e:down      # derruba tudo e descarta os dados
-```
-
-- Front em http://localhost:4173, API em http://localhost:3334 e e-mails no
-  Mailpit em http://localhost:8025.
-- Entre com os usuários do seed de
-  [`e2e/fixtures/users.ts`](e2e/fixtures/users.ts) (admin, orientadores e
-  estudantes, todos com a mesma senha de teste).
-- O back é a pasta `sgb-backend` ao lado do clone principal, ou
-  `SGB_BACKEND_DIR`. Ele roda na branch em que estiver.
-- Os testes alteram dados: `dev:e2e:down` e `dev:e2e` voltam ao seed.
-- Outra worktree com o ambiente no ar ao mesmo tempo precisa de outras portas
-  (`SGB_E2E_*`): veja [docs/testing.md](docs/testing.md#na-sua-máquina).
+O husky roda o lint-staged (`.lintstagedrc.js`) nos arquivos em stage: só
+`eslint --fix` e `prettier --write`; os testes ficam no CI para o commit não
+travar. Se o hook falhar, corrija e commite de novo; não use `--no-verify`.
 
 ## Quando a tarefa terminou
 
-A tarefa só termina quando passam os mesmos passos do
-[`checks.yml`](.github/workflows/checks.yml), nesta ordem:
-
-1. `npm run lint`
-2. `npm run check-types`
-3. `npm run check-types:e2e`
-4. `npm test`
-5. `npm run build`
-
-Se a mudança altera um fluxo de tela, rode também o e2e da área
+A tarefa só termina quando passam os passos do
+[`checks.yml`](.github/workflows/checks.yml): `npm run lint`,
+`npm run format:check`, `npm run check-types`, `npm run check-types:e2e`,
+`npm test`, `npm run test:future` e `npm run build`. Se a mudança altera um
+fluxo de tela, rode também o e2e da área
 ([`e2e.yml`](.github/workflows/e2e.yml) roda a suíte inteira no CI).
 
 Os dois workflows só disparam em PR para a `main`. Uma PR para um branch de
@@ -109,7 +90,9 @@ Nunca faça um check passar desligando-o (`skip`, `only`, `eslint-disable`,
   mexer em bolsa, agência, alocação ou vaga, leia
   [docs/business-rules.md](docs/business-rules.md).
 - Só `src/services/` fala com a API (`api.<dominio>.<funcao>()`). Página, view e
-  componente não importam `axios` nem montam URL.
+  componente não importam `axios` nem montam URL. O lint cobra a direção entre
+  camadas e a mensagem `[arquitetura]` diz como corrigir
+  ([docs/CONVENTIONS.md](docs/CONVENTIONS.md#6-dependências-entre-camadas)).
 - Imports entre pastas usam o alias `@/`, nunca `../`.
 - Data de calendário vai para a API como `AAAA-MM-DD`, sem fuso
   (`formatters.helper.ts`).

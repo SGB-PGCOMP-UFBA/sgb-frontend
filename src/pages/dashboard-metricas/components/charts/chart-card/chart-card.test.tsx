@@ -5,12 +5,18 @@ import { ChartCard } from './chart-card'
 describe('ChartCard', () => {
   it('mostra título, subtítulo e o gráfico', () => {
     render(
-      <ChartCard title='Mestrado' subtitle='Ativas · 3 bolsas' icon={MdPieChart}>
+      <ChartCard
+        title='Mestrado'
+        subtitle='Ativas · 3 bolsas'
+        icon={MdPieChart}
+      >
         <div>gráfico</div>
       </ChartCard>
     )
 
-    expect(screen.getByRole('heading', { name: 'Mestrado' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Mestrado' })
+    ).toBeInTheDocument()
     expect(screen.getByText('Ativas · 3 bolsas')).toBeInTheDocument()
     expect(screen.getByText('gráfico')).toBeInTheDocument()
   })
@@ -22,7 +28,9 @@ describe('ChartCard', () => {
       </ChartCard>
     )
 
-    expect(screen.getByRole('status', { name: 'Carregando gráfico' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('status', { name: 'Carregando gráfico' })
+    ).toBeInTheDocument()
     expect(screen.queryByText('gráfico')).not.toBeInTheDocument()
   })
 })

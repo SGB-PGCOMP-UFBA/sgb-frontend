@@ -39,9 +39,9 @@ describe('MenuAcoesAgencia', () => {
   it('sem bolsas vinculadas, deixa excluir', () => {
     openMenu(0)
 
-    expect(screen.getByRole('menuitem', { name: 'Excluir' })).not.toHaveAttribute(
-      'aria-disabled'
-    )
+    expect(
+      screen.getByRole('menuitem', { name: 'Excluir' })
+    ).not.toHaveAttribute('aria-disabled')
   })
 
   it('com bolsas vinculadas, bloqueia a exclusão e diz o motivo', () => {

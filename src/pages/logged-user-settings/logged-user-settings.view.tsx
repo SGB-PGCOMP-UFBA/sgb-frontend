@@ -13,12 +13,12 @@ function LoggedUserSettingsView(props: LoggedUserSettingsViewProps) {
   return (
     <AppLayout>
       <PageHeader
-        title="Configurações"
-        description="Configurações de Usuário e Perfil"
+        title='Configurações'
+        description='Configurações de Usuário e Perfil'
         icon={MdSettings}
-        iconBackgroundClassName="bg-red-400"
+        iconBackgroundClassName='bg-red-400'
       />
-      <div className="flex flex-col gap-6">
+      <div className='flex flex-col gap-6'>
         <ProfileDetailsSection user={props.user} />
         <SettingsPasswordSection user={props.user} />
       </div>

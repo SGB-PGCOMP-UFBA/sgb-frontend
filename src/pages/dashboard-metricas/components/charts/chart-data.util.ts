@@ -1,8 +1,14 @@
 import type { ChartConfig } from '@/components/ui/chart'
-import type { CountByAgencyAndCourse, CountByCourseAndYear } from '@/services/scholarship'
+import type {
+  CountByAgencyAndCourse,
+  CountByCourseAndYear,
+} from '@/services/scholarship'
 import type { EnrollmentProgram } from '@/types'
 
-export const ENROLLMENT_PROGRAMS: EnrollmentProgram[] = ['MESTRADO', 'DOUTORADO']
+export const ENROLLMENT_PROGRAMS: EnrollmentProgram[] = [
+  'MESTRADO',
+  'DOUTORADO',
+]
 
 export const agencyChartConfig = {
   count: { label: 'Bolsas' },
@@ -33,7 +39,9 @@ export function toCount(value: unknown): number {
   return Number.isNaN(parsed) ? 0 : parsed
 }
 
-export function toPieData(data: CountByAgencyAndCourse[string] | undefined): PieSlice[] {
+export function toPieData(
+  data: CountByAgencyAndCourse[string] | undefined
+): PieSlice[] {
   return Object.entries(data ?? {}).map(([agency, { count }]) => ({
     agency,
     count: toCount(count),

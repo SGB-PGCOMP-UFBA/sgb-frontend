@@ -57,7 +57,10 @@ describe('getDurationWarning', () => {
     [null, '2029-02-01', 'MESTRADO'],
     ['2026-03-01', null, 'MESTRADO'],
     ['2026-03-01', '2029-02-01', null],
-  ])('sem inicio, termino ou curso (%s, %s, %s), nao avisa', (start, end, program) => {
-    expect(getDurationWarning(start, end, program)).toBeNull()
-  })
+  ])(
+    'sem inicio, termino ou curso (%s, %s, %s), nao avisa',
+    (start, end, program) => {
+      expect(getDurationWarning(start, end, program)).toBeNull()
+    }
+  )
 })

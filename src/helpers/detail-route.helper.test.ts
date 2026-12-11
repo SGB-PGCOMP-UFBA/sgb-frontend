@@ -18,7 +18,10 @@ describe('readStartEditing', () => {
     expect(readStartEditing({ startEditing: true })).toBe(true)
   })
 
-  it.each([[null], [undefined], [{}]])('sem pedido (%p), abre só a visualização', state => {
-    expect(readStartEditing(state)).toBe(false)
-  })
+  it.each([[null], [undefined], [{}]])(
+    'sem pedido (%p), abre só a visualização',
+    state => {
+      expect(readStartEditing(state)).toBe(false)
+    }
+  )
 })

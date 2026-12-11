@@ -2,7 +2,10 @@ import { useMemo, useState } from 'react'
 import { DataTable } from '@/components/data-table'
 import type { DataTableColumn } from '@/components/data-table/data-table.type'
 import { DialogExclusaoBolsaEstudante } from '@/components/dialog-exclusao-bolsa-estudante'
-import { formatBrazilianCurrency, formatCalendarDate } from '@/helpers/formatters.helper'
+import {
+  formatBrazilianCurrency,
+  formatCalendarDate,
+} from '@/helpers/formatters.helper'
 import {
   listStudentScholarships,
   type StudentScholarship,
@@ -23,7 +26,12 @@ export interface DataGridBolsasProps {
   onDelete: (scholarshipId: number) => void
 }
 
-function DataGridBolsas({ data, onView, onEdit, onDelete }: DataGridBolsasProps) {
+function DataGridBolsas({
+  data,
+  onView,
+  onEdit,
+  onDelete,
+}: DataGridBolsasProps) {
   const scholarships = useMemo(() => listStudentScholarships(data), [data])
   const [deletingScholarship, setDeletingScholarship] =
     useState<BolsaRow | null>(null)
@@ -34,94 +42,105 @@ function DataGridBolsas({ data, onView, onEdit, onDelete }: DataGridBolsasProps)
         id: 'enrollmentNumber',
         header: 'Matrícula',
         width: 120,
-        cell: (row) => <p className="overflow-auto">{row.enrollment_number.trim()}</p>,
-        csv: (row) => row.enrollment_number.trim()
+        cell: row => (
+          <p className='overflow-auto'>{row.enrollment_number.trim()}</p>
+        ),
+        csv: row => row.enrollment_number.trim(),
       },
       {
         id: 'enrollmentProgram',
         header: 'Curso',
         width: 135,
-        cell: (row) => <CustomChip value={row.enrollment_program} type="program" />,
-        csv: (row) => row.enrollment_program
+        cell: row => (
+          <CustomChip value={row.enrollment_program} type='program' />
+        ),
+        csv: row => row.enrollment_program,
       },
       {
         id: 'agencyName',
         header: 'Agência de Fomento',
         width: 120,
-        cell: (row) => (
+        cell: row => (
           <CustomChip
             value={row.agency?.name ?? ''}
             label={getScholarshipAgencyLabel(row)}
-            type="agency"
+            type='agency'
           />
         ),
-        csv: (row) => getScholarshipAgencyLabel(row)
+        csv: row => getScholarshipAgencyLabel(row),
       },
       {
         id: 'status',
         header: 'Situação da Bolsa',
         width: 170,
-        cell: (row) => <CustomChip value={row.status} type="status" />,
-        csv: (row) => row.status
+        cell: row => <CustomChip value={row.status} type='status' />,
+        csv: row => row.status,
       },
       {
         id: 'salary',
         header: 'Valor da Bolsa',
         width: 120,
-        cell: (row) => formatBrazilianCurrency(row.salary),
-        csv: (row) => formatBrazilianCurrency(row.salary)
+        cell: row => formatBrazilianCurrency(row.salary),
+        csv: row => formatBrazilianCurrency(row.salary),
       },
       {
         id: 'scholarshipStartsAt',
         header: 'Data de Início da Bolsa',
         width: 180,
-        cell: (row) => formatCalendarDate(row.scholarship_starts_at),
-        csv: (row) => formatCalendarDate(row.scholarship_starts_at)
+        cell: row => formatCalendarDate(row.scholarship_starts_at),
+        csv: row => formatCalendarDate(row.scholarship_starts_at),
       },
       {
         id: 'scholarshipEndsAt',
         header: 'Data de Término da Bolsa',
         width: 200,
-        cell: (row) => formatCalendarDate(row.scholarship_ends_at),
-        csv: (row) => formatCalendarDate(row.scholarship_ends_at)
+        cell: row => formatCalendarDate(row.scholarship_ends_at),
+        csv: row => formatCalendarDate(row.scholarship_ends_at),
       },
       {
         id: 'extensionEndsAt',
         header: 'Data de Extensão da Bolsa',
         width: 210,
-        cell: (row) =>
-          row.extension_ends_at ? formatCalendarDate(row.extension_ends_at) : NOT_INFORMED,
-        csv: (row) => (row.extension_ends_at ? formatCalendarDate(row.extension_ends_at) : null)
+        cell: row =>
+          row.extension_ends_at
+            ? formatCalendarDate(row.extension_ends_at)
+            : NOT_INFORMED,
+        csv: row =>
+          row.extension_ends_at
+            ? formatCalendarDate(row.extension_ends_at)
+            : null,
       },
       {
         id: 'allocationName',
         header: 'Alocação',
         width: 160,
-        cell: (row) => (
-          <p className="overflow-auto">{row.allocation ? row.allocation.name : NOT_INFORMED}</p>
+        cell: row => (
+          <p className='overflow-auto'>
+            {row.allocation ? row.allocation.name : NOT_INFORMED}
+          </p>
         ),
-        csv: (row) => row.allocation?.name
+        csv: row => row.allocation?.name,
       },
       {
         id: 'actions',
         header: 'Ações',
         width: 96,
-        cell: (row) => (
+        cell: row => (
           <MenuAcoesBolsaEstudante
             scholarship={row}
             onView={onView}
             onEdit={onEdit}
             onDelete={setDeletingScholarship}
           />
-        )
-      }
+        ),
+      },
     ],
     [onView, onEdit]
   )
 
   return (
     <div>
-      <DataTable data={scholarships} columns={columns} csvFileName="bolsas" />
+      <DataTable data={scholarships} columns={columns} csvFileName='bolsas' />
 
       {deletingScholarship && (
         <DialogExclusaoBolsaEstudante

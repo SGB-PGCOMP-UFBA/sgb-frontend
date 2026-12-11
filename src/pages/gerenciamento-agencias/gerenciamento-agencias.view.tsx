@@ -34,14 +34,14 @@ function GerenciamentoAgenciasView(props: GerenciamentoAgenciasViewProps) {
   return (
     <AppLayout>
       <PageHeader
-        title="Agências"
-        description="Visualização e Gestão de Agências"
+        title='Agências'
+        description='Visualização e Gestão de Agências'
         icon={MdBusiness}
-        iconBackgroundClassName="bg-blue-400"
+        iconBackgroundClassName='bg-blue-400'
         actions={
-          <div className="flex items-center gap-x-4">
+          <div className='flex items-center gap-x-4'>
             <Button
-              className="bg-green-600 text-white hover:bg-green-700"
+              className='bg-green-600 text-white hover:bg-green-700'
               onClick={() => handleDialogForCreateOpen()}
             >
               <CirclePlus />

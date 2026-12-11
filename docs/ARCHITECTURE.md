@@ -97,8 +97,10 @@ Detalhes e convenções em [docs/testing.md](testing.md).
 
 ## CI
 
-- [`checks.yml`](../.github/workflows/checks.yml): lint, tipos do app, tipos do
-  e2e, Jest e build.
+- [`checks.yml`](../.github/workflows/checks.yml): lint (com as regras de
+  camada do [`eslint/architecture.mjs`](../eslint/architecture.mjs)), formato
+  (Prettier), tipos do app, tipos do e2e, Jest, Jest com o relógio 5 anos à frente
+  (`test:future`) e build.
 - [`e2e.yml`](../.github/workflows/e2e.yml): sobe Postgres e Mailpit, faz checkout
   do `sgb-backend` (branch de mesmo nome, ou `main`), roda migrations e seed e
   executa o Playwright.

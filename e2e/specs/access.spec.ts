@@ -1,15 +1,30 @@
 import { expect, test, type Page } from '@playwright/test'
 import { apiAs, loginByApi } from '../fixtures/api'
 import { API_URL } from '../fixtures/environment'
-import { E2E_PASSWORD, USERS, storageStatePath, type E2eUserKey } from '../fixtures/users'
+import {
+  E2E_PASSWORD,
+  USERS,
+  storageStatePath,
+  type E2eUserKey,
+} from '../fixtures/users'
 
-const ROLE_LABEL = { ADMIN: 'Administrador', ADVISOR: 'Orientador', STUDENT: 'Estudante' } as const
+const ROLE_LABEL = {
+  ADMIN: 'Administrador',
+  ADVISOR: 'Orientador',
+  STUDENT: 'Estudante',
+} as const
 
-async function loginThroughForm(page: Page, user: E2eUserKey, password = E2E_PASSWORD) {
+async function loginThroughForm(
+  page: Page,
+  user: E2eUserKey,
+  password = E2E_PASSWORD
+) {
   await page.goto('/')
   await page.getByLabel('E-mail').fill(USERS[user].email)
   await page.getByLabel('Senha', { exact: true }).fill(password)
-  await page.getByRole('radio', { name: ROLE_LABEL[USERS[user].loginRole] }).check()
+  await page
+    .getByRole('radio', { name: ROLE_LABEL[USERS[user].loginRole] })
+    .check()
   await page.getByRole('button', { name: 'Entrar' }).click()
 }
 
@@ -19,9 +34,11 @@ test.describe('login pela tela', () => {
   for (const [user, path] of [
     ['admin', '/dashboard'],
     ['otherAdvisor', '/orientandos'],
-    ['otherStudent', '/area-do-estudante']
+    ['otherStudent', '/area-do-estudante'],
   ] as const) {
-    test(`${USERS[user].loginRole} entra e cai em ${path}`, async ({ page }) => {
+    test(`${USERS[user].loginRole} entra e cai em ${path}`, async ({
+      page,
+    }) => {
       await loginThroughForm(page, user)
 
       await expect(page).toHaveURL(new RegExp(`${path}$`))
@@ -32,7 +49,9 @@ test.describe('login pela tela', () => {
     await loginThroughForm(page, 'wrongPassword', 'SenhaErrada@123')
 
     await expect(
-      page.getByText('Parece que seu login ou senha está incorreto. Tente novamente!')
+      page.getByText(
+        'Parece que seu login ou senha está incorreto. Tente novamente!'
+      )
     ).toBeVisible()
     await expect(page).toHaveURL(/\/$/)
   })
@@ -67,7 +86,7 @@ test.describe('API nega rotas de admin com 403', () => {
           ['get', '/v1/user'],
           ['get', '/v1/scholarship/paginated'],
           ['post', '/v1/agency'],
-          ['delete', '/v1/allocation/1']
+          ['delete', '/v1/allocation/1'],
         ] as const) {
           const response = await api[method](path)
           expect(response.status(), `${method.toUpperCase()} ${path}`).toBe(403)
@@ -85,7 +104,9 @@ test.describe('API nega rotas de admin com 403', () => {
       email: string
     }[]
     await admin.dispose()
-    const other = advisors.find(advisor => advisor.email === USERS.otherAdvisor.email)
+    const other = advisors.find(
+      advisor => advisor.email === USERS.otherAdvisor.email
+    )
     expect(other).toBeDefined()
 
     const api = await apiAs('advisor')
@@ -101,7 +122,10 @@ test.describe('renovação da sessão', () => {
 
   async function storeSession(page: Page, session: object) {
     await page.goto('/')
-    await page.evaluate(user => localStorage.setItem('user', JSON.stringify(user)), session)
+    await page.evaluate(
+      user => localStorage.setItem('user', JSON.stringify(user)),
+      session
+    )
   }
 
   const storedSession = (page: Page) =>
@@ -111,12 +135,14 @@ test.describe('renovação da sessão', () => {
   // uma vez, e o /login aceita 5 tentativas por conta a cada 15 minutos.
   test('renova o access token recusado e, com o refresh token revogado, volta para o login', async ({
     page,
-    request
+    request,
   }) => {
     const session = await loginByApi('unlinked')
     await storeSession(page, { ...session, access_token: 'token-recusado' })
 
-    const refreshed = page.waitForResponse(response => response.url().endsWith('/login/refresh'))
+    const refreshed = page.waitForResponse(response =>
+      response.url().endsWith('/login/refresh')
+    )
     await page.goto('/orientandos')
 
     expect((await refreshed).status()).toBe(200)
@@ -126,7 +152,7 @@ test.describe('renovação da sessão', () => {
     expect(renewed.refresh_token).not.toBe(session.refresh_token)
 
     const logout = await request.post(`${API_URL}/logout`, {
-      data: { refresh_token: renewed.refresh_token }
+      data: { refresh_token: renewed.refresh_token },
     })
     expect(logout.status()).toBe(204)
     await storeSession(page, { ...renewed, access_token: 'token-recusado' })

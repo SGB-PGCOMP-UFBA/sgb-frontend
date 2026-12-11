@@ -69,14 +69,14 @@ describe('DataGridAgencias', () => {
       />
     )
 
-    const row = screen.getByText('Bolsas de projeto').closest('tr') as HTMLElement
+    const row = screen
+      .getByText('Bolsas de projeto')
+      .closest('tr') as HTMLElement
     expect(within(row).getAllByText('Sem limite')).toHaveLength(2)
     expect(within(row).getByText('7')).toBeInTheDocument()
     expect(within(row).getByText('9')).toBeInTheDocument()
 
-    expect(
-      row.querySelectorAll('td[data-csv="Sem limite"]')
-    ).toHaveLength(2)
+    expect(row.querySelectorAll('td[data-csv="Sem limite"]')).toHaveLength(2)
 
     const capes = screen.getByText('Coordenação').closest('tr') as HTMLElement
     expect(within(capes).queryByText('Sem limite')).not.toBeInTheDocument()

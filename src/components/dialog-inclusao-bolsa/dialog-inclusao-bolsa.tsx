@@ -43,18 +43,14 @@ export interface DialogInclusaoBolsaProps {
   onSubmit: (data: InclusaoBolsaSubmitValues) => void
   agencies: IdentifiedFilterOption[]
   allocations: IdentifiedFilterOption[]
-  enrollment: Pick<EnrollmentDetailed, 'enrollment_number' | 'enrollment_program'>
+  enrollment: Pick<
+    EnrollmentDetailed,
+    'enrollment_number' | 'enrollment_program'
+  >
 }
 
 function DialogInclusaoBolsa(props: DialogInclusaoBolsaProps) {
-  const {
-    isOpen,
-    onSubmit,
-    onClose,
-    agencies,
-    allocations,
-    enrollment,
-  } = props
+  const { isOpen, onSubmit, onClose, agencies, allocations, enrollment } = props
 
   const [startsAt, setStartsAt] = useState<Date | null>(null)
   const [endsAt, setEndsAt] = useState<Date | null>(null)

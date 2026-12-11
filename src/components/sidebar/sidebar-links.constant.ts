@@ -7,7 +7,7 @@ import {
   MdManageAccounts,
   MdPeople,
   MdSchool,
-  MdWork
+  MdWork,
 } from 'react-icons/md'
 import type { UserRole } from '@/types'
 
@@ -27,55 +27,55 @@ export const SIDEBAR_LINKS: SidebarLink[] = [
     icon: MdDashboard,
     path: '/dashboard',
     visible: true,
-    availableRoles: ADMIN_ROLES
+    availableRoles: ADMIN_ROLES,
   },
   {
     name: 'Bolsas',
     icon: MdWork,
     path: '/bolsas',
     visible: true,
-    availableRoles: ADMIN_ROLES
+    availableRoles: ADMIN_ROLES,
   },
   {
     name: 'Quadrienal',
     icon: MdDateRange,
     path: '/quadrienal',
     visible: true,
-    availableRoles: ADMIN_ROLES
+    availableRoles: ADMIN_ROLES,
   },
   {
     name: 'Usuários',
     icon: MdManageAccounts,
     path: '/usuarios',
     visible: true,
-    availableRoles: ADMIN_ROLES
+    availableRoles: ADMIN_ROLES,
   },
   {
     name: 'Agências',
     icon: MdBusiness,
     path: '/agencias',
     visible: true,
-    availableRoles: ADMIN_ROLES
+    availableRoles: ADMIN_ROLES,
   },
   {
     name: 'Alocações',
     icon: MdLocationOn,
     path: '/alocacoes',
     visible: true,
-    availableRoles: ADMIN_ROLES
+    availableRoles: ADMIN_ROLES,
   },
   {
     name: 'Orientandos',
     icon: MdPeople,
     path: '/orientandos',
     visible: true,
-    availableRoles: ['ADVISOR']
+    availableRoles: ['ADVISOR'],
   },
   {
     name: 'Área do Estudante',
     icon: MdSchool,
     path: '/area-do-estudante',
     visible: true,
-    availableRoles: ['STUDENT']
-  }
+    availableRoles: ['STUDENT'],
+  },
 ]

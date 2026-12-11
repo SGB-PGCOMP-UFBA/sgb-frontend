@@ -25,7 +25,9 @@ export interface PieChartBolsasPorProgramaViewProps {
   className?: string
 }
 
-function PieChartBolsasPorProgramaView(props: PieChartBolsasPorProgramaViewProps) {
+function PieChartBolsasPorProgramaView(
+  props: PieChartBolsasPorProgramaViewProps
+) {
   const { program, isFinished, slices, isLoading, className } = props
   const total = sumCounts(slices)
   const subtitle = `${isFinished ? 'Finalizadas' : 'Ativas'} · ${total} bolsas`
@@ -43,7 +45,10 @@ function PieChartBolsasPorProgramaView(props: PieChartBolsasPorProgramaViewProps
           Nenhuma bolsa encontrada
         </p>
       ) : (
-        <ChartContainer config={agencyChartConfig} className='mx-auto h-[280px] w-full'>
+        <ChartContainer
+          config={agencyChartConfig}
+          className='mx-auto h-[280px] w-full'
+        >
           <PieChart>
             <ChartTooltip
               content={
@@ -53,7 +58,9 @@ function PieChartBolsasPorProgramaView(props: PieChartBolsasPorProgramaViewProps
                   formatter={(value, name) => (
                     <div className='flex w-full items-center justify-between gap-4'>
                       <span className='text-muted-foreground'>
-                        {agencyChartConfig[name as keyof typeof agencyChartConfig]?.label ?? name}
+                        {agencyChartConfig[
+                          name as keyof typeof agencyChartConfig
+                        ]?.label ?? name}
                       </span>
                       <span className='font-mono font-medium tabular-nums text-foreground'>
                         {formatPercent(Number(value), total)}

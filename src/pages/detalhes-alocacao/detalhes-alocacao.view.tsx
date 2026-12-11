@@ -112,7 +112,10 @@ function DetalhesAlocacaoView({
         ) : (
           <dl className={GRID_CLASS}>
             <InfoItem label='Nome' value={allocation.name} />
-            <InfoItem label='Criado em' value={formatDate(allocation.created_at)} />
+            <InfoItem
+              label='Criado em'
+              value={formatDate(allocation.created_at)}
+            />
             <InfoItem
               label='Atualizado em'
               value={formatDate(allocation.updated_at)}

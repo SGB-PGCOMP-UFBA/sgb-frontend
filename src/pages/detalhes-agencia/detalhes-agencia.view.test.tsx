@@ -71,7 +71,9 @@ describe('DetalhesAgenciaView', () => {
       })
     )
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Salvar' })).not.toBeInTheDocument()
+      expect(
+        screen.queryByRole('button', { name: 'Salvar' })
+      ).not.toBeInTheDocument()
     )
   })
 
@@ -130,7 +132,9 @@ describe('DetalhesAgenciaView', () => {
     const { onBack } = renderView({ agency: null })
 
     expect(screen.getByText('Agência não encontrada.')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Voltar para agências/ }))
+    fireEvent.click(
+      screen.getByRole('button', { name: /Voltar para agências/ })
+    )
     expect(onBack).toHaveBeenCalled()
   })
 })

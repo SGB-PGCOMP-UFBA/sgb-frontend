@@ -94,8 +94,15 @@ export const formatDateHour = (date: string | number | Date): string => {
 /** "18 de junho de 2024 às 15:04", no fuso de quem está vendo. */
 export const formatLongDateTime = (date: string | number | Date): string => {
   const value = new Date(date)
-  const day = value.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
-  const time = value.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+  const day = value.toLocaleDateString('pt-BR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+  const time = value.toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
   return `${day} às ${time}`
 }
 
@@ -107,7 +114,7 @@ export function formattedNow(): string {
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit'
+    second: '2-digit',
   })
 
   return now.replace(/[^0-9]/g, '')
@@ -154,7 +161,7 @@ export function toPascalCase(str: string | null | undefined): string {
 
   return str
     .toLowerCase()
-    .replace(/(?:^|\s|-|_)\S/g, (match) => match.toUpperCase())
+    .replace(/(?:^|\s|-|_)\S/g, match => match.toUpperCase())
 }
 
 export function formatBrazilianCurrency(

@@ -1,4 +1,8 @@
-import { formatCalendarDate, toApiDate, toCalendarDate } from './formatters.helper'
+import {
+  formatCalendarDate,
+  toApiDate,
+  toCalendarDate,
+} from './formatters.helper'
 
 export interface DurationWarning {
   message: string

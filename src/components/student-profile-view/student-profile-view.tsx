@@ -4,7 +4,7 @@ import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle
+  DialogTitle,
 } from '@/components/ui/dialog'
 import { Separator } from '@/components/ui/separator'
 import { formatDate, formatCalendarDate } from '@/helpers/formatters.helper'
@@ -35,37 +35,37 @@ export default function StudentProfileView(props: StudentProfileViewProps) {
   const { item, isOpen, onClose } = props
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={isOpen} onOpenChange={open => !open && onClose()}>
       <DialogContent
         hideCloseButton
-        className="left-0 top-0 block h-screen max-h-screen w-screen max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto p-0 sm:rounded-none"
+        className='left-0 top-0 block h-screen max-h-screen w-screen max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto p-0 sm:rounded-none'
       >
-        <DialogHeader className="sticky top-0 z-10 flex-row items-center space-y-0 bg-[#1C253F] px-4 py-2 text-white sm:text-left">
+        <DialogHeader className='sticky top-0 z-10 flex-row items-center space-y-0 bg-[#1C253F] px-4 py-2 text-white sm:text-left'>
           <Button
-            variant="ghost"
-            size="icon"
+            variant='ghost'
+            size='icon'
             onClick={onClose}
-            aria-label="close"
-            className="text-white hover:bg-white/10 hover:text-white"
+            aria-label='close'
+            className='text-white hover:bg-white/10 hover:text-white'
           >
             <X />
           </Button>
-          <DialogTitle className="ml-2 flex-1 text-xl font-medium text-white">
+          <DialogTitle className='ml-2 flex-1 text-xl font-medium text-white'>
             {item.name}
           </DialogTitle>
           <Button
-            variant="ghost"
+            variant='ghost'
             onClick={onClose}
-            className="text-white hover:bg-white/10 hover:text-white"
+            className='text-white hover:bg-white/10 hover:text-white'
           >
             Voltar
           </Button>
         </DialogHeader>
 
-        <div className="p-4">
-          <div className="mb-4 p-6">
-            <div className="pb-4">
-              <h2 className="text-xl font-bold">Informações de Contato</h2>
+        <div className='p-4'>
+          <div className='mb-4 p-6'>
+            <div className='pb-4'>
+              <h2 className='text-xl font-bold'>Informações de Contato</h2>
               <Separator />
             </div>
             <p>
@@ -77,36 +77,42 @@ export default function StudentProfileView(props: StudentProfileViewProps) {
             <p>
               <strong>Telefone:</strong>{' '}
               <a
-                href={`https://wa.me/${(item.phone_number ?? '').replace(/\D/g, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`https://wa.me/${(item.phone_number ?? '').replace(
+                  /\D/g,
+                  ''
+                )}`}
+                target='_blank'
+                rel='noopener noreferrer'
               >
                 {item.phone_number}
               </a>
             </p>
             <p>
               <strong>Link para Lattes:</strong>{' '}
-              <a href={item.link_to_lattes} target="_blank" rel="noreferrer">
+              <a href={item.link_to_lattes} target='_blank' rel='noreferrer'>
                 {item.link_to_lattes}
               </a>
             </p>
           </div>
 
-          <div className="mb-4 p-6">
-            <div className="pb-4">
-              <h2 className="text-xl font-bold">Matrículas no PGCOMP</h2>
+          <div className='mb-4 p-6'>
+            <div className='pb-4'>
+              <h2 className='text-xl font-bold'>Matrículas no PGCOMP</h2>
               <Separator />
             </div>
             {item.enrollments ? (
-              item.enrollments.map((enrollment) => (
+              item.enrollments.map(enrollment => (
                 <details key={enrollment.id} className={ACCORDION_CLASS}>
                   <summary className={ACCORDION_SUMMARY_CLASS}>
                     <span>
-                      {enrollment.enrollment_number} {' - '} {enrollment.enrollment_program}
+                      {enrollment.enrollment_number} {' - '}{' '}
+                      {enrollment.enrollment_program}
                     </span>
                     <ChevronDown className={ACCORDION_ICON_CLASS} />
                   </summary>
-                  <div className="px-4 pb-4">{formatCalendarDate(enrollment.defense_prediction_date)}</div>
+                  <div className='px-4 pb-4'>
+                    {formatCalendarDate(enrollment.defense_prediction_date)}
+                  </div>
                 </details>
               ))
             ) : (
@@ -114,27 +120,33 @@ export default function StudentProfileView(props: StudentProfileViewProps) {
             )}
           </div>
 
-          <div className="mb-4 p-6">
-            <div className="pb-4">
-              <h2 className="text-xl font-bold">Artigos e Publicações</h2>
+          <div className='mb-4 p-6'>
+            <div className='pb-4'>
+              <h2 className='text-xl font-bold'>Artigos e Publicações</h2>
               <Separator />
             </div>
             {item.articles ? (
-              item.articles.map((article) => (
+              item.articles.map(article => (
                 <details key={article.id} className={ACCORDION_CLASS}>
                   <summary className={ACCORDION_SUMMARY_CLASS}>
-                    <span className="text-base font-bold">{article.title}</span>
+                    <span className='text-base font-bold'>{article.title}</span>
                     <ChevronDown className={ACCORDION_ICON_CLASS} />
                   </summary>
-                  <div className="px-4 pb-4">
-                    <p className="pb-6 text-sm">{article.abstract}</p>
-                    <p className="text-xs">
-                      <a href={article.doi_link} target="_blank" rel="noreferrer">
+                  <div className='px-4 pb-4'>
+                    <p className='pb-6 text-sm'>{article.abstract}</p>
+                    <p className='text-xs'>
+                      <a
+                        href={article.doi_link}
+                        target='_blank'
+                        rel='noreferrer'
+                      >
                         Disponível em: <b>{article.doi_link}</b>
                       </a>
                       <br />
-                      Publicado <b>{formatDate(article.publication_date)}</b> no(a){' '}
-                      <b>{article.publication_place}</b>
+                      Publicado <b>
+                        {formatDate(article.publication_date)}
+                      </b>{' '}
+                      no(a) <b>{article.publication_place}</b>
                     </p>
                   </div>
                 </details>

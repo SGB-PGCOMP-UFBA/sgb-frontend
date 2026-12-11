@@ -35,8 +35,7 @@ function GerenciamentoAlocacoes() {
   }
 
   const viewAllocation = useCallback(
-    (allocation: AllocationDetailed) =>
-      navigate(`/alocacoes/${allocation.id}`),
+    (allocation: AllocationDetailed) => navigate(`/alocacoes/${allocation.id}`),
     [navigate]
   )
 

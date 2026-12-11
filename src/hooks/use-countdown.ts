@@ -6,7 +6,10 @@ export function useCountdown() {
   useEffect(() => {
     if (secondsLeft <= 0) return
 
-    const timeout = setTimeout(() => setSecondsLeft(current => current - 1), 1000)
+    const timeout = setTimeout(
+      () => setSecondsLeft(current => current - 1),
+      1000
+    )
 
     return () => clearTimeout(timeout)
   }, [secondsLeft])

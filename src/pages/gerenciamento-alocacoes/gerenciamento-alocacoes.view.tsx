@@ -34,14 +34,14 @@ function GerenciamentoAlocacoesView(props: GerenciamentoAlocacoesViewProps) {
   return (
     <AppLayout>
       <PageHeader
-        title="Alocações"
-        description="Visualização e Gestão de Alocações"
+        title='Alocações'
+        description='Visualização e Gestão de Alocações'
         icon={MdLocationOn}
-        iconBackgroundClassName="bg-purple-400"
+        iconBackgroundClassName='bg-purple-400'
         actions={
-          <div className="flex items-center gap-x-4">
+          <div className='flex items-center gap-x-4'>
             <Button
-              className="bg-green-600 text-white hover:bg-green-700"
+              className='bg-green-600 text-white hover:bg-green-700'
               onClick={() => handleDialogForCreateOpen()}
             >
               <CirclePlus />

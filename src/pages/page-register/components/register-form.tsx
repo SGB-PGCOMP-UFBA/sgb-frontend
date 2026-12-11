@@ -13,8 +13,8 @@ import {
   getUserFromLocalStorage,
 } from '@/helpers/auth-user.helper'
 import type { StoredUser } from '@/helpers/auth-user.helper'
+import { getErrorResponse } from '@/helpers/api-error.helper'
 import { delay } from '@/helpers/delay.helper'
-import axios from 'axios'
 import type { FieldChangeEvent } from '@/types'
 
 export interface RegisterFormValues {
@@ -28,9 +28,7 @@ export interface RegisterFormValues {
 }
 
 function getServerErrorMessage(error: unknown): string {
-  const data: unknown = axios.isAxiosError(error)
-    ? error.response?.data
-    : undefined
+  const data: unknown = getErrorResponse(error)?.data
 
   const message =
     data && typeof data === 'object' && 'message' in data

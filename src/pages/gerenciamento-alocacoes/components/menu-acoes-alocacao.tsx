@@ -41,7 +41,9 @@ function MenuAcoesAlocacao({
         label='Excluir'
         destructive
         disabledReason={
-          hasLinkedScholarships(allocation) ? ALLOCATION_DELETE_BLOCKED : undefined
+          hasLinkedScholarships(allocation)
+            ? ALLOCATION_DELETE_BLOCKED
+            : undefined
         }
         onSelect={() => onDelete(allocation)}
       />

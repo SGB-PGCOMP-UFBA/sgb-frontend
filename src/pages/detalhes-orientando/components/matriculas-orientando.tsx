@@ -105,7 +105,9 @@ function MatriculasOrientando({ enrollments }: MatriculasOrientandoProps) {
                     />
                     <InfoItem
                       label='Término'
-                      value={formatCalendarDate(scholarship.scholarship_ends_at)}
+                      value={formatCalendarDate(
+                        scholarship.scholarship_ends_at
+                      )}
                     />
                     <InfoItem
                       label='Extensão até'

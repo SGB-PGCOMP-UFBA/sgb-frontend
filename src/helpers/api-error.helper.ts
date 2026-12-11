@@ -1,12 +1,12 @@
-import axios from 'axios'
+import axios, { type AxiosResponse } from 'axios'
+
+export function getErrorResponse(error: unknown): AxiosResponse | undefined {
+  return axios.isAxiosError(error) ? error.response : undefined
+}
 
 /** Lê a `message` que o backend devolve no corpo de um erro do axios. */
 export function extractApiMessage(error: unknown): string | undefined {
-  if (!axios.isAxiosError(error)) {
-    return undefined
-  }
-
-  const data: unknown = error.response?.data
+  const data: unknown = getErrorResponse(error)?.data
 
   if (
     data &&
@@ -57,8 +57,10 @@ export function formatApiError(status: number, data: unknown): string {
  * chamada chega no `catch`, não como `response.status`.
  */
 export function formatRequestError(error: unknown): string {
-  const response = axios.isAxiosError(error) ? error.response : undefined
-  return response ? formatApiError(response.status, response.data) : 'Erro desconhecido'
+  const response = getErrorResponse(error)
+  return response
+    ? formatApiError(response.status, response.data)
+    : 'Erro desconhecido'
 }
 
 export function isClientError(status: number | undefined): boolean {

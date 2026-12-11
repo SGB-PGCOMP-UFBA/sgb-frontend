@@ -21,17 +21,29 @@ function PageHeader({
   iconClassName,
   actions,
   details,
-  className
+  className,
 }: PageHeaderProps) {
   return (
-    <div className={cn('mb-8 flex flex-wrap items-center justify-between gap-4', className)}>
-      <div className="flex items-center gap-x-4">
-        <div className={cn('rounded-md p-2 leading-none text-white', iconBackgroundClassName)}>
+    <div
+      className={cn(
+        'mb-8 flex flex-wrap items-center justify-between gap-4',
+        className
+      )}
+    >
+      <div className='flex items-center gap-x-4'>
+        <div
+          className={cn(
+            'rounded-md p-2 leading-none text-white',
+            iconBackgroundClassName
+          )}
+        >
           <Icon className={cn('h-8 w-8', iconClassName)} />
         </div>
         <div>
-          <h2 className="poppins text-xl font-semibold text-gray-900">{title}</h2>
-          <p className="poppins font-medium text-gray-500">{description}</p>
+          <h2 className='poppins text-xl font-semibold text-gray-900'>
+            {title}
+          </h2>
+          <p className='poppins font-medium text-gray-500'>{description}</p>
           {details}
         </div>
       </div>

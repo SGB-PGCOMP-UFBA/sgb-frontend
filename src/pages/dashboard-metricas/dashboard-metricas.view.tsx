@@ -8,10 +8,18 @@ import { ColumnChartHistogramaBolsas } from './components/charts/column-chart-hi
 import { PieChartBolsasPorPrograma } from './components/charts/pie-chart-bolsas-por-programa'
 import { TableTotalBolsasPorAgencia } from './components/tables/table-total-bolsas-por-agencia'
 
-function DashboardSection({ title, children }: { title: string; children: ReactNode }) {
+function DashboardSection({
+  title,
+  children,
+}: {
+  title: string
+  children: ReactNode
+}) {
   return (
     <section className='space-y-3'>
-      <h2 className='text-sm font-semibold uppercase tracking-wide text-muted-foreground'>{title}</h2>
+      <h2 className='text-sm font-semibold uppercase tracking-wide text-muted-foreground'>
+        {title}
+      </h2>
       {children}
     </section>
   )
@@ -40,8 +48,14 @@ function DashboardMetricasView() {
           <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
             <PieChartBolsasPorPrograma program='MESTRADO' />
             <PieChartBolsasPorPrograma program='DOUTORADO' />
-            <PieChartBolsasPorPrograma program='MESTRADO' scholarshipStatus='FINISHED' />
-            <PieChartBolsasPorPrograma program='DOUTORADO' scholarshipStatus='FINISHED' />
+            <PieChartBolsasPorPrograma
+              program='MESTRADO'
+              scholarshipStatus='FINISHED'
+            />
+            <PieChartBolsasPorPrograma
+              program='DOUTORADO'
+              scholarshipStatus='FINISHED'
+            />
           </div>
         </DashboardSection>
 
@@ -49,7 +63,10 @@ function DashboardMetricasView() {
           <div className='grid gap-4 lg:grid-cols-2'>
             <ColumnChartHistogramaBolsas />
             {Object.values(AgencyNames).map(agencyName => (
-              <ColumnChartHistogramaBolsas key={agencyName} agencyName={agencyName} />
+              <ColumnChartHistogramaBolsas
+                key={agencyName}
+                agencyName={agencyName}
+              />
             ))}
           </div>
         </DashboardSection>

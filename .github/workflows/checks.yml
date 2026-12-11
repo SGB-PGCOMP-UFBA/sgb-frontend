@@ -36,6 +36,9 @@ jobs:
       - name: Run Lint
         run: npm run lint
 
+      - name: Check Format
+        run: npm run format:check
+
       - name: Check Types
         run: npm run check-types
 
@@ -44,6 +47,9 @@ jobs:
 
       - name: Run Tests
         run: npm test
+
+      - name: Run Tests With Future Clock
+        run: npm run test:future
 
       - name: Build
         run: npm run build

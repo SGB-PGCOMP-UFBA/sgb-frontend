@@ -35,8 +35,9 @@ function DataGridUsuarios({
   onDelete,
 }: DataGridUsuariosProps) {
   const [statusUser, setStatusUser] = useState<ManagedUser | null>(null)
-  const [adminProfileUser, setAdminProfileUser] =
-    useState<ManagedUser | null>(null)
+  const [adminProfileUser, setAdminProfileUser] = useState<ManagedUser | null>(
+    null
+  )
   const [deletingUser, setDeletingUser] = useState<ManagedUser | null>(null)
   const deletingScholarships = useUserScholarships(
     deletingUser && deletingUser.role !== 'ADMIN' ? deletingUser.id : null

@@ -129,13 +129,10 @@ describe('FormularioBolsa', () => {
     })
 
     it('com OUTRAS salva, mostra o nome guardado e obrigatório', () => {
-      renderForm(
-        {},
-        {
-          agency: { id: 4, name: 'OUTRAS' },
-          custom_agency_name: 'Projeto X',
-        } as Partial<ScholarshipDetailedWithRelations>
-      )
+      renderForm({}, {
+        agency: { id: 4, name: 'OUTRAS' },
+        custom_agency_name: 'Projeto X',
+      } as Partial<ScholarshipDetailedWithRelations>)
 
       const input = screen.getByLabelText('Sigla da agência')
       expect(input).toHaveValue('Projeto X')

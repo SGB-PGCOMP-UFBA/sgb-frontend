@@ -18,9 +18,11 @@ export async function waitForEmail(
   try {
     while (Date.now() < deadline) {
       const search = await context.get('/api/v1/search', {
-        params: { query: `to:"${address}"`, limit: '1' }
+        params: { query: `to:"${address}"`, limit: '1' },
       })
-      const { messages } = (await search.json()) as { messages: MailpitMessage[] }
+      const { messages } = (await search.json()) as {
+        messages: MailpitMessage[]
+      }
 
       if (messages.length > 0) {
         const message = await context.get(`/api/v1/message/${messages[0].ID}`)

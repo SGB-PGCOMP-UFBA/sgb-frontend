@@ -69,9 +69,7 @@ export function useAvailableHeight(
 }
 
 /** Altura atual do elemento, acompanhando mudancas de tamanho. */
-export function useElementHeight(
-  ref: RefObject<HTMLElement | null>
-): number {
+export function useElementHeight(ref: RefObject<HTMLElement | null>): number {
   const [height, setHeight] = useState(0)
 
   useLayoutEffect(() => {

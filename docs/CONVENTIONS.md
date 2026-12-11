@@ -189,11 +189,41 @@ Regras:
 3. **Componente local de uma página não importa de outra página.** O que é
    comum às duas sobe para `src/components/`.
 4. **Só service fala com `@/lib/api`.** Página, view e componente nunca montam
-   URL nem usam `axios` direto — sempre `api.<dominio>.<funcao>()`.
+   URL nem usam `axios` direto — sempre `api.<dominio>.<funcao>()`. Para ler
+   o status ou o corpo de um erro, use `getErrorResponse()` de
+   `@/helpers/api-error.helper`.
 5. **Service não importa componente nem hook.** Ele é código de transporte.
 6. Payload e resposta específicos de um endpoint moram no próprio
    `.service.ts`; tipo de domínio compartilhado com o backend fica em
    `src/types/`.
+
+O `npm run lint` cobra essas regras
+([`eslint/architecture.mjs`](../eslint/architecture.mjs), com
+`eslint-plugin-boundaries`). Cada pasta de `src/` é uma camada e só importa
+das camadas da direita:
+
+| Camada                           | Pode importar de                                                                  |
+| -------------------------------- | --------------------------------------------------------------------------------- |
+| `pages/<pagina>`                 | a própria página, `components`, `components/ui`, `hooks`, `services`, `lib`, base |
+| `components/<nome>`              | `components`, `components/ui`, `hooks`, `services`, `lib`, base                   |
+| `components/ui` (shadcn)         | `components/ui`, `lib`, `hooks`                                                   |
+| `hooks`                          | `hooks`, `services`, `lib`, base                                                  |
+| `services`                       | `services`, `lib`, base                                                           |
+| `lib`                            | `lib`, base                                                                       |
+| `helpers`                        | base; de `services`, só `import type` do payload                                  |
+| `constants` / `types`            | `constants` e `types` / só `types`                                                |
+| `routes`                         | páginas, componentes, `hooks`, `lib`, base                                        |
+
+"Base" é `helpers`, `constants` e `types`. `src/tests/` importa de tudo, e os
+arquivos da raiz de `src/` (`app.tsx`, `index.tsx`) ficam fora da regra. Um
+arquivo `.view.tsx` só importa tipo de `services`, nunca valor. Pasta nova
+direto em `src/` quebra o lint (`boundaries/no-unknown-files`): ou ela cabe
+numa camada existente (§3.1), ou a camada nova entra no
+`eslint/architecture.mjs` e nesta tabela no mesmo PR.
+
+A mensagem de erro começa com `[arquitetura]`, diz o que é proibido e como
+corrigir. Não desligue a regra com `eslint-disable`: mude o import ou, se a
+regra estiver errada, mude a regra.
 
 ## 7. Comentários
 
@@ -236,5 +266,6 @@ nome melhor vale mais que um comentário.
 
 ## 9. Dívidas conhecidas
 
-Ficam em [`docs/tech-debt.md`](./tech-debt.md). Corrija ao tocar no
-arquivo; não abra PR só para isso.
+Ficam como issues do time SGB no Linear, com a label `Frontend`. Dívida nova
+que aparecer num PR vira issue lá, não comentário no código nem arquivo em
+`docs/`.
