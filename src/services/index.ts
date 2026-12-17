@@ -7,6 +7,7 @@ import * as authApi from './auth'
 import * as reportApi from './report'
 import * as embedNotificationApi from './embed-notification'
 import * as userApi from './user'
+import * as capesValidationApi from './capes-validation'
 
 const api = {
   auth: authApi,
@@ -17,7 +18,8 @@ const api = {
   scholarship: scholarshipApi,
   report: reportApi,
   embedNotification: embedNotificationApi,
-  user: userApi
+  user: userApi,
+  capesValidation: capesValidationApi
 }
 
 export { api }

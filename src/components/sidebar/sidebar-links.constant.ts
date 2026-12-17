@@ -3,6 +3,7 @@ import {
   MdBusiness,
   MdDashboard,
   MdDateRange,
+  MdFactCheck,
   MdLocationOn,
   MdManageAccounts,
   MdPeople,
@@ -40,6 +41,13 @@ export const SIDEBAR_LINKS: SidebarLink[] = [
     name: 'Quadrienal',
     icon: MdDateRange,
     path: '/quadrienal',
+    visible: true,
+    availableRoles: ADMIN_ROLES
+  },
+  {
+    name: 'Validação CAPES',
+    icon: MdFactCheck,
+    path: '/validacao-capes',
     visible: true,
     availableRoles: ADMIN_ROLES
   },
