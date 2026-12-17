@@ -23,7 +23,8 @@ import {
   CadastroUsuario,
   AreaDoEstudante,
   PageAboutSystem,
-  RelatorioQuadrienal
+  RelatorioQuadrienal,
+  ValidacaoCapes
 } from '@/pages'
 
 /** Links antigos de /bolsistas/:id continuam abrindo a bolsa. */
@@ -51,6 +52,7 @@ export default function AppRoutes() {
         <Route path="bolsistas" element={<Navigate to="/bolsas" replace />} />
         <Route path="bolsistas/:id" element={<RedirectBolsista />} />
         <Route path="quadrienal" element={<RelatorioQuadrienal />} />
+        <Route path="validacao-capes" element={<ValidacaoCapes />} />
         <Route path="agencias" element={<GerenciamentoAgencias />} />
         <Route path="agencias/:id" element={<DetalhesAgencia />} />
         <Route path="alocacoes" element={<GerenciamentoAlocacoes />} />

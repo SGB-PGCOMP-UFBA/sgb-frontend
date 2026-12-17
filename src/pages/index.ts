@@ -21,6 +21,7 @@ import { DetalhesBolsaEstudante } from './detalhes-bolsa-estudante'
 import { CadastroUsuario } from './cadastro-usuario'
 import { AreaDoEstudante } from './area-do-estudante'
 import { RelatorioQuadrienal } from './relatorio-quadrienal'
+import { ValidacaoCapes } from './validacao-capes'
 
 export {
   Login,
@@ -46,4 +47,5 @@ export {
   CadastroUsuario,
   AreaDoEstudante,
   RelatorioQuadrienal,
+  ValidacaoCapes,
 }
