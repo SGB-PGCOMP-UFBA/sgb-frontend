@@ -6,8 +6,10 @@ import type { DataTableColumn } from '@/components/data-table/data-table.type'
 import { formatCalendarDate } from '@/helpers/formatters.helper'
 import { CustomChip } from '@/components'
 import { getScholarshipAgencyLabel } from '@/helpers/agency.helper'
+import { getScholarshipEndingSoon } from '@/helpers/scholarship.helper'
 import { AvisoDuracaoBolsa } from '@/components/aviso-duracao-bolsa'
 import { DialogExclusaoBolsa } from '@/components/dialog-exclusao-bolsa'
+import { AlertaTerminoBolsa } from './alerta-termino-bolsa'
 import { MenuAcoesBolsa } from './menu-acoes-bolsa'
 import type {
   PageMeta,
@@ -68,8 +70,17 @@ function DataGridBolsas(props: DataGridBolsasProps) {
       {
         id: 'enrollmentNumber',
         header: 'Matrícula',
-        width: 110,
-        cell: (row) => <p className="overflow-auto">{row.enrollment?.enrollment_number}</p>,
+        width: 140,
+        cell: (row) => {
+          const endingSoon = getScholarshipEndingSoon(row)
+
+          return (
+            <span className="inline-flex items-center gap-1.5">
+              <p className="overflow-auto">{row.enrollment?.enrollment_number}</p>
+              {endingSoon && <AlertaTerminoBolsa endingSoon={endingSoon} />}
+            </span>
+          )
+        },
         csv: (row) => row.enrollment?.enrollment_number
       },
       {

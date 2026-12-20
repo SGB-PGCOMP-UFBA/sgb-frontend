@@ -1,4 +1,9 @@
-import { formatCalendarDate, formDateToApi } from '@/helpers/formatters.helper'
+import { addMonths, differenceInCalendarDays } from 'date-fns'
+import {
+  formatCalendarDate,
+  formDateToApi,
+  toCalendarDate,
+} from '@/helpers/formatters.helper'
 import type { UpdateEnrollmentPayload } from '@/services/enrollment'
 import type { UpdateScholarshipPayload } from '@/services/scholarship'
 import type {
@@ -35,6 +40,43 @@ export function formatScholarshipPeriod(
   return `${formatCalendarDate(
     scholarship.scholarship_starts_at
   )} a ${formatCalendarDate(end)}`
+}
+
+export const ENDING_SOON_MONTHS = 2
+
+export interface ScholarshipEndingSoon {
+  endsAt: Date
+  daysLeft: number
+  byExtension: boolean
+}
+
+export function getScholarshipEndingSoon(
+  scholarship: {
+    status: ScholarshipStatus
+    scholarship_ends_at: string | null | undefined
+    extension_ends_at: string | null | undefined
+  },
+  today: Date = new Date()
+): ScholarshipEndingSoon | null {
+  if (scholarship.status === 'FINISHED') return null
+
+  const scholarshipEnd = toCalendarDate(scholarship.scholarship_ends_at)
+  const extensionEnd = toCalendarDate(scholarship.extension_ends_at)
+  const byExtension =
+    !!extensionEnd && (!scholarshipEnd || extensionEnd >= scholarshipEnd)
+  const endsAt = byExtension ? extensionEnd : scholarshipEnd
+  const start = toCalendarDate(today)
+  if (!endsAt || !start) return null
+
+  if (endsAt < start || endsAt >= addMonths(start, ENDING_SOON_MONTHS)) {
+    return null
+  }
+
+  return {
+    endsAt,
+    daysLeft: differenceInCalendarDays(endsAt, start),
+    byExtension,
+  }
 }
 
 export interface ScholarshipFormValues {

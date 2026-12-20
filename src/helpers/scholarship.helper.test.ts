@@ -5,6 +5,7 @@ import {
   readScholarshipListFilters,
   toScholarshipListParams,
   formatScholarshipPeriod,
+  getScholarshipEndingSoon,
   isActiveScholarship,
   toScholarshipUpdatePayloads,
   type ScholarshipFormValues,
@@ -212,5 +213,64 @@ describe('filtros da página de bolsas na URL', () => {
     expect(
       buildScholarshipListUrl({ advisorName: 'Ana', scholarshipStatus: 'ALL' })
     ).toBe('/bolsas?orientador=Ana&status=ALL')
+  })
+})
+
+describe('getScholarshipEndingSoon', () => {
+  const today = new Date(2026, 11, 20, 15, 30)
+
+  function endingSoon(
+    scholarship_ends_at: string | null,
+    extension_ends_at: string | null = null,
+    status: 'ON_GOING' | 'EXTENDED' | 'FINISHED' = 'ON_GOING'
+  ) {
+    return getScholarshipEndingSoon(
+      { status, scholarship_ends_at, extension_ends_at },
+      today
+    )
+  }
+
+  it('quando termina hoje, avisa com 0 dias restantes', () => {
+    expect(endingSoon('2026-12-20')).toEqual({
+      endsAt: new Date(2026, 11, 20),
+      daysLeft: 0,
+      byExtension: false,
+    })
+  })
+
+  it('quando termina na véspera de hoje + 2 meses, avisa', () => {
+    expect(endingSoon('2027-02-19')?.daysLeft).toBe(61)
+  })
+
+  it('quando termina exatamente em hoje + 2 meses, não avisa', () => {
+    expect(endingSoon('2027-02-20')).toBeNull()
+  })
+
+  it('quando terminou ontem, não avisa', () => {
+    expect(endingSoon('2026-12-19')).toBeNull()
+  })
+
+  it('quando a bolsa está finalizada, não avisa', () => {
+    expect(endingSoon('2027-01-10', null, 'FINISHED')).toBeNull()
+  })
+
+  it('quando não há data de término, não avisa', () => {
+    expect(endingSoon(null)).toBeNull()
+  })
+
+  it('quando a data vem com horário UTC, usa o dia do calendário', () => {
+    expect(endingSoon('2026-12-20T00:00:00.000Z')?.daysLeft).toBe(0)
+  })
+
+  it('quando estendida, avisa pelo fim da extensão', () => {
+    expect(endingSoon('2026-10-31', '2027-01-10', 'EXTENDED')).toEqual({
+      endsAt: new Date(2027, 0, 10),
+      daysLeft: 21,
+      byExtension: true,
+    })
+  })
+
+  it('quando a extensão termina depois de 2 meses, não avisa pelo término original', () => {
+    expect(endingSoon('2027-01-10', '2027-08-31', 'EXTENDED')).toBeNull()
   })
 })
